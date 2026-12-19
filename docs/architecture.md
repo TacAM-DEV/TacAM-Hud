@@ -41,6 +41,26 @@ Override with `HUD_PORT` / `GSI_PORT`.
 
 ## Data flow
 
+```mermaid
+flowchart LR
+    CS2([CS2]) -- "GSI, POST + token" --> LIVE
+    subgraph SRV["apps/server"]
+        LIVE["LiveHub<br>teams, stats, scenes, events"]
+        STORE[("store.ts<br>db.json")]
+        SIG["SignalEngine"]
+        LIVE <--> STORE
+        LIVE -- "game events" --> SIG
+    end
+    LIVE -- "Socket.io, room hud" --> HUD["TacAM HUD"]
+    LIVE -- "Socket.io, room lhm" --> IMP["Imported HUDs"]
+    CTRL["Control panel"] <-- "REST + Socket.io" --> LIVE
+    SIG -- "WebSocket" --> OBS([OBS])
+    HUD & IMP -- "browser source" --> OBS
+    SRV -- "console, TCP" --> CS2
+```
+
+In detail:
+
 ```
 CS2 ──POST (token)──▶ GSI server ──▶ LiveHub.ingest(raw)
                                       ├─ filter out coaches

@@ -2,6 +2,8 @@
 
 ## Live statistics (`packages/shared/src/stats.ts`)
 
+![Stats page of the control panel](images/control-stats.webp)
+
 CS2 GSI sends **no kill events**. `inferKills(prev, cur)` therefore compares consecutive updates: increased `deaths` = victim, increased `kills` = killer (enemies preferred), increased `assists` = assister, increased `round_killhs` = headshot, the killer's active weapon = weapon. Not available: flash assists, wallbangs, no-scopes, utility damage.
 
 `StatsTracker` per map:
@@ -21,6 +23,11 @@ At map end (csgogsi event `matchEnd`) the server writes score and winner into th
 
 ## Scenes
 
+| | |
+| --- | --- |
+| ![Scene: starting soon](images/scene-starting.webp) | ![Scene: map veto](images/scene-veto.webp) |
+| ![Scene: upcoming matches](images/scene-upcoming.webp) | ![Scene: player to watch](images/scene-playerToWatch.webp) |
+
 `SceneState { active, auto, message, countdownTo }`. Scenes: `live`, `starting`, `brb`, `pause`, `halftime`, `veto`, `scoreboard`, `matchEnd`, `upcoming`, `playerToWatch`. With `auto`, the server switches between `live` ↔ `pause` (game phase `paused`), `halftime` (map phase `intermission`, or `paused` at a half break as with `mp_halftime_pausematch`) and `matchEnd` (`gameover`), but only while one of these scenes is active. It only switches when the game phase changes, so a scene the producer picks by hand stays until the next phase change. Full-screen scenes hide the in-game HUD. Starting soon shows a countdown only when one is started in the Director (`countdownTo`); taking the scene does not start one.
 
 - **Upcoming matches** (`upcoming`): up to 5 matches that are neither current nor finished, sorted by `startTime` (unscheduled last), with teams, format and title. Reloads every 30 s.
@@ -33,6 +40,8 @@ At map end (csgogsi event `matchEnd`) the server writes score and winner into th
 
 ## Win probability (estimate)
 
+![Win probability bar in the HUD](images/hud-win-probability.webp)
+
 `ctWinProbability()` (`packages/shared/src/prediction.ts`) estimates the chance that CT wins the current round with fixed weights, not a trained model: man advantage, damage taken by the alive players, equipment of the alive players, and after a plant a retake penalty growing with the bomb clock (a defuse kit helps; if not even a defuse fits into the remaining time it drops to 1 %). In freezetime it compares buy power (money + equipment). Typical values: 5v4 ≈ 68 %, 1v3 ≈ 14 %, 3v3 after a plant 27 % → 12 % as the clock runs down. The HUD shows it as a bar under the match bar for the displayed left/right teams, only outside freezetime (where the round history sits). Off by default: Director → HUD elements → *Win probability*, or the trigger action `prediction-toggle`.
 
 ## Kill feed
@@ -40,6 +49,8 @@ At map end (csgogsi event `matchEnd`) the server writes score and winner into th
 With real CS2 data the game's own kill feed is used: run `cl_draw_only_deathnotices 1` in the observer client to hide the CS HUD except for the kill feed. The own kill feed (`HudConfig.visibility.killfeed`, off by default) is only needed when the CS HUD is hidden completely; the demo match always shows it (`GsiUpdate.demo`).
 
 ## Imported HUDs (LHM / JTs-Hud format)
+
+![HUDs page with imported HUDs](images/control-huds.webp)
 
 Besides the built-in TacAM HUD, **Setup → HUDs** imports HUDs built on the LHM template (lexogrine/cs2-react-hud; JTs-Hud uses the same format): a zip with `hud.json` and `index.html` at its root or in one top-level folder. `apps/server/src/huds.ts` validates and extracts it (zip-slip protection, max. 300 MB / 3000 files, rejects non-CS2 HUDs) to `<dataDir>/huds/<name>-<id>/`, served at `/huds/<dir>/`; the OBS URL is `/huds/<dir>/?isProd=true`.
 
@@ -51,6 +62,8 @@ Besides the built-in TacAM HUD, **Setup → HUDs** imports HUDs built on the LHM
 Not supported: LHM cameras, tournaments, Scout AI and cloud features. TacAM overlays, scenes and signals only apply to the TacAM HUD. An imported HUD runs its own code with access to the API – only import trusted HUDs.
 
 ## Camera control (HLAE)
+
+![Camera page of the control panel](images/control-camera.webp)
 
 Page **Camera** (Broadcast), `apps/server/src/camera.ts`, needs CS2 started via HLAE and the console connected. Three tabs: *Players & director* (auto director, free camera, players), *Views & paths* (save views, jump, camera path) and *Setup* (free camera on load, HLAE keys, console commands). Every move goes through `CameraControl`, which keeps the **camera mode** (`game` / `free` / `view` / `path`, shown as a status pill) and sends it to HUD and control panel (socket event `camera`): outside `game` nobody is spectated, so the HUD hides the focused player panel, the focus highlight in the team panels and the observed marker on the radar. A path without *hold* (default since v0.1.20: off, so CS2 shows the spectated player again afterwards) returns to `game` after its duration. HLAE's own Esc key is not seen by TacAM – the mode then stays until the next TacAM move. All commands are taken from the HLAE source (advancedfx `shared/MirvInput.cpp`, `MirvCampath.cpp`):
 - **Is HLAE running?** `mirv_input` without options prints HLAE's usage; plain CS2 answers "Unknown command". Shown as "Running via HLAE" (button *Check*).
@@ -85,6 +98,8 @@ OBS keeps a browser source loaded across TacAM updates: the socket reconnects, b
 `HudConfig`: trivia, side boxes (title/subtitle/logo), player and match preview, swap teams, keep team sides after halftime, radar size, visibility of individual elements, team logo as avatar. Changes reach all HUDs immediately via Socket.io. HUD actions (`radarBigger`, `radarSmaller`, `toggleRadarView`, `toggleHud`) are transient and come from shortcuts or buttons.
 
 ## Theme editor
+
+![Theme editor with live preview](images/control-theme.webp)
 
 `Theme.colors` → CSS variables `--color-<key>` (`primary`, `panel`, `panel-strong`, `ct`, `t`, `money`, `bomb`, `defuse`, `border`, `text`, `text-muted`), plus `--radius`, `--hud-font`, sponsors (rotation, interval; each logo can be replaced, renamed and reordered), the brand logo in the top right corner (own toggle, optional grayscale) and the tournament logo. On the first start the default sponsors and the TacAM logo are copied into the uploads (`apps/server/src/defaultMedia.ts`), so they are regular entries that can be replaced or removed; removed defaults do not come back. The preview in the editor receives unsaved changes via `postMessage` (`tacam:theme-preview`, same origin only); OBS only sees saved themes.
 
@@ -124,6 +139,8 @@ Matches → *MatchZy config* downloads `GET /api/matches/:id/matchzy.json` (`app
 
 ## Captain veto
 
+<img src="images/veto-phone.webp" alt="Captain veto on a phone" width="260">
+
 Matches → *Captain veto* starts a veto session for a match (`apps/server/src/captainVeto.ts`, order and steps in `packages/shared/src/veto.ts`): who starts, whether the other team chooses its starting side after each pick, and the map pool (exactly as many maps as the format needs when there is a decider). The session holds three random tokens: one link per captain and one for both teams on a single device (stage/LAN). The links open `/control/veto.html?t=<token>`, a separate page without PIN login that polls `GET /api/captain/<token>` every second; `POST` makes a ban, pick or side choice. The server checks turn order, role and map availability, writes every step into `match.vetos` (so the veto scene updates live) and adds the decider automatically. `Veto.side` stores the picking team's starting side, i.e. the opposite of what the other team chose. Ending the session invalidates the links and keeps the veto; restarting creates new links and clears it. Captains on their own devices need LAN access.
 
 ## OBS WebSocket
@@ -131,6 +148,8 @@ Matches → *Captain veto* starts a veto session for a match (`apps/server/src/c
 `apps/server/src/obs.ts` connects to OBS via obs-websocket v5 (OBS 28+, Tools → WebSocket Server Settings) with `obs-websocket-js` (JSON variant). Integrations → OBS holds URL, password and a mapping TacAM scene → OBS scene; whenever the TacAM scene changes (click, automation, trigger URL), the mapped OBS scene becomes the program scene. Unmapped scenes leave OBS alone. The bridge reconnects every 5 s while enabled and reports its state and the OBS scene list (`GET /api/obs`). `ObsBridge.call()` sends any other request (used by later features such as signals or replays). Tests run against a small fake obs-websocket server (`obs.test.ts`), including the password challenge.
 
 ## Signals (game events → actions)
+
+![Integrations page with example signal rules](images/control-integrations.webp)
 
 GSI has no events, so `detectGameEvents()` (`apps/server/src/signals.ts`) derives them from two consecutive updates: round start/live/end (with winner), bomb planted/defused/exploded, ace, match point (`winsNeeded()` incl. overtime), tactical timeout, technical pause, halftime and match end. Rules in `settings.signals` (Integrations → Signals) filter by side (CT/T) or displayed team (left/right, honoring flip and swap), wait an optional delay and run an output: a TacAM action from `actions.ts`, an HTTP request (Bitfocus Companion `POST /api/location/<page>/<row>/<column>/press`, webhooks), an OBS scene or *save replay buffer* via the OBS bridge. The last 30 fired signals with their result are listed on the page; *Test* fires one rule right away. Events also fire in the demo match.
 
