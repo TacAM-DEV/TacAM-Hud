@@ -8,14 +8,14 @@
 
 Live HUD with statistics, broadcast scenes and overlays · web-based director · camera control via HLAE · Stream Deck, OBS and Companion integration
 
-[![CI](https://github.com/zGLados/TacAM-Hud/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zGLados/TacAM-Hud/actions/workflows/ci.yml)
-[![Release build](https://github.com/zGLados/TacAM-Hud/actions/workflows/release.yml/badge.svg)](https://github.com/zGLados/TacAM-Hud/actions/workflows/release.yml)
-[![Latest release](https://img.shields.io/github/v/release/zGLados/TacAM-Hud?label=release&color=c13a3a)](https://github.com/zGLados/TacAM-Hud/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/zGLados/TacAM-Hud/total?color=1a3a5c)](https://github.com/zGLados/TacAM-Hud/releases)
-[![License](https://img.shields.io/github/license/zGLados/TacAM-Hud?color=555)](LICENSE)
+[![CI](https://github.com/TacAM-DEV/TacAM-Hud/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TacAM-DEV/TacAM-Hud/actions/workflows/ci.yml)
+[![Release build](https://github.com/TacAM-DEV/TacAM-Hud/actions/workflows/release.yml/badge.svg)](https://github.com/TacAM-DEV/TacAM-Hud/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/TacAM-DEV/TacAM-Hud?label=release&color=c13a3a)](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/TacAM-DEV/TacAM-Hud/total?color=1a3a5c)](https://github.com/TacAM-DEV/TacAM-Hud/releases)
+[![License](https://img.shields.io/github/license/TacAM-DEV/TacAM-Hud?color=555)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%20·%20Linux%20(server)-555)
 
-[**Download**](https://github.com/zGLados/TacAM-Hud/releases/latest) · [Website](https://hud.tac.am) · [Report a bug](https://github.com/zGLados/TacAM-Hud/issues/new/choose) · [Get involved](#get-involved) · [Code signing policy](#code-signing-policy) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Camera control](#camera-control-hlae) · [Docs](#documentation)
+[**Download**](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) · [Website](https://hud.tac.am) · [Report a bug](https://github.com/TacAM-DEV/TacAM-Hud/issues/new/choose) · [Get involved](#get-involved) · [Code signing policy](#code-signing-policy) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Camera control](#camera-control-hlae) · [Docs](#documentation)
 
 <img src="docs/images/hud-live.webp" alt="TacAM HUD during a round" width="100%">
 
@@ -91,7 +91,7 @@ Screenshots come from the built-in demo match; the transparent HUD is shown on a
 
 ### Windows app (recommended)
 
-1. Download `TacAM-HUD-Setup-<version>.exe` from the [latest release](https://github.com/zGLados/TacAM-Hud/releases/latest) and install it. Code signing is being set up ([code signing policy](#code-signing-policy)) – if SmartScreen warns, choose *More info → Run anyway*.
+1. Download `TacAM-HUD-Setup-<version>.exe` from the [latest release](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) and install it. Code signing is being set up ([code signing policy](#code-signing-policy)) – if SmartScreen warns, choose *More info → Run anyway*.
 2. The app opens the control panel. **Settings → Install GSI config**, then restart CS2.
 3. In OBS add a **browser source** with `http://127.0.0.1:1349/hud/` (1920×1080, leave “Custom CSS” empty).
 4. Join a match as spectator / GOTV. Unknown players can be created in the **Live** tab with one click (or all at once with *Quick setup*).
@@ -173,8 +173,8 @@ npm run typecheck
 
 TacAM HUD is free and made for the community – no paid tier, no donations. **Everyone can help, with or without code:**
 
-- **Bugs:** [open an issue](https://github.com/zGLados/TacAM-Hud/issues/new/choose) – the bug report form asks for everything needed (version, what you did, screenshots, CS2 console output). In the app: *TacAM HUD → Report a problem on GitHub…* or the *Report issue* button at the bottom of the sidebar (fills in your version); the *GitHub* button next to it opens the project.
-- **Ideas and questions:** [Discussions](https://github.com/zGLados/TacAM-Hud/discussions) (*Ideas*, *Q&A*); show your broadcast or theme in *Show and tell*.
+- **Bugs:** [open an issue](https://github.com/TacAM-DEV/TacAM-Hud/issues/new/choose) – the bug report form asks for everything needed (version, what you did, screenshots, CS2 console output). In the app: *TacAM HUD → Report a problem on GitHub…* or the *Report issue* button at the bottom of the sidebar (fills in your version); the *GitHub* button next to it opens the project.
+- **Ideas and questions:** [Discussions](https://github.com/TacAM-DEV/TacAM-Hud/discussions) (*Ideas*, *Q&A*); show your broadcast or theme in *Show and tell*.
 - **Testing, guides, translations, code:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -192,7 +192,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 TacAM HUD runs on your own PC and has no account, analytics or telemetry. It only connects to other systems in these cases:
 
-- **Update check** (desktop app, on startup and via *Check for updates*): asks GitHub (`github.com/zGLados/TacAM-Hud/releases`) for a newer version and downloads it after you agree.
+- **Update check** (desktop app, on startup and via *Check for updates*): asks GitHub (`github.com/TacAM-DEV/TacAM-Hud/releases`) for a newer version and downloads it after you agree.
 - **HLAE** (Settings → HLAE): asks the GitHub API for the latest [advancedfx](https://github.com/advancedfx/advancedfx) release and downloads it when you install or update it.
 - **Integrations you set up yourself:** OBS WebSocket, HTTP requests of signals (e.g. Bitfocus Companion, webhooks), the CS2 console, Stream Deck / Companion calling TacAM.
 - **Report a problem** opens the GitHub issue form in your browser.
@@ -202,4 +202,4 @@ GitHub's [privacy statement](https://docs.github.com/en/site-policy/privacy-poli
 
 ## License & credits
 
-GPL-3.0-only. Design: [TacAM-Hud-Skin](https://github.com/zGLados/TacAM-Hud-Skin). Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).
+GPL-3.0-only. Design: [TacAM-Hud-Skin](https://github.com/TacAM-DEV/TacAM-Hud-Skin). Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).

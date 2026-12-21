@@ -4,6 +4,10 @@ Hand-over state for the next session. Latest release: **v0.4.0** (export / impor
 
 ## Open tasks
 
+### Repository moved (2026-12-21)
+
+- Repo transferred from `zGLados/TacAM-Hud` to `TacAM-DEV/TacAM-Hud` (GitHub redirects the old URLs, so installed versions still find updates). Updater owner, bug-report links and all docs point to the new address. Still to do: upload `website/index.html`; tell SignPath the new repo URL; check whether Copilot code review works under the organization's plan.
+
 ### Code review (2026-10-12)
 
 - Ruleset *Copilot code review* on `main` (id 24939282): Copilot reviews every pull request automatically (also after new pushes). Bigger features now go through a branch + pull request, small fixes and docs straight to `main` (see `docs/development.md` → Pull requests and code review). Not yet seen in action – the first pull request shows whether Copilot is available on the owner's plan.

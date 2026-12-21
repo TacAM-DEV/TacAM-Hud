@@ -74,7 +74,7 @@
     "generateUpdatesFilesForAllChannels": true,
     "publish": {
       "provider": "github",
-      "owner": "zGLados",
+      "owner": "TacAM-DEV",
       "repo": "TacAM-Hud"
     }
   }

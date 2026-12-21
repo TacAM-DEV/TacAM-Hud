@@ -2,6 +2,11 @@
 
 All notable changes to TacAM HUD. Versions follow [semantic versioning](https://semver.org/): new features raise the minor version (0.**2**.0), fixes the patch version (0.2.**1**); 1.0.0 comes once TacAM has carried a real broadcast. Betas (`-beta.N`) are test builds before a release – see [docs/development.md](docs/development.md#versions-and-releases).
 
+## Unreleased
+
+### Changed
+- The repository moved to the **TacAM-DEV** organization: [github.com/TacAM-DEV/TacAM-Hud](https://github.com/TacAM-DEV/TacAM-Hud). Old links redirect; the in-app update check and the *Report a problem* link use the new address.
+
 ## [0.4.0] – 2026-10-11
 
 ### Added
@@ -103,26 +108,26 @@ Camera control is complete: players, CS2 auto director, saved views and saved, s
 ## [0.1.0] – 2026-10-10
 - First release: broadcast HUD, live statistics, scenes, director, manager, Windows app.
 
-[0.4.0]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.4.0
-[0.3.0]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.3.0
-[0.2.0]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.2.0
-[0.1.19]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.19
-[0.1.18]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.18
-[0.1.17]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.17
-[0.1.16]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.16
-[0.1.15]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.15
-[0.1.14]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.14
-[0.1.13]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.13
-[0.1.12]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.12
-[0.1.11]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.11
-[0.1.10]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.10
-[0.1.9]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.9
-[0.1.8]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.8
-[0.1.7]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.7
-[0.1.6]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.6
-[0.1.5]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.5
-[0.1.4]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.4
-[0.1.3]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.3
-[0.1.2]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.2
-[0.1.1]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.1
-[0.1.0]: https://github.com/zGLados/TacAM-Hud/releases/tag/v0.1.0
+[0.4.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.4.0
+[0.3.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.3.0
+[0.2.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.2.0
+[0.1.19]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.19
+[0.1.18]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.18
+[0.1.17]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.17
+[0.1.16]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.16
+[0.1.15]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.15
+[0.1.14]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.14
+[0.1.13]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.13
+[0.1.12]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.12
+[0.1.11]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.11
+[0.1.10]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.10
+[0.1.9]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.9
+[0.1.8]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.8
+[0.1.7]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.7
+[0.1.6]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.6
+[0.1.5]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.5
+[0.1.4]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.4
+[0.1.3]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.3
+[0.1.2]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.2
+[0.1.1]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.1
+[0.1.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.1.0
