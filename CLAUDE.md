@@ -10,7 +10,7 @@ CS2 broadcast HUD + manager (TacAM design). npm workspaces monorepo, TypeScript 
 - `apps/control`: React control panel (react-router 7), pages in `pages/`, building blocks in `components/ui.tsx`; `veto.html` is a second entry (captain veto page, no login).
 - `apps/desktop`: Electron main (`src/main.ts`), bundled to CJS with esbuild.
 - `.github/workflows/ci.yml`: typecheck + tests + build on every push/PR (Linux and Windows).
-- `.github/workflows/release.yml`: builds the Windows installer (+ `latest.yml` for the in-app updater) when a GitHub release is published; tests run on Windows there. Signs it via SignPath once configured (`docs/development.md` → Code signing; `apps/desktop/scripts/refresh-update-info.mjs` fixes the update hashes after signing).
+- `.github/workflows/release.yml`: builds the Windows installer (+ `latest.yml` for the in-app updater) when a GitHub release is published; tests run on Windows there. Optional SignPath signing steps are inactive – the application was declined, releases are unsigned (`docs/development.md` → Code signing; `apps/desktop/scripts/refresh-update-info.mjs` would fix the update hashes after signing).
 - `website/`: static project page for hud.tac.am (hosted by the owner; images are copies of `docs/images`; keep the *Roadmap* section in sync with releases).
 - Community: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, GitHub Discussions; no prepared starter issues (owner's decision) – the labels `good first issue` / `help wanted` exist for later.
 - `tools/screenshots/`: Playwright scripts + GSI fixtures for README/website screenshots and visual before/after checks (own `package.json`, not a workspace).

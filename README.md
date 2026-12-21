@@ -15,7 +15,7 @@ Live HUD with statistics, broadcast scenes and overlays · web-based director ·
 [![License](https://img.shields.io/github/license/TacAM-DEV/TacAM-Hud?color=555)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%20·%20Linux%20(server)-555)
 
-[**Download**](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) · [Website](https://hud.tac.am) · [Report a bug](https://github.com/TacAM-DEV/TacAM-Hud/issues/new/choose) · [Get involved](#get-involved) · [Code signing policy](#code-signing-policy) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Camera control](#camera-control-hlae) · [Docs](#documentation)
+[**Download**](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) · [Website](https://hud.tac.am) · [Report a bug](https://github.com/TacAM-DEV/TacAM-Hud/issues/new/choose) · [Get involved](#get-involved) · [Code signing](#code-signing) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Camera control](#camera-control-hlae) · [Docs](#documentation)
 
 <img src="docs/images/hud-live.webp" alt="TacAM HUD during a round" width="100%">
 
@@ -91,7 +91,7 @@ Screenshots come from the built-in demo match; the transparent HUD is shown on a
 
 ### Windows app (recommended)
 
-1. Download `TacAM-HUD-Setup-<version>.exe` from the [latest release](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) and install it. Code signing is being set up ([code signing policy](#code-signing-policy)) – if SmartScreen warns, choose *More info → Run anyway*.
+1. Download `TacAM-HUD-Setup-<version>.exe` from the [latest release](https://github.com/TacAM-DEV/TacAM-Hud/releases/latest) and install it. The installer is not code-signed ([why](#code-signing)) – if SmartScreen warns, choose *More info → Run anyway*.
 2. The app opens the control panel. **Settings → Install GSI config**, then restart CS2.
 3. In OBS add a **browser source** with `http://127.0.0.1:1349/hud/` (1920×1080, leave “Custom CSS” empty).
 4. Join a match as spectator / GOTV. Unknown players can be created in the **Live** tab with one click (or all at once with *Quick setup*).
@@ -179,14 +179,13 @@ TacAM HUD is free and made for the community – no paid tier, no donations. **E
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Code signing policy
+## Code signing
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) – being set up: releases up to v0.2.0 are unsigned, so Windows SmartScreen may warn (*More info → Run anyway*).
+The Windows installer is not code-signed: SignPath Foundation, which signs open-source projects for free, declined the application, and a paid certificate is not planned for now. Windows SmartScreen may therefore warn when you install it (*More info → Run anyway*).
 
-- Only the Windows installer built by the [release workflow](.github/workflows/release.yml) on GitHub Actions from this public repository is signed – never builds from a local machine.
-- Committers and reviewers: [zGLados](https://github.com/zGLados). Changes from other contributors are reviewed before they are merged.
-- Approvers: [zGLados](https://github.com/zGLados) – every release is approved for signing by hand.
-- All team members use multi-factor authentication for GitHub and SignPath.
+- Download the installer only from the [GitHub releases](https://github.com/TacAM-DEV/TacAM-Hud/releases). Every installer is built by the [release workflow](.github/workflows/release.yml) on GitHub Actions from this public repository – never on a local machine.
+- The in-app updater only installs a download whose SHA-512 hash matches the one published with the release.
+- Committers and reviewers: [zGLados](https://github.com/zGLados). Changes from other contributors are reviewed before they are merged. Everyone with write access uses two-factor authentication on GitHub.
 
 ## Privacy
 

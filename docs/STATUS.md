@@ -23,11 +23,9 @@ Hand-over state for the next session. Latest release: **v0.4.0** (export / impor
 - Community setup (owner's wish: everyone can take part, no money involved): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), GitHub Discussions enabled (default categories: Ideas, Q&A, Show and tell …), issue chooser links to them. Starter issues #1–#5 were created and dropped again on 2026-10-11 (owner: contributors will take a while; the owner deletes them in the GitHub UI). Their ideas, for later: radar + banner for more maps (calibration from the CS2 overview txt: originX = -pos_x/scale, originY = pos_y/scale, pxPerU = ±1/scale), test community HUDs with the import, German website, tournament setup guide, test Stream Deck / shortcuts / Companion on Windows.
 - Ideas for later: hero video of the demo match, a feature tour with large images, a showcase of broadcasts from *Show and tell*; overlays / scenes on top of imported HUDs (makes "keep your HUD" complete – TacAM overlays only work with the TacAM HUD today).
 
-### Code signing (SignPath Foundation) – prepared, waiting for the owner
+### Code signing – declined (2026-12-21)
 
-- Prepared: README *Code signing policy* + *Privacy*, optional signing steps in `release.yml` (active once `SIGNPATH_ORGANIZATION_ID` is set), `apps/desktop/scripts/refresh-update-info.mjs` (tested locally with a fake signed exe), setup guide in `docs/development.md` → Code signing.
-- Owner: 2FA on GitHub is on; **applied at signpath.org on 2026-10-11** (category Gaming, individual maintainer, GitHub Actions; v0.2.0 release notes mention the code signing policy as required for the download page). Waiting for SignPath's answer by email – possibly they ask for more reputation (young repo), then re-apply with community links.
-- After the approval: follow the setup steps (2FA on SignPath, project/policy/artifact configuration, API token, GitHub variable + secret). First signed release = check signature, update from an unsigned version, SmartScreen.
+- SignPath Foundation declined the application; the owner accepts unsigned installers for now. README *Code signing* and the website FAQ explain the SmartScreen warning. The optional signing steps in `release.yml` stay inactive (no `SIGNPATH_ORGANIZATION_ID`), the setup guide in `docs/development.md` is kept for a later attempt.
 
 ### Export / import of settings – released in v0.4.0 (owner's wish, 2026-10-11)
 

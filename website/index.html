@@ -221,7 +221,7 @@
             <h2 id="start-title">Live in a few minutes</h2>
             <ol class="steps">
               <li>
-                <b>Install.</b> Download <a href="https://github.com/TacAM-DEV/TacAM-Hud/releases/latest">the installer</a> and run it. Code signing is being set up – if
+                <b>Install.</b> Download <a href="https://github.com/TacAM-DEV/TacAM-Hud/releases/latest">the installer</a> and run it. The installer is not code-signed – if
                 Windows SmartScreen warns, choose <i>More info → Run anyway</i>.
               </li>
               <li><b>Connect CS2.</b> Settings → <i>Install GSI config</i>, then restart CS2.</li>
@@ -296,14 +296,13 @@
             <div class="roadmap__col">
               <h3><span class="tag tag--next">Next</span></h3>
               <ul>
-                <li>Signed installer (no more SmartScreen warning)</li>
+                <li>TacAM overlays and scenes on top of imported HUDs</li>
               </ul>
             </div>
             <div class="roadmap__col">
               <h3><span class="tag tag--later">Later</span></h3>
               <ul>
                 <li>A smarter auto observer: follows duels, the bomb and the last player alive</li>
-                <li>TacAM overlays and scenes on top of imported HUDs</li>
                 <li>Your idea? <a href="https://github.com/TacAM-DEV/TacAM-Hud/discussions/categories/ideas">Suggest it</a></li>
               </ul>
             </div>
@@ -347,8 +346,8 @@
           <details>
             <summary>Why does Windows SmartScreen warn about the installer?</summary>
             <p>
-              The installer is not code-signed yet. Free signing through the SignPath Foundation for open-source projects is being set up; until then choose
-              <i>More info → Run anyway</i>. Every installer is built by GitHub Actions from the public source code.
+              The installer is not code-signed: the free signing program for open-source projects (SignPath Foundation) declined the application, and a paid
+              certificate is not planned for now. Choose <i>More info → Run anyway</i>. Every installer is built by GitHub Actions from the public source code.
             </p>
           </details>
           <details>
@@ -390,14 +389,13 @@
           <a href="https://github.com/TacAM-DEV/TacAM-Hud">GitHub</a>
           <a href="https://github.com/TacAM-DEV/TacAM-Hud/releases">Releases</a>
           <a href="https://github.com/TacAM-DEV/TacAM-Hud#documentation">Documentation</a>
-          <a href="https://github.com/TacAM-DEV/TacAM-Hud#code-signing-policy">Code signing policy</a>
+          <a href="https://github.com/TacAM-DEV/TacAM-Hud#code-signing">Code signing</a>
           <a href="https://github.com/TacAM-DEV/TacAM-Hud#privacy">Privacy (app)</a>
           <a href="https://github.com/TacAM-DEV/TacAM-Hud/blob/main/THIRD_PARTY.md">Credits</a>
           <a href="https://github.com/TacAM-DEV/TacAM-Hud/discussions">Discussions</a>
         </nav>
         <p class="footer__legal muted">
-          Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a> (being
-          set up). Counter-Strike is a trademark of Valve Corporation; TacAM HUD is not affiliated with or endorsed by Valve.
+          Counter-Strike is a trademark of Valve Corporation; TacAM HUD is not affiliated with or endorsed by Valve.
         </p>
       </div>
     </footer>
