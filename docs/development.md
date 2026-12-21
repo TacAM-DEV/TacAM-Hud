@@ -49,7 +49,7 @@ Note: `google-chrome --headless --screenshot` with `--virtual-time-budget` hangs
 
 ## Pull requests and code review
 
-A repository ruleset (*Copilot code review*, on `main`) asks GitHub Copilot to review every pull request automatically and again after new pushes; it does not block direct pushes. Bigger features are developed on a branch (`feat/<topic>`) and merged through a pull request after CI and the Copilot review; small fixes and docs go straight to `main`. Pull requests from contributors always go through CI and the review.
+Bigger features are developed on a branch (`feat/<topic>`) and merged through a pull request after CI and a review; small fixes and docs go straight to `main`. Pull requests from contributors always go through CI and a maintainer review. (There is no automatic Copilot review: its ruleset is disabled so the organization has no Copilot costs.)
 
 ## Versions and releases
 

@@ -202,4 +202,4 @@ GitHub's [privacy statement](https://docs.github.com/en/site-policy/privacy-poli
 
 ## License & credits
 
-GPL-3.0-only. Design: [TacAM-Hud-Skin](https://github.com/TacAM-DEV/TacAM-Hud-Skin). Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).
+GPL-3.0-only. Design: TacAM. Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).

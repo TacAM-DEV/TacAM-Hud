@@ -6,11 +6,11 @@ Hand-over state for the next session. Latest release: **v0.4.0** (export / impor
 
 ### Repository moved (2026-12-21)
 
-- Repo transferred from `zGLados/TacAM-Hud` to `TacAM-DEV/TacAM-Hud` (GitHub redirects the old URLs, so installed versions still find updates). Updater owner, bug-report links and all docs point to the new address. Still to do: upload `website/index.html`; tell SignPath the new repo URL; check whether Copilot code review works under the organization's plan.
+- Repo transferred from `zGLados/TacAM-Hud` to `TacAM-DEV/TacAM-Hud` (GitHub redirects the old URLs, so installed versions still find updates). Updater owner, bug-report links and all docs point to the new address. Website uploaded. The *Copilot code review* ruleset is disabled (no Copilot costs for the organization); the design repo `TacAM-Hud-Skin` is private and no longer linked from the docs.
 
 ### Code review (2026-10-12)
 
-- Ruleset *Copilot code review* on `main` (id 24939282): Copilot reviews every pull request automatically (also after new pushes). Bigger features now go through a branch + pull request, small fixes and docs straight to `main` (see `docs/development.md` → Pull requests and code review). Not yet seen in action – the first pull request shows whether Copilot is available on the owner's plan.
+- Ruleset *Copilot code review* on `main` (id 24939282) is **disabled** since 2026-12-21 (no Copilot costs for the organization). Bigger features now go through a branch + pull request, small fixes and docs straight to `main` (see `docs/development.md` → Pull requests and code review).
 
 ### Continuing on another PC (2026-10-12)
 
