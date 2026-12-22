@@ -8,6 +8,9 @@ All notable changes to TacAM HUD. Versions follow [semantic versioning](https://
 - The repository moved to the **TacAM-DEV** organization: [github.com/TacAM-DEV/TacAM-Hud](https://github.com/TacAM-DEV/TacAM-Hud). Old links redirect; the in-app update check and the *Report a problem* link use the new address.
 - Code signing via SignPath Foundation is off the table (the application was declined): README, website and docs now say plainly that the installer is unsigned and why SmartScreen warns. The roadmap's next step is TacAM overlays on top of imported HUDs.
 
+### Fixed
+- The HUD overlay window (Alt+H) is no longer fixed at 1920×1080 and now fits any display size.
+
 ## [0.4.0] – 2026-10-11
 
 ### Added
