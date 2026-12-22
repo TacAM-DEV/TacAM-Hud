@@ -2,14 +2,14 @@
 
 All notable changes to TacAM HUD. Versions follow [semantic versioning](https://semver.org/): new features raise the minor version (0.**2**.0), fixes the patch version (0.2.**1**); 1.0.0 comes once TacAM has carried a real broadcast. Betas (`-beta.N`) are test builds before a release – see [docs/development.md](docs/development.md#versions-and-releases).
 
-## Unreleased
+## [0.4.1] – 2026-12-22
 
 ### Changed
 - The repository moved to the **TacAM-DEV** organization: [github.com/TacAM-DEV/TacAM-Hud](https://github.com/TacAM-DEV/TacAM-Hud). Old links redirect; the in-app update check and the *Report a problem* link use the new address.
 - Code signing via SignPath Foundation is off the table (the application was declined): README, website and docs now say plainly that the installer is unsigned and why SmartScreen warns. The roadmap's next step is TacAM overlays on top of imported HUDs.
 
 ### Fixed
-- The HUD overlay window (Alt+H) is no longer fixed at 1920×1080 and now fits any display size.
+- The HUD overlay window (Alt+H) is no longer fixed at 1920×1080 and now fits any display size: it opens on the display with the mouse cursor, and the HUD and the full-screen scenes scale to it (thanks to @axmc1, [#6](https://github.com/TacAM-DEV/TacAM-Hud/pull/6)).
 
 ## [0.4.0] – 2026-10-11
 
@@ -112,6 +112,7 @@ Camera control is complete: players, CS2 auto director, saved views and saved, s
 ## [0.1.0] – 2026-10-10
 - First release: broadcast HUD, live statistics, scenes, director, manager, Windows app.
 
+[0.4.1]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.4.1
 [0.4.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.4.0
 [0.3.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.3.0
 [0.2.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.2.0

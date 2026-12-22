@@ -147,7 +147,7 @@ Defaults below; every action (scenes, overlays, HUD elements, team swaps) can ge
 | `Alt+N` | Toggle enlarged radar |
 | `Alt+O` | Show/hide the HUD |
 | `Alt+F` | Reload all HUDs |
-| `Alt+H` | HUD overlay window (while the app window is focused) |
+| `Alt+H` | HUD overlay window on the display with the mouse cursor, scaled to its size (while the app window is focused) |
 
 ## Documentation
 

@@ -1,8 +1,12 @@
 # Project status
 
-Hand-over state for the next session. Latest release: **v0.4.0** (export / import of settings as a zip on every page, Settings → Backup & transfer; community files and Discussions). Before: v0.3.0 (CSV export, fixed saving of camera paths in the desktop app, GitHub buttons, code signing prepared). Versioning since v0.2.0: semantic versions, `CHANGELOG.md`, betas as GitHub pre-releases (beta channel not tried yet – the first beta tests it).
+Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay window fits any display size, updater points to TacAM-DEV). Before: v0.4.0 (export / import of settings as a zip on every page, Settings → Backup & transfer; community files and Discussions), v0.3.0 (CSV export, fixed saving of camera paths in the desktop app, GitHub buttons, code signing prepared). Versioning since v0.2.0: semantic versions, `CHANGELOG.md`, betas as GitHub pre-releases (beta channel not tried yet – the first beta tests it).
 
 ## Open tasks
+
+### HUD overlay window (v0.4.1, PR #6 by axmc1)
+
+- `App.tsx` → `useScale` sets `--hud-scale` (design size 1920×1080), `#root` in `base.css` scales HUD and scenes. Checked in the browser at 1080p (pixel-identical to before), 1440p, 4K and ultrawide. **Owner to test on Windows:** Alt+H on a display that is not 1080p and with several monitors, and the in-app update from v0.4.0.
 
 ### Repository moved (2026-12-21)
 
