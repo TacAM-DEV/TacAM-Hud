@@ -2,6 +2,13 @@
 
 All notable changes to TacAM HUD. Versions follow [semantic versioning](https://semver.org/): new features raise the minor version (0.**2**.0), fixes the patch version (0.2.**1**); 1.0.0 comes once TacAM has carried a real broadcast. Betas (`-beta.N`) are test builds before a release – see [docs/development.md](docs/development.md#versions-and-releases).
 
+## [Unreleased]
+
+### Fixed
+- **Radar positions on Cache, Train and Ancient:** players, grenades and the bomb were drawn up to 22 px (Cache, towards B), 15 px (Train) and 9 px (Ancient) of the 1024 px radar image away from their real place. The new calibration was checked against player positions from real matches.
+- **Nuke radar:** the floors now split at the height CS2 uses (-495 instead of -450), so players between the two are no longer drawn beside the lower floor.
+- Imported LHM / JTs-Hud HUDs that load the radar maps from TacAM get the corrected values too.
+
 ## [0.4.1] – 2026-12-22
 
 ### Changed

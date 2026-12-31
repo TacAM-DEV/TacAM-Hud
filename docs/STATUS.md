@@ -4,6 +4,10 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 
 ## Open tasks
 
+### Radar calibration (unreleased, 2026-12-31)
+
+- Cache, Train and Ancient recalibrated in `packages/shared/src/radar.ts`, Nuke floor split -450 → -495 (value from the CS2 overview file). Method: image matched against the setpos.gg maps (which use the CS2 overview origin and scale), then checked with player positions from real matches (own demos, [CS2CD dataset](https://huggingface.co/datasets/CS2CD/CS2CD.Counter-Strike_2_Cheat_Detection)). Share of positions more than 3 px beside the drawn map, before → after: Cache 1.3–1.6 % → 0.03 %, Train 0.8–1.1 % → 0 %, Ancient 0.3–0.4 % → 0 %. Mirage, Anubis, Overpass, Inferno, Nuke and Vertigo were fine (≤ 0.5 %) apart from the Nuke split; Dust2 only compared with the image (≤ 1 px).
+
 ### HUD overlay window (v0.4.1, PR #6 by axmc1)
 
 - `App.tsx` → `useScale` sets `--hud-scale` (design size 1920×1080), `#root` in `base.css` scales HUD and scenes. Checked in the browser at 1080p (pixel-identical to before), 1440p, 4K and ultrawide. **Owner to test on Windows:** Alt+H on a display that is not 1080p and with several monitors, and the in-app update from v0.4.0.
