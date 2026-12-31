@@ -100,10 +100,10 @@ const alive = (players: Player[]) => players.filter((p) => p.state.health > 0).l
 
 /** One line under the clock: the most important message of the moment. */
 function Notice({ game, sides, winner }: { game: CSGO; sides: Sides; winner: Team | null }) {
-  const rounds = useHud((s) => s.stats.rounds);
   const { phase } = game.phase_countdowns;
   if (winner) {
-    const outcome = rounds[rounds.length - 1]?.outcome ?? '';
+    // CS2 has already counted the finished round here; without its entry there is no reason to show yet.
+    const outcome = game.map.rounds.find((r) => r.round === game.map.round)?.outcome ?? '';
     const reason = OUTCOMES.find(([suffix]) => outcome.endsWith(suffix))?.[1];
     return (
       <div className="top-bar__notice" data-side={winner.side}>
