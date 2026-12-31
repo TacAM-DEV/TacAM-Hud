@@ -84,7 +84,7 @@ export const KillDeath = ({ player, effects }: { player: Player; effects: HitEff
 export const RoundKills = ({ player }: { player: Player }) =>
   player.state.round_kills > 0 ? (
     <span className="round-kills">
-      <KillsIcon />
+      <KillsIcon className="round-kills__icon" />
       {player.state.round_kills}
     </span>
   ) : null;

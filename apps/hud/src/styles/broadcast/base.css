@@ -94,6 +94,17 @@
   inset: 0;
   transition: opacity 0.4s;
 }
+/*
+ * Own layers all the time: otherwise every animation (kill feed, death flash) moves the
+ * text next to it to another layer and back, and the whole HUD flickers for a moment.
+ * Not `transform`: that draws text blurred as soon as the HUD is scaled (window ≠ 1080p).
+ */
+.broadcast > *,
+.feed__kill,
+.player-row,
+.player-tile {
+  will-change: opacity;
+}
 .broadcast.is-hidden {
   opacity: 0;
 }
@@ -174,6 +185,7 @@
 }
 .round-kills {
   flex: none;
+  animation: appear 0.4s;
   height: 20px;
   padding: 0 5px;
   display: flex;
@@ -185,9 +197,14 @@
   font-weight: 700;
   line-height: 1;
 }
-.broadcast-root .round-kills svg {
+.broadcast-root .round-kills svg.round-kills__icon {
   height: 13px;
   fill: var(--c-ink);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes new-kill {
   12%,
