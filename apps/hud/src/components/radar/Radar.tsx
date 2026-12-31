@@ -1,7 +1,7 @@
 import type { Bomb, CSGO, Grenade, Player } from 'csgogsi';
 import { normalizeMapName } from '@tacam/shared';
 import { GSI, useHud } from '../../state/store';
-import { RADAR_CONTENT_TOP, RADAR_MAPS, type RadarMap, type RadarTransform } from './maps';
+import { radarFor, type RadarMap, type RadarTransform } from './maps';
 
 /** Space between the map strip and the visible radar image. */
 const RADAR_GAP = 6;
@@ -186,21 +186,22 @@ function BombMarker({ bomb, map }: { bomb: Bomb | null; map: RadarMap }) {
 
 export function Radar({ game, size }: { game: CSGO; size: number }) {
   const cameraMode = useHud((s) => s.camera.mode);
-  const mapName = normalizeMapName(game.map.name);
+  const radarStyle = useHud((s) => s.config.radar.style);
+  const radar = radarFor(normalizeMapName(game.map.name), radarStyle);
   const offset = (size - (size * size) / 1024) / 2;
   // The map is drawn 1.15× larger around its center (radar.css), so it starts
   // 0.075·size above the box; shift it so the image content starts GAP below the strip.
-  const contentTop = RADAR_CONTENT_TOP[mapName] ?? 0;
+  const contentTop = radar?.contentTop ?? 0;
   const marginTop = RADAR_GAP + 0.075 * size - (contentTop * 1.15 * size) / 1024;
   const style = { width: size, height: size, transform: `scale(${size / 1024})`, top: -offset, left: -offset, marginTop };
-  const map = RADAR_MAPS[mapName];
-  if (!map) {
+  if (!radar) {
     return (
       <div className="radar" style={style}>
         Unsupported map
       </div>
     );
   }
+  const { map } = radar;
   // No observed marker while a HLAE camera / path shows the map instead of a player.
   const observed = cameraMode === 'game' ? (game.player?.steamid ?? null) : null;
   const players = game.players.flatMap((p) => radarPlayers(p, observed, map));

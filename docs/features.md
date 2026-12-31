@@ -56,7 +56,7 @@ Besides the built-in TacAM HUD, **Setup → HUDs** imports HUDs built on the LHM
 
 `apps/server/src/lhm.ts` emulates what those HUDs expect from LHM:
 - **Socket.io:** handshake `started` → `readyToRegister` → `register(name)`; imported HUDs join the `lhm` room and get `update` with the raw GSI payload (coaches removed), `hud_config`, `hud_action`, `keybindAction` and `refreshHUD`. TacAM's own HUD gets its `update` only in the `hud` room, so the two formats never mix. Radar/HUD actions and "reload HUDs" reach both.
-- **REST:** `/api/match`, `/api/match/current`, `/api/teams` and `/api/players` (also with `_id`/`team` fields and `?steamids=`), `/api/teams/:id`, `/api/teams/logo/:id`, `/api/players/avatar/steamid/:id`, `/api/game-maps/cs2` (+ radar images, from `packages/shared/src/radar.ts` and the built TacAM HUD), `/api/tournament` and `/api/camera` (empty). Country flags (`/files/img/flags/…`) answer with an empty image.
+- **REST:** `/api/match`, `/api/match/current`, `/api/teams` and `/api/players` (also with `_id`/`team` fields and `?steamids=`), `/api/teams/:id`, `/api/teams/logo/:id`, `/api/players/avatar/steamid/:id`, `/api/game-maps/cs2` (+ radar images, from `packages/shared/src/radar.ts` and the built TacAM HUD; always the TacAM style, Office, Italy and Cobblestone from setpos.gg), `/api/tournament` and `/api/camera` (empty). Country flags (`/files/img/flags/…`) answer with an empty image.
 - **Settings panel:** the HUD's `panel.json` is rendered as a form (text, checkbox, select, image, team, match, player, action buttons); values are stored per HUD in `settings.hudPanels` and sent as `hud_config` with team/match/player ids expanded to objects; image inputs are served at `/api/huds/<dir>/<section>/<input>`. `keybinds.json` actions appear as buttons.
 
 Not supported: LHM cameras, tournaments, Scout AI and cloud features. TacAM overlays, scenes and signals only apply to the TacAM HUD. An imported HUD runs its own code with access to the API – only import trusted HUDs.
@@ -95,7 +95,11 @@ OBS keeps a browser source loaded across TacAM updates: the socket reconnects, b
 
 ## HUD configuration ("panel")
 
-`HudConfig`: trivia, side boxes (title/subtitle/logo), player and match preview, swap teams, keep team sides after halftime, radar size, visibility of individual elements, team logo as avatar. Changes reach all HUDs immediately via Socket.io. HUD actions (`radarBigger`, `radarSmaller`, `toggleRadarView`, `toggleHud`) are transient and come from shortcuts or buttons.
+`HudConfig`: trivia, side boxes (title/subtitle/logo), player and match preview, swap teams, keep team sides after halftime, radar size and style, visibility of individual elements, team logo as avatar. Changes reach all HUDs immediately via Socket.io. HUD actions (`radarBigger`, `radarSmaller`, `toggleRadarView`, `toggleHud`) are transient and come from shortcuts or buttons.
+
+**Radar style** (Director → HUD elements, `radar.style`): *TacAM* (default) or *setpos.gg* – more detailed maps with stairs, heights, boxes and spawns, from [setposgg/cs2-minimaps](https://github.com/setposgg/cs2-minimaps) (CC BY 4.0). Office, Italy and Cobblestone only exist in the setpos.gg style and use it in both settings. Nuke and Vertigo show both floors below each other in both styles.
+
+![Cache and Nuke in the TacAM radar style (left) and the setpos.gg style (right)](images/radar-styles.webp)
 
 ## Theme editor
 

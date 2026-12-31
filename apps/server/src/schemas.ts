@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HUD_OVERLAYS, SCENE_IDS, SIGNAL_EVENTS, THEME_COLOR_KEYS } from '@tacam/shared';
+import { HUD_OVERLAYS, RADAR_STYLES, SCENE_IDS, SIGNAL_EVENTS, THEME_COLOR_KEYS } from '@tacam/shared';
 import { isAccelerator, type TriggerAction } from './actions.js';
 
 /** Zod schemas shared by the REST API (api.ts) and the settings import (transfer.ts). */
@@ -60,7 +60,7 @@ export const hudConfigSchema = z.object({
   keepTeamSides: z.boolean(),
   overlay: z.enum(HUD_OVERLAYS),
   comparison: z.object({ left: nullableStr, right: nullableStr }),
-  radar: z.object({ size: z.number().min(150).max(900), enlarged: z.boolean() }),
+  radar: z.object({ size: z.number().min(150).max(900), enlarged: z.boolean(), style: z.enum(RADAR_STYLES).default('tacam') }),
   visibility: z.object({
     hud: z.boolean(),
     radar: z.boolean(),

@@ -4,6 +4,11 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 
 ## Open tasks
 
+### Radar style setpos.gg (unreleased, branch `feat/radar-styles`)
+
+- `radar.style` in `HudConfig`, `radarFor()` in `apps/hud/src/components/radar/maps.ts`, images from `tools/radar/setpos.py`. Checked with real player positions on 12 maps (≥ 99.8 % on the drawn map; no position data for Cobblestone, its calibration equals the CS2 overview file) and in the browser on all 13. **Owner to test:** a demo with the style switched in the Director.
+- Not done: Cobblestone in the veto / match map list (no banner image yet).
+
 ### Radar calibration (unreleased, 2026-12-31)
 
 - Cache, Train and Ancient recalibrated in `packages/shared/src/radar.ts`, Nuke floor split -450 → -495 (value from the CS2 overview file). Method: image matched against the setpos.gg maps (which use the CS2 overview origin and scale), then checked with player positions from real matches (own demos, [CS2CD dataset](https://huggingface.co/datasets/CS2CD/CS2CD.Counter-Strike_2_Cheat_Detection)). Share of positions more than 3 px beside the drawn map, before → after: Cache 1.3–1.6 % → 0.03 %, Train 0.8–1.1 % → 0 %, Ancient 0.3–0.4 % → 0 %. Mirage, Anubis, Overpass, Inferno, Nuke and Vertigo were fine (≤ 0.5 %) apart from the Nuke split; Dust2 only compared with the image (≤ 1 px).

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RADAR_CALIBRATION } from './radar.js';
+import { RADAR_CALIBRATION, SETPOS_CALIBRATION, radarStyleFor } from './radar.js';
 
 /** World position → pixel on the 1024 px radar image. */
 const project = (map: string, [x, y]: [number, number]) => {
@@ -28,5 +28,20 @@ describe('radar calibration', () => {
     const split = (map: string) => RADAR_CALIBRATION[map].map((l) => l.minHeight ?? l.maxHeight);
     expect(split('de_nuke')).toEqual([-495, -495]);
     expect(split('de_vertigo')).toEqual([11700, 11700]);
+  });
+
+  it('has a setpos.gg radar for every map and falls back to it', () => {
+    for (const map of Object.keys(RADAR_CALIBRATION)) expect(SETPOS_CALIBRATION[map]?.length, map).toBeGreaterThan(0);
+    expect(radarStyleFor('de_cache', 'tacam')).toBe('tacam');
+    expect(radarStyleFor('de_cache', 'setpos')).toBe('setpos');
+    expect(radarStyleFor('cs_office', 'tacam')).toBe('setpos');
+  });
+
+  it('shares scale and x position between the stacked floors', () => {
+    for (const map of ['de_nuke', 'de_vertigo']) {
+      const [high, low] = SETPOS_CALIBRATION[map];
+      expect([low.originX, low.pxPerUX, low.pxPerUY]).toEqual([high.originX, high.pxPerUX, high.pxPerUY]);
+      expect(low.originY).toBeGreaterThan(high.originY);
+    }
   });
 });

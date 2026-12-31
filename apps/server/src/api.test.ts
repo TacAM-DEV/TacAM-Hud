@@ -157,6 +157,10 @@ describe('API', () => {
     const coach = '76561198999999999';
     await fetch(`${base}/players`, json('POST', { steamid: coach, username: 'coach', firstName: '', lastName: '', country: null, avatar: null, teamId: null, isCoach: true, extra: {} }));
     const config = await (await fetch(`${base}/hud/config`)).json();
+    // Clients and exports from before v0.5 do not know the radar style.
+    const legacy = await fetch(`${base}/hud/config`, json('PUT', { ...config, radar: { size: 366, enlarged: false } }));
+    expect((await legacy.json()).radar.style).toBe('tacam');
+    expect((await fetch(`${base}/hud/config`, json('PUT', { ...config, radar: { ...config.radar, style: 'nope' } }))).status).toBe(400);
     const setKeep = (keepTeamSides: boolean) => fetch(`${base}/hud/config`, json('PUT', { ...config, keepTeamSides }));
 
     const player = (side: 'CT' | 'T', slot: number) => ({
@@ -445,6 +449,7 @@ describe('API', () => {
     expect((await (await fetch(`${base}/teams/${teams[0].id}`)).json()).name).toBe(teams[0].name);
     const maps = await (await fetch(`${base}/game-maps/cs2`)).json();
     expect(maps.find((m: { lhmId: string }) => m.lhmId === 'de_nuke').radars).toHaveLength(2);
+    expect(maps.find((m: { lhmId: string }) => m.lhmId === 'cs_office')).toMatchObject({ name: 'office', inVetoPool: false });
     expect((await fetch(`${base}/match/current`)).status).toBe(200);
 
     expect((await fetch(`${base}/huds/${hud.dir}`, { method: 'DELETE' })).status).toBe(204);
