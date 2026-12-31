@@ -11,6 +11,7 @@ import { createActions, type TriggerAction } from './actions.js';
 import { ObsBridge } from './obs.js';
 import { GameConsole } from './game.js';
 import { CameraControl, commandLines, killFeedCommand, mapLoadWatcher } from './camera.js';
+import { AutoObserver } from './observer/observer.js';
 import { attachLhmSocket, buildHudConfig, lhmRoutes, type PanelSection } from './lhm.js';
 import { hudFile, hudsDir } from './huds.js';
 import { SignalEngine } from './signals.js';
@@ -73,7 +74,8 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
       toConsole('Map load commands', async () => {
         const settings = store.doc('settings');
         await gameConsole.sendAll([...commandLines(settings.mapLoadCommands), killFeedCommand(store.doc('hudConfig').design)]);
-        await (settings.freeCameraOnMapLoad ? cameraControl.free() : cameraControl.release());
+        // The auto observer starts with the players right away.
+        await observer.own(() => (settings.freeCameraOnMapLoad && !settings.observer.enabled ? cameraControl.free() : cameraControl.release()));
       }),
     () =>
       toConsole('Main menu commands', async () => {
@@ -81,7 +83,8 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
       })
   );
   const cameraControl = new CameraControl(gameConsole, store.dataDir, (state) => io.emit('camera', state));
-  const actions = createActions(store, live, io, cameraControl);
+  const observer = new AutoObserver(store, cameraControl, gameConsole);
+  const actions = createActions(store, live, io, cameraControl, observer);
   const obs = new ObsBridge(store);
   const signals = new SignalEngine(store, actions, obs, (side) => live.displaySlot(side));
   live.onEvents = (events) => signals.handle(events);
@@ -140,7 +143,7 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
 
   app.use(authMiddleware(store));
   app.use('/api', lhmRoutes(store, live, uploadsDir, options.hudDir));
-  app.use('/api', createApi({ store, live, io, actions, obs, signals, gameConsole, cameraControl, uploadsDir, gsiPort, demo }));
+  app.use('/api', createApi({ store, live, io, actions, obs, signals, gameConsole, cameraControl, observer, uploadsDir, gsiPort, demo }));
   app.use(
     '/uploads',
     express.static(uploadsDir, {
@@ -177,6 +180,8 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
     if (demo.running) demo.stop();
     live.ingest(raw);
     onGsiMap(raw.map?.name);
+    // The payload without coaches, as the HUD gets it.
+    observer.onUpdate(live.lastRaw ?? raw);
     res.status(200).end();
   });
   const gsiHttp = createServer(gsiApp);

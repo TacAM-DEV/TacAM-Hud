@@ -5,6 +5,7 @@ import { EventEmitter } from 'node:events';
 import { DEFAULT_KEYBINDS } from './actions.js';
 import {
   DEFAULT_HUD_CONFIG,
+  DEFAULT_OBSERVER,
   DEFAULT_SCENE,
   DEFAULT_THEME,
   type HudConfig,
@@ -15,6 +16,7 @@ import {
   type Theme,
   type CameraPath,
   type CameraShot,
+  type ObserverSettings,
   type ObsSettings,
   type SignalRule,
 } from '@tacam/shared';
@@ -44,6 +46,8 @@ export interface Settings {
   cameraPaths: CameraPath[];
   /** Enter the HLAE free camera when a map / demo is loaded (else: back to the game view). */
   freeCameraOnMapLoad: boolean;
+  /** Auto observer: picks the player and moves the camera, see observer/. */
+  observer: ObserverSettings;
   /** Console commands (one per line) when a map / demo is loaded and when CS2 is back in the main menu. */
   mapLoadCommands: string;
   menuCommands: string;
@@ -93,6 +97,7 @@ const defaults = (): Database => ({
     cameraShots: [],
     cameraPaths: [],
     freeCameraOnMapLoad: true,
+    observer: DEFAULT_OBSERVER,
     betaUpdates: false,
     mapLoadCommands: '// only the kill feed of the CS2 HUD; keep rendering when tabbed out\ncl_draw_only_deathnotices 1\nengine_no_focus_sleep 0',
     menuCommands: 'cl_draw_only_deathnotices 0\nengine_no_focus_sleep 60',

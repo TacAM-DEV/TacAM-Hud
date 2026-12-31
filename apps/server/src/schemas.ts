@@ -112,6 +112,21 @@ export const commandText = z
 
 export const pathSchema = z.object({ name: str.min(1).max(60), shotIds: z.array(str).min(2).max(20), duration: z.number().min(0.5).max(120), hold: z.boolean() });
 
+const bonus = z.number().min(0).max(500);
+export const observerSchema = z
+  .object({
+    enabled: z.boolean(),
+    mode: z.enum(['action', 'prediction']),
+    minSeconds: z.number().min(1).max(30),
+    maxSeconds: z.number().min(5).max(120),
+    xray: z.boolean(),
+    flightsInFreezetime: z.boolean(),
+    flightsInTimeouts: z.boolean(),
+    resumeAfter: z.number().min(3).max(300),
+    bonus: z.object({ awp: bonus, scout: bonus, ak47: bonus, damage: bonus, upset: bonus, sniperKill: bonus }).partial(),
+  })
+  .partial();
+
 const finite = z.number().finite();
 export const shotSchema = z.object({
   id: str.min(1).max(64),

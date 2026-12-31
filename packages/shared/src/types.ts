@@ -493,6 +493,47 @@ export interface CameraState {
   autoDirector: boolean;
 }
 
+/** Auto observer (apps/server/src/observer): TacAM picks the player and moves the CS2 camera. */
+export interface ObserverSettings {
+  enabled: boolean;
+  /** `action`: duels, kills and damage by rules; `prediction`: a model estimates who gets the next kill. */
+  mode: 'action' | 'prediction';
+  /** Shortest (mode `action`) / longest time on one player in live rounds, in seconds. */
+  minSeconds: number;
+  maxSeconds: number;
+  /** X-ray on while following players, off during camera flights. Off: X-ray is left alone. */
+  xray: boolean;
+  /** Play the saved camera paths of the map in breaks. */
+  flightsInFreezetime: boolean;
+  flightsInTimeouts: boolean;
+  /** Seconds without a manual camera move until the observer takes over again. */
+  resumeAfter: number;
+  /** Extra points for weapons and events; higher = the camera prefers them more. */
+  bonus: { awp: number; scout: number; ak47: number; damage: number; upset: number; sniperKill: number };
+}
+
+export const DEFAULT_OBSERVER: ObserverSettings = {
+  enabled: false,
+  mode: 'action',
+  minSeconds: 4,
+  maxSeconds: 15,
+  xray: true,
+  flightsInFreezetime: false,
+  flightsInTimeouts: false,
+  resumeAfter: 10,
+  bonus: { awp: 30, scout: 15, ak47: 5, damage: 40, upset: 150, sniperKill: 100 },
+};
+
+export interface ObserverStatus {
+  /** `waiting`: no live game data; `paused`: someone moved the camera by hand. */
+  state: 'off' | 'waiting' | 'active' | 'flight' | 'paused' | 'error';
+  error: string | null;
+  /** Steam id of the player on camera. */
+  target: string | null;
+  /** Seconds until a pause ends; null while a manual camera is still up. */
+  resumesIn: number | null;
+}
+
 export interface HudBootstrap {
   config: HudConfig;
   theme: Theme;

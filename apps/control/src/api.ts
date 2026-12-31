@@ -16,6 +16,8 @@ import type {
   CameraPath,
   CameraShot,
   CameraState,
+  ObserverSettings,
+  ObserverStatus,
   ObsSettings,
   ObsStatus,
   SignalLogEntry,
@@ -90,6 +92,7 @@ export interface CameraStatus {
   mapLoadCommands: string;
   menuCommands: string;
   camera: CameraState;
+  observer: { settings: ObserverSettings; status: ObserverStatus };
 }
 
 export interface HlaeStatus {
@@ -210,6 +213,9 @@ export const api = {
     autoDirector: (on: boolean) => request<CameraState>('POST', '/camera-control/auto-director', { on }),
     options: (o: Partial<Pick<CameraStatus, 'freeCameraOnMapLoad' | 'mapLoadCommands' | 'menuCommands'>>) =>
       request<Pick<CameraStatus, 'freeCameraOnMapLoad' | 'mapLoadCommands' | 'menuCommands'>>('PUT', '/camera-control/options', o),
+    observer: (patch: Partial<Omit<ObserverSettings, 'bonus'>> & { bonus?: Partial<ObserverSettings['bonus']> }) =>
+      request<CameraStatus['observer']>('PUT', '/camera-control/observer', patch),
+    resumeObserver: () => request<ObserverStatus>('POST', '/camera-control/observer/resume'),
     step: (direction: 'next' | 'prev') => request<void>('POST', '/camera-control/step', { direction }),
   },
   hlae: {

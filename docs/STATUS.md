@@ -7,8 +7,12 @@ Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg rada
 ### New HUD designs (branch `feat/new-huds`, not released)
 
 - `columns` and `row` next to `classic`: layout, overlays, scenes, radar, kill feed, colors in the theme editor. The classic HUD was compared pixel by pixel with v0.5.0 (only the radar crosses of dead players differ, a fix).
-- Checked with the demo match and fixtures in the browser. **Open:** run in CS2 with a demo (does `cl_drawhud_force_deathnotices -1` hide the kill feed of CS2?), screenshots for README / website, map pictures for all maps (only Mirage, Anubis and Nuke have a provisional one).
+- **Run in CS2** with a Mirage demo (both designs, X-ray on): kill feed of CS2 is hidden, observed player, freezetime, round win. Fixed on the way: scroll bar that moved the HUD on every kill, flicker, moving numbers, late player pictures, blurred team name on scaled HUDs. **Open:** screenshots for README / website, map pictures for all maps (only Mirage, Anubis and Nuke have a provisional one).
 - Later: look of the control panel and website to match, player cameras, map flyovers for BRB.
+
+### Auto observer (branch `feat/new-huds`, not released)
+
+- `apps/server/src/observer/`, port of cs2-better-autodirector (Go). Same recorded match through both: 132 of 138 decisions identical, the rest are ties the Go version breaks at random. Run in CS2 with the Mirage demo in both modes: CS2 was on the chosen player in 381 of 383 samples; pause after a manual camera path and taking over again worked. **Open:** live match / GOTV, timeouts, defuse, tuning – in the 9 recorded minutes (40 kills) the killer was on camera in 12 (action) and 16 (prediction) cases, too little data to change the default.
 
 ### Statistics (v0.5.0)
 
@@ -70,7 +74,7 @@ Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg rada
 - **Console commands on demo / map load and back in the menu – released in v0.1.19** (Camera page, last card; defaults `cl_draw_only_deathnotices 1/0`, `engine_no_focus_sleep 0/60`). Tested against a fake console. Open question: CS2 kill feed or TacAM kill feed in the stream (both visible = duplicate).
 - **Saved camera paths – v0.2.0** (owner's test: paths smoother ✓, player hidden / back ✓; saving did nothing in the desktop app → fixed in v0.3.0, `window.prompt` unsupported in Electron; owner confirmed v0.3.0 on 2026-10-11: saving / renaming paths and the CSV export work): name per map, ▶ one click, Edit/Update, action `camera-path-<id>` for Stream Deck / shortcuts / signals.
 - **Camera page in tabs, camera mode, CS2 auto director – v0.1.19** (owner's wishes): tabs *Players & director* / *Views & paths* / *Setup*; during free camera / view / path the HUD shows no focused player; button + action for `spec_autodirector`. Owner confirmed: `spec_autodirector 1` works in a demo via the console. Owner's v0.1.19 test showed the player during a path: the OBS / overlay HUD still ran the v0.1.18 code (not reloaded after the update) – reproduced the path locally, works with a fresh HUD. Fix (v0.2.0): the HUD reloads itself when the server ships a new HUD build, but only unseen (HUD hidden or 5 s without game data – owner: viewers must not see a reload); *Stay on the last view* now defaults to off (owner expected the camera to go back to the player). Smoother paths (owner's report): spline through the views, even speed, soft start/stop, speed hint. Owner to test again after the next release. Kill feed: owner uses the CS2 one (TacAM kill feed stays off by default).
-- **Later: own auto observer (#17)** – smarter than CS2's auto director – on the same console bridge (switch to the player in the duel / with the bomb / last alive, with a minimum dwell time, manual takeover pauses it).
+- Own auto observer (#17): built, see *Auto observer* above.
 - Other ideas: Stream Deck / shortcut actions per saved view, signals → camera (e.g. round start → overview path).
 
 - HUD import (LHM / JTs-Hud format) **done**, released in v0.1.10. Tested with the official LHM CS2 default HUD (lexogrine/cs2-react-hud, built locally): live data, teams, radar, match series, settings panel (trivia, side boxes). Still to test: other community HUDs and a JTs-Hud HUD package.
