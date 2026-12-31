@@ -9,6 +9,7 @@ const HUD_PORT = process.env.HUD_PORT ?? '13490';
 const GSI_PORT = process.env.GSI_PORT ?? '23490';
 const BASE = `http://localhost:${HUD_PORT}`;
 const API = `${BASE}/api`;
+const GSI_URL = `http://127.0.0.1:${GSI_PORT}/`;
 const DATA_DIR = path.resolve(ROOT, process.env.TACAM_DATA_DIR ?? '.data');
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
@@ -39,4 +40,4 @@ async function shotHud(page, name) {
   await page.screenshot({ path: path.join(OUT, `${name}.png`) });
 }
 
-module.exports = { ROOT, BASE, API, OUT, req, get, wait, scene, config, phase, feed, launch, shotHud };
+module.exports = { ROOT, BASE, API, GSI_URL, OUT, DATA_DIR, req, get, wait, scene, config, phase, feed, launch, shotHud };

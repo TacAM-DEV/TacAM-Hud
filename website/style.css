@@ -257,11 +257,16 @@ code {
 .hero__shot {
   margin: 0;
 }
-.hero__shot img,
+.hero__shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero__shot video,
 .shot img {
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: #3a3f46; /* the transparent HUD is shown on gray, like in OBS tests */
+  background: #3a3f46;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 @media (max-width: 900px) {
@@ -645,4 +650,8 @@ code.nowrap {
   .roadmap {
     grid-template-columns: 1fr;
   }
+}
+
+.gallery + .muted {
+  margin-top: 24px;
 }
