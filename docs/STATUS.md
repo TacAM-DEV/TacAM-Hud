@@ -4,13 +4,13 @@ Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg rada
 
 ## Open tasks
 
-### New HUD designs (branch `feat/new-huds`, not released)
+### New HUD designs (merged with PR #8, not released)
 
 - `columns` and `row` next to `classic`: layout, overlays, scenes, radar, kill feed, colors in the theme editor. The classic HUD was compared pixel by pixel with v0.5.0 (only the radar crosses of dead players differ, a fix).
 - **Run in CS2** with a Mirage demo (both designs, X-ray on): kill feed of CS2 is hidden, observed player, freezetime, round win. Fixed on the way: scroll bar that moved the HUD on every kill, flicker, moving numbers, late player pictures, blurred team name on scaled HUDs. **Open:** screenshots for README / website, map pictures for all maps (only Mirage, Anubis and Nuke have a provisional one).
 - Later: look of the control panel and website to match, player cameras, map flyovers for BRB.
 
-### Auto observer (branch `feat/new-huds`, not released)
+### Auto observer (merged with PR #8, not released)
 
 - `apps/server/src/observer/`, port of cs2-better-autodirector (Go). Same recorded match through both: 132 of 138 decisions identical, the rest are ties the Go version breaks at random. Run in CS2 with the Mirage demo in both modes: CS2 was on the chosen player in 381 of 383 samples; pause after a manual camera path and taking over again worked. **Open:** live match / GOTV, timeouts, defuse, tuning – in the 9 recorded minutes (40 kills) the killer was on camera in 12 (action) and 16 (prediction) cases, little data; prediction is the default (owner's decision), measure on more demos.
 
