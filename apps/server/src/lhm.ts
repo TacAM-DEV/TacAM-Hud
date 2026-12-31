@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Router } from 'express';
 import type { Socket } from 'socket.io';
-import { RADAR_CALIBRATION, type HudAction } from '@tacam/shared';
+import { ACTIVE_DUTY_MAPS, RADAR_CALIBRATION, SETPOS_CALIBRATION, type HudAction } from '@tacam/shared';
 import type { HudServer } from './io.js';
 import type { LiveHub } from './live.js';
 import type { Store } from './store.js';
@@ -41,12 +41,15 @@ export function emitRefresh(io: HudServer) {
   to(io, LHM_ROOM).emit('refreshHUD');
 }
 
+/** Imported HUDs always get the TacAM radars; maps without one come from setpos.gg. */
+const LHM_RADARS = { ...SETPOS_CALIBRATION, ...RADAR_CALIBRATION };
+
 /** Radar image of the built TacAM HUD (Vite names it e.g. assets/mirage-AbC123.png). */
 function radarImage(hudDir: string | undefined, map: string) {
   if (!hudDir) return null;
   const assets = path.join(hudDir, 'assets');
   if (!fs.existsSync(assets)) return null;
-  const short = map.replace(/^de_/, '');
+  const short = map in RADAR_CALIBRATION ? map.replace(/^de_/, '') : `setpos-${map.replace(/^(de|cs)_/, '')}`;
   const file = fs.readdirSync(assets).find((f) => f.startsWith(`${short}-`) && f.endsWith('.png'));
   return file ? path.join(assets, file) : null;
 }
@@ -88,12 +91,12 @@ export function lhmRoutes(store: Store, live: LiveHub, uploadsDir: string, hudDi
 
   api.get('/game-maps/cs2', (_req, res) =>
     res.json(
-      Object.entries(RADAR_CALIBRATION).map(([name, layers]) => ({
+      Object.entries(LHM_RADARS).map(([name, layers]) => ({
         _id: name,
-        name: name.replace(/^de_/, ''),
+        name: name.replace(/^(de|cs)_/, ''),
         lhmId: name,
         game: 'cs2',
-        inVetoPool: true,
+        inVetoPool: (ACTIVE_DUTY_MAPS as readonly string[]).includes(name),
         isActive: true,
         radars: layers.map((l, i) => ({
           id: i,

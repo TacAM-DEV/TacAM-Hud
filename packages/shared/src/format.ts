@@ -54,6 +54,7 @@ export function normalizeMapName(name: string): string {
 /** "de_mirage" → "Mirage" */
 export function prettyMapName(name: string): string {
   const base = normalizeMapName(name).replace(/^(de|cs|ar)_/, '');
+  if (base === 'cbble') return 'Cobblestone';
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 

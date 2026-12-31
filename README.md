@@ -27,7 +27,7 @@ Inspired by [JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) and [LHM.gg](ht
 
 | | |
 | --- | --- |
-| 🎯 **Broadcast HUD** | Match bar, team panels, spectated player, radar (10 maps incl. the updated Cache), kill feed, bomb/defuse timers, utility and money, map series, round history, sponsors – as a transparent 1920×1080 OBS browser source |
+| 🎯 **Broadcast HUD** | Match bar, team panels, spectated player, radar (13 maps incl. the updated Cache, two styles), kill feed, bomb/defuse timers, utility and money, map series, round history, sponsors – as a transparent 1920×1080 OBS browser source |
 | 📊 **Live statistics** | ADR, KAST (incl. trades), HS %, KPR, opening kills, clutches, multi-kills, HLTV 1.0 rating, round history and economy with buy classification |
 | 🧩 **Overlays** | Scoreboard, economy graph and player comparison over the live HUD; round win probability bar (estimate); teams can keep their HUD side after halftime; wingman / custom rounds per half |
 | 🎬 **Scenes** | Starting soon (optional countdown), BRB, technical pause, halftime, map veto, scoreboard, match end with MVP, upcoming matches, player to watch; background videos; automatic, by click (preview → take) or a fixed OBS URL per scene |
@@ -201,4 +201,4 @@ GitHub's [privacy statement](https://docs.github.com/en/site-policy/privacy-poli
 
 ## License & credits
 
-GPL-3.0-only. Design: TacAM. Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).
+GPL-3.0-only. Design: TacAM. Weapon/status icons and component structure based on [lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) (MIT), GSI parsing with [csgogsi](https://github.com/lexogrine/csgogsi) (MIT). Cache radar and map banners from [JTs-Hud/OpenHud](https://github.com/JohnTimmermann/JTs-Hud) (GPL-3.0). Minimaps by [setpos.gg](https://setpos.gg) ([CC BY 4.0](https://github.com/setposgg/cs2-minimaps)). Camera control uses [HLAE / advancedfx](https://github.com/advancedfx/advancedfx), downloaded separately at runtime. Details: [THIRD_PARTY.md](THIRD_PARTY.md).

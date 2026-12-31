@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { HudConfig, HudOverlay, SceneId, SceneState } from '@tacam/shared';
+import type { HudConfig, HudOverlay, RadarStyle, SceneId, SceneState } from '@tacam/shared';
 import { api, useData, useLive } from '../api';
 import { Card, Field, ImageUpload, PageHeader, Toggle, useRun } from '../components/ui';
 import { HudMonitor } from '../components/HudMonitor';
@@ -225,6 +225,12 @@ function HudControls() {
           Reload HUD
         </button>
       </div>
+      <Field label="Radar style" hint="The maps by setpos.gg (CC BY 4.0) show more detail. Office, Italy and Cobblestone always use them.">
+        <select value={config.radar.style} onChange={(e) => save({ radar: { ...config.radar, style: e.target.value as RadarStyle } })}>
+          <option value="tacam">TacAM</option>
+          <option value="setpos">setpos.gg (more detail)</option>
+        </select>
+      </Field>
       <Field label="Team logo as player avatar">
         <select value={config.replaceAvatars} onChange={(e) => save({ replaceAvatars: e.target.value as HudConfig['replaceAvatars'] })}>
           <option value="never">Never</option>

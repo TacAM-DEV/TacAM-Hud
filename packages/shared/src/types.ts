@@ -1,4 +1,5 @@
 import type { RoundRules } from './format.js';
+import type { RadarStyle } from './radar.js';
 import type { CaptainVeto } from './veto.js';
 
 // Domain types shared between server, HUD and control panel.
@@ -315,7 +316,7 @@ export interface HudConfig {
    * on the left, so without this the teams change sides at halftime.
    */
   keepTeamSides: boolean;
-  radar: { size: number; enlarged: boolean };
+  radar: { size: number; enlarged: boolean; style: RadarStyle };
   /** Elements the producer can toggle individually. */
   visibility: {
     hud: boolean;
@@ -351,7 +352,7 @@ export const DEFAULT_HUD_CONFIG: HudConfig = {
   matchPreview: { matchId: null, visible: false },
   swapTeams: false,
   keepTeamSides: false,
-  radar: { size: 366, enlarged: false },
+  radar: { size: 366, enlarged: false, style: 'tacam' },
   visibility: {
     hud: true,
     radar: true,
