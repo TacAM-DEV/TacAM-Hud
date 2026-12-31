@@ -1,0 +1,228 @@
+/* Match bar: teams, score, clock and the notice below it. */
+
+.top-bar {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 860px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.top-bar__main {
+  width: 100%;
+  height: 70px;
+  display: flex;
+}
+.top-bar__team {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  background: var(--c-panel);
+  clip-path: var(--left-cut);
+  transition: background 0.3s;
+}
+.top-bar__team[data-align='right'] {
+  flex-direction: row-reverse;
+  clip-path: var(--right-cut);
+}
+.top-bar__team.is-winner {
+  background: var(--side);
+  color: var(--on-side);
+}
+.top-bar__identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: inherit;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+.top-bar__logo,
+.top-bar__logo img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+}
+.top-bar__labels {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.top-bar__team[data-align='right'] .top-bar__labels {
+  align-items: flex-end;
+}
+.top-bar__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 700;
+}
+.top-bar__name.is-long {
+  font-size: 22px;
+}
+.top-bar__series {
+  display: flex;
+  gap: 4px;
+}
+.top-bar__series i {
+  width: 14px;
+  height: 5px;
+  background: #454d59;
+}
+.top-bar__series i.is-won {
+  background: currentcolor;
+}
+.top-bar__team.is-winner .top-bar__series i:not(.is-won) {
+  background: rgb(14 17 22 / 30%);
+}
+.top-bar__score {
+  width: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--side);
+  color: var(--on-side);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.top-bar__clock {
+  position: relative;
+  width: 164px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: #1b2028;
+  line-height: 1;
+}
+.top-bar__time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 40px;
+  font-weight: 700;
+}
+.top-bar__time svg {
+  height: 28px;
+}
+.top-bar__caption {
+  max-width: 156px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-bottom: 1px;
+  color: var(--c-muted);
+  font-size: 17px;
+}
+.top-bar__clock[data-state='planted'],
+.top-bar__clock[data-state='defusing'] {
+  padding-bottom: 8px;
+  background: var(--c-warn);
+  color: var(--c-ink);
+}
+.top-bar__clock[data-state='defusing'] {
+  background: #fff;
+}
+.top-bar__clock:is([data-state='planted'], [data-state='defusing']) .top-bar__caption {
+  color: var(--c-ink);
+}
+.top-bar__clock:is([data-state='planted'], [data-state='defusing']) svg {
+  fill: var(--c-ink);
+}
+.top-bar__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  max-width: 100%;
+  background: var(--c-ink);
+}
+.top-bar__clock[data-state='planting'] .top-bar__progress {
+  background: var(--c-warn);
+}
+
+.top-bar__alive,
+.top-bar__notice {
+  background: var(--c-panel);
+}
+.top-bar__alive {
+  min-width: 164px;
+  padding: 2px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--c-muted);
+  font-size: 18px;
+}
+.top-bar__alive b {
+  color: var(--side);
+  font-size: 28px;
+}
+.top-bar__alive em {
+  color: #fff;
+  font-size: 20px;
+  font-style: normal;
+}
+.top-bar__notice {
+  margin-top: 3px;
+  padding: 5px 18px;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.top-bar__notice[data-side] {
+  background: var(--side);
+  color: var(--on-side);
+}
+
+/* --- win probability (only while switched on) ------------------------------- */
+
+@keyframes win-chance-in {
+  from {
+    opacity: 0;
+  }
+}
+.win-chance {
+  width: 828px;
+  height: 0;
+  margin-top: 3px;
+  animation: win-chance-in 0.4s;
+}
+.win-chance__bar {
+  height: 6px;
+  display: flex;
+  gap: 3px;
+}
+.win-chance__bar div {
+  background: var(--side);
+  transition: width 0.6s;
+}
+.win-chance__bar div:last-child {
+  flex: 1;
+}
+.win-chance__values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.win-chance__values span {
+  padding: 2px 10px;
+  background: var(--c-panel);
+}
+.win-chance + * {
+  margin-top: 9px;
+}

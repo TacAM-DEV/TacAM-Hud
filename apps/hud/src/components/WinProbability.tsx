@@ -14,8 +14,8 @@ const sideState = (players: Player[]): SideState => {
   };
 };
 
-/** Round win estimate (shared/prediction.ts) as a bar under the match bar; hidden in freezetime. */
-export function WinProbability({ game, sides }: { game: CSGO; sides: Sides }) {
+/** Round win estimate (shared/prediction.ts) of the left team, 0–1. */
+export function useWinProbability(game: CSGO, sides: Sides) {
   // Remember the explosion countdown: during a defuse GSI reports the defuse time instead.
   const bombLeft = useRef<number | undefined>(undefined);
   const phase = game.round?.phase ?? 'live';
@@ -34,7 +34,13 @@ export function WinProbability({ game, sides }: { game: CSGO; sides: Sides }) {
     bombSecondsLeft: bombLeft.current,
     winner: game.round?.win_team ?? null,
   });
-  const left = sides.left.side === 'CT' ? pCt : 1 - pCt;
+  return sides.left.side === 'CT' ? pCt : 1 - pCt;
+}
+
+/** The estimate as a bar under the match bar; hidden in freezetime. */
+export function WinProbability({ game, sides }: { game: CSGO; sides: Sides }) {
+  const phase = game.round?.phase ?? 'live';
+  const left = useWinProbability(game, sides);
   const leftPct = Math.round(left * 100);
   return (
     <div className={`win-probability ${phase === 'freezetime' ? '' : 'is-visible'}`}>

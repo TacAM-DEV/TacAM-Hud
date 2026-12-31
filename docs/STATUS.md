@@ -4,6 +4,12 @@ Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg rada
 
 ## Open tasks
 
+### New HUD designs (branch `feat/new-huds`, not released)
+
+- `columns` and `row` next to `classic`: layout, overlays, scenes, radar, kill feed, colors in the theme editor. The classic HUD was compared pixel by pixel with v0.5.0 (only the radar crosses of dead players differ, a fix).
+- Checked with the demo match and fixtures in the browser. **Open:** run in CS2 with a demo (does `cl_drawhud_force_deathnotices -1` hide the kill feed of CS2?), screenshots for README / website, map pictures for all maps (only Mirage, Anubis and Nuke have a provisional one).
+- Later: look of the control panel and website to match, player cameras, map flyovers for BRB.
+
 ### Statistics (v0.5.0)
 
 - Fixed: the kill that ends a round was not counted (`inferKills`), because CS2 raises `map.round` in the same update. Found by comparing demos with published match statistics; K/D/A of 9z vs. TYLOO (Nuke) now matches for 9 of 10 players, ADR within 2 except for one player. Checked at 6× demo speed; **still to check in a live match**.

@@ -8,4 +8,5 @@
 | Cache radar (`radar/cache.png`), map banners (`assets/maps/*.png`, except `de_cbble.png`: own CS2 screenshot) | [JohnTimmermann/JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) (release 7.13.26) | GPL-3.0 |
 | Radar style *setpos.gg* (`apps/hud/src/assets/radar-setpos`): Minimaps by [setpos.gg](https://setpos.gg); the two floors of Nuke and Vertigo stacked into one image by `tools/radar/setpos.py` | [setposgg/cs2-minimaps](https://github.com/setposgg/cs2-minimaps) | CC BY 4.0 |
 | Montserrat | Google Fonts | SIL OFL 1.1 |
+| Barlow Semi Condensed (new HUD designs) | [jpt/barlow](https://github.com/jpt/barlow), files from Fontsource | SIL OFL 1.1 (`apps/hud/src/assets/fonts/BarlowSemiCondensed-OFL.txt`) |
 | HLAE (advancedfx) – not bundled; downloaded by the user from the official GitHub release at runtime (Settings → HLAE) | [advancedfx/advancedfx](https://github.com/advancedfx/advancedfx) | MIT |

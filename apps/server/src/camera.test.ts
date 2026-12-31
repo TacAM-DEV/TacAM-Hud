@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CameraState } from '@tacam/shared';
-import { CameraControl, campathXml, commandLines, goToCommands, hlaeActive, mapLoadWatcher, parseCurrentView, playPathCommands, readView, spectateCommands, stepCommands } from './camera.js';
+import { CameraControl, campathXml, commandLines, goToCommands, hlaeActive, killFeedCommand, mapLoadWatcher, parseCurrentView, playPathCommands, readView, spectateCommands, stepCommands } from './camera.js';
 import { GameConsole } from './game.js';
 
 // Output formats as printed by advancedfx/shared/MirvInput.cpp and MirvCampath.cpp.
@@ -149,6 +149,14 @@ describe('mapLoadWatcher', () => {
 describe('commandLines', () => {
   it('takes one command per line and skips empty lines and comments', () => {
     expect(commandLines('// HUD\r\ncl_draw_only_deathnotices 1\n\n  engine_no_focus_sleep 0  \n')).toEqual(['cl_draw_only_deathnotices 1', 'engine_no_focus_sleep 0']);
+  });
+});
+
+describe('killFeedCommand', () => {
+  it('hides the kill feed of CS2 only for designs with their own', () => {
+    expect(killFeedCommand('classic')).toBe('cl_drawhud_force_deathnotices 0');
+    expect(killFeedCommand('columns')).toBe('cl_drawhud_force_deathnotices -1');
+    expect(killFeedCommand('row')).toBe('cl_drawhud_force_deathnotices -1');
   });
 });
 

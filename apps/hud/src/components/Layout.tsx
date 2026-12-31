@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { useHud } from '../state/store';
-import { useAction, useSides } from '../state/hooks';
+import { useHudToggle, useSides } from '../state/hooks';
 import { MatchBar, SeriesBar } from './MatchBar';
 import { TeamPanel } from './TeamPanel';
 import { FocusPlayer } from './FocusPlayer';
@@ -14,7 +13,7 @@ import { MatchTeaser, PhaseBanners, PlayerSpotlight, Trivia } from './Overlays';
 import { HudOverlay } from './HudOverlay';
 import { WinProbability } from './WinProbability';
 
-/** In-game HUD. Element placement follows the original TacAM layout. */
+/** Classic in-game HUD. Element placement follows the original TacAM layout. */
 export function Layout() {
   const game = useHud((s) => s.game);
   const config = useHud((s) => s.config);
@@ -22,8 +21,7 @@ export function Layout() {
   const rounds = useHud((s) => s.stats.rounds);
   const demo = useHud((s) => s.demo);
   const sides = useSides();
-  const [hudHidden, setHudHidden] = useState(false);
-  useAction('toggleHud', () => setHudHidden((h) => !h));
+  const hudHidden = useHudToggle();
 
   if (!game || !sides) return null;
   const freezetime = game.round?.phase === 'freezetime' || game.phase_countdowns.phase === 'freezetime';

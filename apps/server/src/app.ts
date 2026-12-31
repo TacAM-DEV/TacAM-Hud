@@ -10,7 +10,7 @@ import { createApi } from './api.js';
 import { createActions, type TriggerAction } from './actions.js';
 import { ObsBridge } from './obs.js';
 import { GameConsole } from './game.js';
-import { CameraControl, commandLines, mapLoadWatcher } from './camera.js';
+import { CameraControl, commandLines, killFeedCommand, mapLoadWatcher } from './camera.js';
 import { attachLhmSocket, buildHudConfig, lhmRoutes, type PanelSection } from './lhm.js';
 import { hudFile, hudsDir } from './huds.js';
 import { SignalEngine } from './signals.js';
@@ -72,14 +72,12 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
     () =>
       toConsole('Map load commands', async () => {
         const settings = store.doc('settings');
-        const commands = commandLines(settings.mapLoadCommands);
-        if (commands.length) await gameConsole.sendAll(commands);
+        await gameConsole.sendAll([...commandLines(settings.mapLoadCommands), killFeedCommand(store.doc('hudConfig').design)]);
         await (settings.freeCameraOnMapLoad ? cameraControl.free() : cameraControl.release());
       }),
     () =>
       toConsole('Main menu commands', async () => {
-        const commands = commandLines(store.doc('settings').menuCommands);
-        if (commands.length) await gameConsole.sendAll(commands);
+        await gameConsole.sendAll([...commandLines(store.doc('settings').menuCommands), killFeedCommand('classic')]);
       })
   );
   const cameraControl = new CameraControl(gameConsole, store.dataDir, (state) => io.emit('camera', state));
@@ -109,6 +107,7 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
     });
   });
 
+  let { design } = store.doc('hudConfig');
   // Push database changes to every connected HUD/control client.
   store.on('change', (name: string) => {
     switch (name) {
@@ -123,6 +122,10 @@ export function createTacamServer(options: TacamServerOptions): TacamServer {
         break;
       case 'hudConfig':
         io.emit('config', store.doc('hudConfig'));
+        if (design !== store.doc('hudConfig').design) {
+          design = store.doc('hudConfig').design;
+          toConsole('Kill feed command', () => gameConsole.sendAll([killFeedCommand(design)]));
+        }
         break;
       case 'theme':
         io.emit('theme', store.doc('theme'));

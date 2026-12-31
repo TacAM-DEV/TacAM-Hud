@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { HudConfig, HudOverlay, RadarStyle, SceneId, SceneState } from '@tacam/shared';
 import { api, useData, useLive } from '../api';
 import { Card, Field, ImageUpload, PageHeader, Toggle, useRun } from '../components/ui';
+import { useConfigEditor } from '../components/useConfigEditor';
 import { HudMonitor } from '../components/HudMonitor';
 
 const SCENES: { id: SceneId; label: string; hint: string }[] = [
@@ -172,13 +173,6 @@ function SceneContentPanel() {
   );
 }
 
-function useConfigEditor() {
-  const run = useRun();
-  const config = useLive((s) => s.config);
-  const save = (patch: Partial<HudConfig>) => config && run(() => api.hud.saveConfig({ ...config, ...patch }));
-  return { config, save };
-}
-
 function HudControls() {
   const run = useRun();
   const { config, save } = useConfigEditor();
@@ -190,7 +184,9 @@ function HudControls() {
       <div className="toggle_grid">
         <Toggle checked={vis.hud} onChange={(v) => setVis('hud', v)} label="HUD visible" />
         <Toggle checked={vis.radar} onChange={(v) => setVis('radar', v)} label="Radar" />
-        <Toggle checked={vis.killfeed} onChange={(v) => setVis('killfeed', v)} label="Own kill feed (instead of the CS kill feed)" />
+        {config.design === 'classic' && (
+          <Toggle checked={vis.killfeed} onChange={(v) => setVis('killfeed', v)} label="Own kill feed (instead of the CS kill feed)" />
+        )}
         <Toggle checked={vis.roundHistory} onChange={(v) => setVis('roundHistory', v)} label="Round history" />
         <Toggle checked={vis.economy} onChange={(v) => setVis('economy', v)} label="Economy box" />
         <Toggle checked={vis.sponsors} onChange={(v) => setVis('sponsors', v)} label="Sponsors" />
@@ -204,8 +200,17 @@ function HudControls() {
         <Toggle checked={!config.sideBoxes.hidden} onChange={(v) => save({ sideBoxes: { ...config.sideBoxes, hidden: !v } })} label="Side boxes" />
       </div>
       <p className="muted small">
-        With real CS2, use the game's kill feed: <code>cl_draw_only_deathnotices 1</code> in the observer client hides the CS HUD except
-        the kill feed. The own kill feed is only needed when the CS HUD is completely off; it is always shown in the demo match.
+        {config.design === 'classic' ? (
+          <>
+            With real CS2, use the game's kill feed: <code>cl_draw_only_deathnotices 1</code> in the observer client hides the CS HUD except
+            the kill feed. The own kill feed is only needed when the CS HUD is completely off; it is always shown in the demo match.
+          </>
+        ) : (
+          <>
+            This HUD design always shows its own kill feed. With the console connected TacAM hides the one of CS2; otherwise run{' '}
+            <code>cl_draw_only_deathnotices 1</code> and <code>cl_drawhud_force_deathnotices -1</code> in the observer client.
+          </>
+        )}
       </p>
       <p className="muted small">
         CS2 always shows CT on the left, so the teams change sides at halftime. “Keep team sides” keeps each team where it started the map

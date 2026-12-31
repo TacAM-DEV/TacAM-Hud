@@ -2,6 +2,20 @@
 
 All notable changes to TacAM HUD. Versions follow [semantic versioning](https://semver.org/): new features raise the minor version (0.**2**.0), fixes the patch version (0.2.**1**); 1.0.0 comes once TacAM has carried a real broadcast. Betas (`-beta.N`) are test builds before a release – see [docs/development.md](docs/development.md#versions-and-releases).
 
+## [Unreleased]
+
+### Added
+- **Two new HUD designs** next to the classic one (Theme → *HUD design*): **Columns** with the teams left and right, **Row** with player photos along the bottom. Both share a calmer, flat look with their own font and color set, and all overlays and full-screen scenes follow the design. The classic HUD stays the default. `/hud/?design=columns|row|classic` pins a design for one browser source.
+- The new designs show the most important thing of the moment in one place at the top: clock, bomb with site, defuse with the player's name, round win with the reason, timeouts, match point, players alive and clutches.
+- Calm reactions in the new designs: lost health stays visible for a moment with the damage as a number, a short flash when a player dies, blinded (flashbang) and burning players are marked.
+- **Own kill feed** in the new designs, kills of the observed player are outlined. With the console connected TacAM hides the kill feed of CS2 for them and brings it back for the classic HUD.
+- **New radar** in the new designs: round dots for both teams with the viewing direction, bomb carrier in yellow, dropped and planted bomb on the map; the map fills its panel.
+- **Colors of the new designs** in the theme editor, including the background, boxes and highlight of the scenes. Text on a color turns dark or white by itself.
+
+### Fixed
+- **Radar:** the crosses of dead players no longer jump around; they stay where the player died.
+- Demo match: the defuse countdown now shows the time left to defuse instead of the bomb time.
+
 ## [0.5.0] – 2026-12-31
 
 ### Added

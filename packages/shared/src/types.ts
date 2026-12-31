@@ -107,6 +107,10 @@ export interface MediaItem {
 
 export type Sponsor = MediaItem;
 
+/** Colors of the new HUD designs and their scenes, applied as `--c-<key>`. */
+export const BROADCAST_COLOR_KEYS = ['t', 'ct', 't-area', 'ct-area', 'background', 'surface', 'accent'] as const;
+export type BroadcastColorKey = (typeof BROADCAST_COLOR_KEYS)[number];
+
 export interface Theme {
   colors: Record<ThemeColorKey, string>;
   borderRadius: number;
@@ -124,6 +128,8 @@ export interface Theme {
   tournamentLogo: string | null;
   /** Videos played in random order behind the "starting soon" and BRB scenes. */
   backgroundVideos: MediaItem[];
+  /** Colors of the designs `columns` and `row`; `colors` belongs to the classic HUD. */
+  broadcastColors: Record<BroadcastColorKey, string>;
 }
 
 export const DEFAULT_THEME: Theme = {
@@ -151,6 +157,15 @@ export const DEFAULT_THEME: Theme = {
   tournamentName: '',
   tournamentLogo: null,
   backgroundVideos: [],
+  broadcastColors: {
+    t: '#f26161',
+    ct: '#5aa2ee',
+    't-area': '#c13a3a',
+    'ct-area': '#245288',
+    background: '#14181f',
+    surface: '#252c38',
+    accent: '#ffffff',
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -304,7 +319,14 @@ export interface SideBoxConfig {
 export const HUD_OVERLAYS = ['none', 'scoreboard', 'economy', 'comparison'] as const;
 export type HudOverlay = (typeof HUD_OVERLAYS)[number];
 
+/** `columns`: teams as columns left and right, `row`: teams in a row at the bottom. */
+export const HUD_DESIGNS = ['classic', 'columns', 'row'] as const;
+export type HudDesign = (typeof HUD_DESIGNS)[number];
+
 export interface HudConfig {
+  design: HudDesign;
+  /** Player photos in the `columns` design (`row` and `classic` always have them). */
+  playerPhotos: boolean;
   trivia: { title: string; content: string; visible: boolean };
   sideBoxes: { left: SideBoxConfig; right: SideBoxConfig; hidden: boolean };
   playerPreview: { steamid: string | null; visible: boolean };
@@ -342,6 +364,8 @@ export interface HudConfig {
 }
 
 export const DEFAULT_HUD_CONFIG: HudConfig = {
+  design: 'classic',
+  playerPhotos: false,
   trivia: { title: '', content: '', visible: false },
   sideBoxes: {
     left: { title: '', subtitle: '', image: null },

@@ -22,7 +22,7 @@ export function selectUpcoming(matches: Match[]) {
     .slice(0, MAX_MATCHES);
 }
 
-function useMatches() {
+export function useMatches() {
   const [matches, setMatches] = useState<Match[]>([]);
   useEffect(() => {
     let active = true;
@@ -41,7 +41,7 @@ function useMatches() {
   return matches;
 }
 
-function formatStart(startTime: string | null) {
+export function formatStart(startTime: string | null) {
   if (!startTime) return { day: 'TBA', time: '' };
   const date = new Date(startTime);
   if (Number.isNaN(date.getTime())) return { day: 'TBA', time: '' };

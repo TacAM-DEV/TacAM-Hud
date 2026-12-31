@@ -11,7 +11,7 @@ import { seriesWins } from '../components/MatchBar';
 
 const uploadUrl = (file: string | null) => (file ? `/uploads/${encodeURIComponent(file)}` : null);
 
-interface SceneTeam {
+export interface SceneTeam {
   id: string | null;
   name: string;
   logo: string | null;
@@ -21,7 +21,7 @@ interface SceneTeam {
 }
 
 /** Teams for full-screen scenes: from the live game if running, else from the current match. */
-function useSceneTeams(): { left: SceneTeam; right: SceneTeam } {
+export function useSceneTeams(): { left: SceneTeam; right: SceneTeam } {
   const sides = useSides();
   const match = useHud((s) => s.match);
   const teams = useHud((s) => s.teams);
@@ -155,7 +155,7 @@ function StatsTable({ team, players }: { team: SceneTeam; players: PlayerMatchSt
 }
 
 /** Splits match stats into left/right using the players currently on each side. */
-function useTeamStats() {
+export function useTeamStats() {
   const stats = useHud((s) => s.stats);
   const sides = useSides();
   if (!sides) return { left: [], right: [] };
@@ -179,14 +179,18 @@ function BothStatsTables() {
   );
 }
 
-function Countdown({ to }: { to: number }) {
+export function useCountdown(to: number | null) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
+    if (to === null) return;
     const timer = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(timer);
-  }, []);
-  const left = Math.max(0, (to - now) / 1000);
-  return <div className="scene__countdown">{formatClock(left)}</div>;
+  }, [to]);
+  return to === null ? null : formatClock(Math.max(0, (to - now) / 1000));
+}
+
+function Countdown({ to }: { to: number }) {
+  return <div className="scene__countdown">{useCountdown(to)}</div>;
 }
 
 function VetoList() {
@@ -223,15 +227,22 @@ function VetoList() {
   );
 }
 
-function MvpCard() {
+/** Best rated player of the team that is ahead. */
+export function useMvp() {
   const stats = useHud((s) => s.stats);
-  const players = useHud((s) => s.players);
   const sides = useSides();
   if (!sides || !stats.players.length) return null;
   const winner = sides.left.score >= sides.right.score ? sides.left : sides.right;
   const winnerIds = new Set((winner === sides.left ? sides.leftPlayers : sides.rightPlayers).map((p) => p.steamid));
-  const mvp = stats.players.filter((p) => winnerIds.has(p.steamid)).sort((a, b) => b.rating - a.rating)[0];
-  if (!mvp) return null;
+  const stat = stats.players.filter((p) => winnerIds.has(p.steamid)).sort((a, b) => b.rating - a.rating)[0];
+  return stat ? { winner, stat } : null;
+}
+
+function MvpCard() {
+  const players = useHud((s) => s.players);
+  const best = useMvp();
+  if (!best) return null;
+  const { winner, stat: mvp } = best;
   const profile = players.find((p) => p.steamid === mvp.steamid);
   return (
     <div className="mvp-card" data-side={winner.side}>

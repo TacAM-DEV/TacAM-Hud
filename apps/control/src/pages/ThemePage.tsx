@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { DEFAULT_THEME, THEME_COLOR_KEYS, type Theme, type ThemeColorKey } from '@tacam/shared';
+import { BROADCAST_COLOR_KEYS, DEFAULT_THEME, INK, THEME_COLOR_KEYS, contrast, type BroadcastColorKey, type Theme, type ThemeColorKey } from '@tacam/shared';
 import { api, uploadUrl, useData } from '../api';
+import { DesignPicker } from '../components/DesignPicker';
+import { useConfigEditor } from '../components/useConfigEditor';
 import { HudMonitor } from '../components/HudMonitor';
 import { Card, ColorInput, ConfirmButton, Field, ImageUpload, PageHeader, Toggle, useRun } from '../components/ui';
 import { TransferButtons } from '../components/Transfer';
@@ -18,6 +20,38 @@ const COLOR_LABELS: Record<ThemeColorKey, string> = {
   text: 'Text',
   'text-muted': 'Muted text',
 };
+
+const BROADCAST_COLOR_LABELS: Record<BroadcastColorKey, string> = {
+  t: 'T color',
+  ct: 'CT color',
+  't-area': 'T area (scenes)',
+  'ct-area': 'CT area (scenes)',
+  background: 'Scene background',
+  surface: 'Scene boxes',
+  accent: 'Highlight',
+};
+
+/** Colors of the designs "columns" and "row"; text on them turns dark or white by itself. */
+function BroadcastColors({ colors, onChange }: { colors: Theme['broadcastColors']; onChange: (colors: Theme['broadcastColors']) => void }) {
+  // Names in the team color stand on the dark panels.
+  const weak = (['t', 'ct'] as const).filter((key) => (contrast(colors[key], INK) ?? 21) < 4.5);
+  return (
+    <Card title="Colors">
+      <div className="color_grid">
+        {BROADCAST_COLOR_KEYS.map((key) => (
+          <Field key={key} label={BROADCAST_COLOR_LABELS[key]}>
+            <ColorInput value={colors[key]} onChange={(value) => onChange({ ...colors, [key]: value })} />
+          </Field>
+        ))}
+      </div>
+      {weak.length > 0 && <p className="hint_warning">{weak.map((key) => key.toUpperCase()).join(' and ')} names will be hard to read on the dark panels. Choose a lighter color.</p>}
+      <p className="muted small">
+        Scene background, boxes and highlight are used by starting soon, be right back, technical pause and the other scenes. Text on a
+        color switches to dark or white by itself.
+      </p>
+    </Card>
+  );
+}
 
 /** One rotating sponsor: replace the logo in place, rename, reorder or remove it. */
 function SponsorItem({
@@ -136,6 +170,8 @@ function ThemePreview({ reloadKey, theme }: { reloadKey: number; theme: Theme })
 
 export function ThemePage() {
   const run = useRun();
+  const { config, save: saveConfig } = useConfigEditor();
+  const classic = !config || config.design === 'classic';
   const { data: saved, setData: setSaved } = useData(api.theme.get, DEFAULT_THEME);
   const [theme, setTheme] = useState<Theme>(saved);
   const [previewKey, setPreviewKey] = useState(0);
@@ -162,7 +198,11 @@ export function ThemePage() {
               className="ghost"
               // Only the look; sponsors, logos and videos are kept.
               onConfirm={() =>
-                set({ colors: DEFAULT_THEME.colors, borderRadius: DEFAULT_THEME.borderRadius, fontFamily: DEFAULT_THEME.fontFamily })
+                set(
+                  classic
+                    ? { colors: DEFAULT_THEME.colors, borderRadius: DEFAULT_THEME.borderRadius, fontFamily: DEFAULT_THEME.fontFamily }
+                    : { broadcastColors: DEFAULT_THEME.broadcastColors }
+                )
               }
             >
               Default colors
@@ -175,23 +215,28 @@ export function ThemePage() {
       />
       <div className="theme_layout">
         <div className="stack">
-          <Card title="Colors">
-            <div className="color_grid">
-              {THEME_COLOR_KEYS.map((key) => (
-                <Field key={key} label={COLOR_LABELS[key]}>
-                  <ColorInput value={theme.colors[key]} onChange={(value) => set({ colors: { ...theme.colors, [key]: value } })} />
+          {config && <DesignPicker config={config} save={saveConfig} />}
+          {classic ? (
+            <Card title="Colors">
+              <div className="color_grid">
+                {THEME_COLOR_KEYS.map((key) => (
+                  <Field key={key} label={COLOR_LABELS[key]}>
+                    <ColorInput value={theme.colors[key]} onChange={(value) => set({ colors: { ...theme.colors, [key]: value } })} />
+                  </Field>
+                ))}
+              </div>
+              <div className="grid two">
+                <Field label={`Corner radius: ${theme.borderRadius}px`}>
+                  <input type="range" min={0} max={20} value={theme.borderRadius} onChange={(e) => set({ borderRadius: Number(e.target.value) })} />
                 </Field>
-              ))}
-            </div>
-            <div className="grid two">
-              <Field label={`Corner radius: ${theme.borderRadius}px`}>
-                <input type="range" min={0} max={20} value={theme.borderRadius} onChange={(e) => set({ borderRadius: Number(e.target.value) })} />
-              </Field>
-              <Field label="Font" hint="Must be available in the OBS browser; Montserrat is built in">
-                <input value={theme.fontFamily} onChange={(e) => set({ fontFamily: e.target.value })} />
-              </Field>
-            </div>
-          </Card>
+                <Field label="Font" hint="Must be available in the OBS browser; Montserrat is built in">
+                  <input value={theme.fontFamily} onChange={(e) => set({ fontFamily: e.target.value })} />
+                </Field>
+              </div>
+            </Card>
+          ) : (
+            <BroadcastColors colors={theme.broadcastColors} onChange={(broadcastColors) => set({ broadcastColors })} />
+          )}
 
           <Card title="Tournament">
             <div className="form_with_image">

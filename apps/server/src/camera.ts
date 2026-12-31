@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { CameraPath, CameraShot, CameraState } from '@tacam/shared';
+import type { CameraPath, CameraShot, CameraState, HudDesign } from '@tacam/shared';
 import type { GameConsole } from './game.js';
 
 /**
@@ -209,6 +209,9 @@ export function mapLoadWatcher(onLoad: () => void, onLeave: () => void = () => {
     else if (!map && previous) onLeave();
   };
 }
+
+/** The new HUD designs bring their own kill feed, so the one of CS2 has to go; classic uses the one of CS2. */
+export const killFeedCommand = (design: HudDesign) => `cl_drawhud_force_deathnotices ${design === 'classic' ? 0 : -1}`;
 
 /** One console command per line; empty lines and `//` comments are skipped. */
 export function commandLines(text: string) {

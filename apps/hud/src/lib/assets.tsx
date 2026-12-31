@@ -59,3 +59,7 @@ export const WeaponIcon = memo(function WeaponIcon({ weapon, active, isGrenade, 
 const mapBanners = import.meta.glob<string>('../assets/maps/*.png', { import: 'default', eager: true });
 export const mapBanner = (mapName: string) =>
   mapBanners[`../assets/maps/${mapName.substring(mapName.lastIndexOf('/') + 1)}.png`] ?? null;
+
+// Tall map pictures (660×1360) of the broadcast designs; maps without one show their radar only.
+const mapShots = import.meta.glob<string>('../assets/map-shots/*.jpg', { import: 'default', eager: true });
+export const mapShot = (mapName: string): string | null => mapShots[`../assets/map-shots/${mapName}.jpg`] ?? null;

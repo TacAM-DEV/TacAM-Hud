@@ -17,6 +17,50 @@ export function formatRoundLabel(mapRound: number, regulationMR = 12, overtimeMR
   return `OT ${ot} (${otRound - (ot - 1) * otLength}/${otLength})`;
 }
 
+/** "Round 5 / 24", in overtime "OT 1, round 4 / 6" (new HUD designs). Takes map.round (0-based). */
+export function roundText(mapRound: number, rules: RoundRules): string {
+  const round = mapRound + 1;
+  const regulation = rules.regulationMR * 2;
+  if (round <= regulation) return `Round ${round} / ${regulation}`;
+  const length = rules.overtimeMR * 2;
+  const played = round - regulation - 1;
+  return `OT ${Math.floor(played / length) + 1}, round ${(played % length) + 1} / ${length}`;
+}
+
+/** Which of the two teams wins the map with one more round. */
+export function matchPoint(left: number, right: number, rules: RoundRules): 'left' | 'right' | null {
+  const regulation = rules.regulationMR * 2;
+  const total = left + right;
+  const overtimes = total < regulation ? 0 : Math.floor((total - regulation) / (rules.overtimeMR * 2)) + 1;
+  const target = rules.regulationMR + 1 + overtimes * rules.overtimeMR;
+  if (left === target - 1 && right < target - 1) return 'left';
+  if (right === target - 1 && left < target - 1) return 'right';
+  return null;
+}
+
+/** Relative luminance (WCAG) of a hex or rgb() color, null when it cannot be read. */
+function luminance(color: string): number | null {
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})(?:[0-9a-f]{2})?$/i.exec(color.trim())?.[1];
+  const rgb = hex
+    ? (hex.length === 3 ? [...hex].map((c) => c + c) : hex.match(/../g)!).map((c) => parseInt(c, 16))
+    : /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i.exec(color.trim())?.slice(1, 4).map(Number);
+  if (!rgb) return null;
+  const [r, g, b] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio (1–21), null when a color cannot be read. */
+export function contrast(a: string, b: string): number | null {
+  const [x, y] = [luminance(a), luminance(b)];
+  if (x === null || y === null) return null;
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+export const INK = '#0e1116';
+
+/** Dark or white text, whichever reads better on `background`. */
+export const textOn = (background: string): string => ((contrast(background, INK) ?? 0) >= (contrast(background, '#ffffff') ?? 1) ? INK : '#ffffff');
+
 export interface RoundRules {
   /** Rounds per half in regulation (CS2 competitive: 12, wingman: 8). */
   regulationMR: number;

@@ -1,0 +1,186 @@
+/*
+ * Broadcast designs ("columns" and "row"): fonts, colors and shared parts.
+ * --c-t … --c-accent and --c-on-* come from the theme (App.tsx), the rest is fixed.
+ */
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 500;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-ext-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 600;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 700;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format('woff2');
+}
+/* the last matching face wins, so the latin files only need their own range */
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 500;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 600;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 700;
+  src: url(../../assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+.broadcast-root {
+  --c-ink: #0e1116;
+  --c-panel: rgb(14 17 22 / 92%);
+  --c-panel-soft: rgb(14 17 22 / 74%);
+  --c-track: #343a44;
+  --c-muted: #b4bbc5;
+  --c-dead: #aab1bb;
+  --c-warn: #ffd04d;
+  --c-good: #86e07a;
+  --left-cut: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  --right-cut: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  font-family: 'Barlow Semi Condensed', Montserrat, 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.broadcast-root * {
+  box-sizing: border-box;
+}
+.broadcast-root [data-side='T'] {
+  --side: var(--c-t);
+  --side-area: var(--c-t-area);
+  --on-side: var(--c-on-t);
+  --on-side-area: var(--c-on-t-area);
+}
+.broadcast-root [data-side='CT'] {
+  --side: var(--c-ct);
+  --side-area: var(--c-ct-area);
+  --on-side: var(--c-on-ct);
+  --on-side-area: var(--c-on-ct-area);
+}
+.broadcast-root b {
+  font-weight: 700;
+}
+.broadcast-root svg {
+  display: block;
+  flex: none;
+  width: auto;
+  fill: #fff;
+}
+.broadcast-root svg.icon {
+  height: 18px;
+}
+.broadcast-root svg.icon--bomb {
+  fill: var(--c-warn);
+}
+
+.broadcast {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s;
+}
+.broadcast.is-hidden {
+  opacity: 0;
+}
+
+.logo-plate {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-ink);
+}
+.logo-plate__logo {
+  width: 74%;
+  height: 74%;
+}
+.logo-plate__logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* --- health, damage and kills (timing: useHitEffects.ts) -------------------- */
+
+.health-bar {
+  position: relative;
+  height: 6px;
+  background: var(--c-track);
+}
+.health-bar__trail,
+.health-bar__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+.health-bar__trail {
+  background: #fff;
+}
+.health-bar__trail.is-settled {
+  transition: width 0.54s ease-out;
+}
+.health-bar__fill {
+  background: var(--side);
+}
+.health-bar.is-low .health-bar__fill {
+  background: var(--c-warn);
+}
+.damage-tag {
+  position: absolute;
+  z-index: 3;
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  background: var(--c-ink);
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@keyframes death-flash {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.death-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  opacity: 0;
+  animation: death-flash 0.72s ease-out;
+}
+@keyframes new-kill {
+  0%,
+  40% {
+    background: #fff;
+    color: var(--c-ink);
+  }
+}
+.kill-death {
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.kill-death.is-new {
+  animation: new-kill 1.44s;
+}

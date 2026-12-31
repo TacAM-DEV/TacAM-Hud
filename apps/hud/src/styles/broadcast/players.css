@@ -1,0 +1,497 @@
+/* Team players: rows of the design "columns", tiles of the design "row". */
+
+.team-side {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.team-side[data-align='right'] {
+  left: auto;
+  right: 16px;
+}
+.broadcast[data-design='columns'] .team-side {
+  width: 312px;
+}
+.broadcast[data-design='row'] .team-side {
+  width: 746px;
+  gap: 6px;
+}
+.team-side__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.team-players {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.broadcast[data-design='row'] .team-players {
+  flex-direction: row;
+  gap: 4px;
+}
+/* fewer than five players: keep them at the screen edge */
+.broadcast[data-design='row'] .team-players[data-align='right'] {
+  justify-content: flex-end;
+}
+[data-align='right'] .health-bar__trail,
+[data-align='right'] .health-bar__fill {
+  left: auto;
+  right: 0;
+}
+
+/* --- row ---------------------------------------------------------------------- */
+
+.player-row {
+  position: relative;
+  height: 56px;
+  display: flex;
+  background: var(--c-panel);
+}
+[data-align='right'] .player-row,
+[data-align='right'] .player-row__line {
+  flex-direction: row-reverse;
+}
+.player-row.is-focused {
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: -1px;
+}
+.player-row.is-dead {
+  background: rgb(14 17 22 / 72%);
+  color: var(--c-dead);
+}
+/* white veil while the player is blinded by a flashbang */
+.player-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: calc(var(--blind) * 0.35);
+  pointer-events: none;
+}
+.player-row__slot {
+  position: relative;
+  width: 26px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--side);
+  color: var(--on-side);
+  font-size: 19px;
+  font-weight: 700;
+}
+.player-row__slot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleY(var(--blind));
+  transform-origin: bottom;
+}
+.player-row__slot span {
+  position: relative;
+}
+.player-row.is-dead .player-row__slot {
+  background: #3a414c;
+  color: var(--c-muted);
+}
+.player-row__photo {
+  width: 46px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #39414e;
+}
+.player-row__photo img {
+  height: 54px;
+  display: block;
+}
+.is-dead > .player-row__photo img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.player-row__main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.player-row__main .health-bar {
+  margin-top: auto;
+}
+.player-row.is-dead .health-bar {
+  visibility: hidden;
+}
+.player-row__line {
+  height: 25px;
+  margin: 1px 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+}
+.player-row__line--equipment {
+  height: 22px;
+  margin-top: 0;
+  gap: 7px;
+}
+.player-row__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 22px;
+}
+.player-row__space {
+  flex: 1;
+}
+.player-row__money {
+  width: 52px;
+  flex: none;
+  color: var(--c-good);
+  font-size: 18px;
+  text-align: right;
+}
+[data-align='right'] .player-row__money {
+  text-align: left;
+}
+.is-dead .player-row__money {
+  color: inherit;
+}
+.player-row__health {
+  width: 36px;
+  flex: none;
+  font-size: 24px;
+  font-weight: 700;
+}
+[data-align='right'] .player-row__health {
+  text-align: right;
+}
+.is-low .player-row__health {
+  color: var(--c-warn);
+}
+.player-row__line svg.weapon-icon--grenade {
+  height: 20px;
+}
+.player-row__gun {
+  width: 82px;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+[data-align='right'] .player-row__gun {
+  justify-content: flex-start;
+}
+.player-row__gun svg {
+  height: 24px;
+  max-width: 100%;
+}
+[data-align='left'] .player-row__gun svg,
+[data-align='left'] .player-tile__gun svg {
+  transform: scaleX(-1);
+}
+.player-row.is-dead .player-row__line--equipment {
+  font-size: 17px;
+  font-weight: 500;
+}
+.player-row.is-dead svg {
+  height: 15px;
+  opacity: 0.75;
+}
+.player-row .damage-tag {
+  left: calc(100% + 8px);
+  top: 8px;
+}
+[data-align='right'] .player-row .damage-tag {
+  left: auto;
+  right: calc(100% + 8px);
+}
+
+/* --- tile --------------------------------------------------------------------- */
+
+.player-tile {
+  position: relative;
+  width: 146px;
+  background: var(--c-panel);
+}
+.player-tile.is-focused {
+  z-index: 1;
+  outline: 3px solid #fff;
+}
+.player-tile__top {
+  position: relative;
+  height: 74px;
+  background: var(--side);
+  color: var(--on-side);
+}
+.player-tile__top::after {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: linear-gradient(90deg, #fff 70%, transparent);
+  opacity: calc(var(--blind) * 0.9);
+}
+.player-tile__photo {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  height: 72px;
+}
+.player-tile__slot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  min-width: 20px;
+  text-align: center;
+  background: var(--c-ink);
+  color: #fff;
+  font-size: 16px;
+}
+.player-tile__status {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  z-index: 1;
+  background: var(--c-ink);
+}
+.player-tile__status svg {
+  height: 26px;
+}
+.player-tile__health {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  padding: 0 5px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.is-low .player-tile__health {
+  background: var(--c-ink);
+  color: var(--c-warn);
+}
+.broadcast-root .player-tile__skull {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  height: 26px;
+  opacity: 0.8;
+}
+.player-tile__money {
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  font-size: 18px;
+}
+.player-tile .health-bar {
+  margin-top: 3px;
+}
+.player-tile__line {
+  height: 25px;
+  padding: 2px 4px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 19px;
+}
+.player-tile__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 700;
+}
+.player-tile__line--equipment {
+  height: 27px;
+  gap: 8px;
+  padding: 0 8px 5px;
+}
+.player-tile__gun {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+}
+.player-tile__gun svg {
+  height: 22px;
+  max-width: 72px;
+}
+.player-tile__items {
+  display: flex;
+  gap: 1px;
+}
+.player-tile__items svg.weapon-icon--grenade,
+.player-tile__items svg.icon {
+  height: 17px;
+}
+.player-tile.is-dead {
+  color: var(--c-dead);
+}
+.player-tile.is-dead .player-tile__top {
+  background: rgb(38 44 54 / 80%);
+  color: #fff;
+}
+.player-tile.is-dead .player-tile__photo {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.player-tile.is-dead .player-tile__line--equipment {
+  font-size: 17px;
+  font-weight: 500;
+}
+.player-tile .damage-tag {
+  left: 0;
+  bottom: calc(100% + 6px);
+}
+
+/* --- observed player ------------------------------------------------------------ */
+
+.observed {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  background: var(--c-panel);
+}
+.observed__photo {
+  position: relative;
+  width: 150px;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: #262c36;
+}
+.observed__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: calc(var(--blind) * 0.9);
+}
+.observed__photo img {
+  height: 98px;
+  display: block;
+}
+.observed__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.observed__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 18px;
+}
+.observed__identity {
+  flex: 1;
+  min-width: 0;
+}
+.observed__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 34px;
+  font-weight: 700;
+}
+.observed__name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.observed__name svg.icon {
+  height: 28px;
+}
+.observed__stats {
+  color: var(--c-muted);
+  font-size: 19px;
+  white-space: nowrap;
+}
+.observed__stats span {
+  margin-left: 12px;
+}
+.observed__values {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  line-height: 1;
+}
+.observed__health {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.observed__health svg.icon {
+  height: 22px;
+}
+.observed__values b {
+  font-size: 46px;
+}
+.observed.is-low .observed__health b {
+  color: var(--c-warn);
+}
+.observed__ammo {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--c-muted);
+  font-size: 22px;
+  white-space: nowrap;
+}
+.observed__ammo b {
+  color: #fff;
+}
+.broadcast-root svg.observed__item {
+  height: 34px;
+}
+.observed .health-bar {
+  height: 8px;
+}
+.observed .damage-tag {
+  right: 0;
+  bottom: calc(100% + 6px);
+}
+.broadcast[data-design='columns'] .observed {
+  width: 580px;
+  height: 100px;
+}
+.broadcast[data-design='row'] .observed {
+  width: 364px;
+  height: 114px;
+}
+.broadcast[data-design='row'] .observed__photo {
+  display: none;
+}
+.broadcast[data-design='row'] .observed__values {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.broadcast[data-design='row'] .observed__values b {
+  font-size: 40px;
+}
+.broadcast[data-design='row'] .observed__ammo,
+.broadcast[data-design='row'] .observed__ammo b {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+}
+.broadcast[data-design='row'] svg.observed__item {
+  height: 26px;
+}

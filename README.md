@@ -27,7 +27,7 @@ Inspired by [JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) and [LHM.gg](ht
 
 | | |
 | --- | --- |
-| 🎯 **Broadcast HUD** | Match bar, team panels, spectated player, radar (13 maps incl. the updated Cache, two styles), kill feed, bomb/defuse timers, utility and money, map series, round history, sponsors – as a transparent 1920×1080 OBS browser source |
+| 🎯 **Broadcast HUD** | Three designs to choose from (columns, row, classic): match bar, team panels, spectated player, radar (13 maps incl. the updated Cache, two styles), kill feed, bomb/defuse timers, utility and money, map series, round history, sponsors – as a transparent 1920×1080 OBS browser source |
 | 📊 **Live statistics** | ADR, KAST (incl. trades), HS %, KPR, opening kills, clutches, multi-kills, HLTV 1.0 rating, round history and economy with buy classification |
 | 🧩 **Overlays** | Scoreboard, economy graph and player comparison over the live HUD; round win probability bar (estimate); teams can keep their HUD side after halftime; wingman / custom rounds per half |
 | 🎬 **Scenes** | Starting soon (optional countdown), BRB, technical pause, halftime, map veto, scoreboard, match end with MVP, upcoming matches, player to watch; background videos; automatic, by click (preview → take) or a fixed OBS URL per scene |
@@ -35,7 +35,7 @@ Inspired by [JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) and [LHM.gg](ht
 | 🎛️ **Director** | Control panel in the browser, also on a tablet or a second PC (LAN with PIN); captain veto links for the team captains' phones |
 | 🔌 **Integrations** | Stream Deck / Bitfocus Companion URLs with button feedback, configurable global shortcuts, OBS WebSocket (OBS follows the TacAM scene), signals (game events → overlays, Companion buttons, webhooks, OBS replay buffer), MatchZy config export |
 | 🖼️ **HUD import** | Import HUDs in the LHM / JTs-Hud format (zip with `hud.json`) and run them as their own OBS source, with their own settings panel |
-| 🎨 **Theme editor** | Colors, corner radius, font, sponsors, brand and tournament logo – with live preview |
+| 🎨 **Theme editor** | HUD design, colors, corner radius, font, sponsors, brand and tournament logo – with live preview |
 | 🗂️ **Manager** | Players and teams (CSV import and export, quick setup from the live game), matches with veto editor, automatic map results, GSI config installation, demo match |
 | 💾 **Export / import** | Every page exports and imports its settings as a zip with images (teams and players with logos and avatars, matches, HUD settings and theme, imported HUDs, camera views and paths, OBS / signals / shortcuts) – Settings → Backup & transfer does everything at once; preview with merge or replace; passwords and keys are never exported |
 | ⬆️ **Desktop app** | Windows installer with automatic updates; your data stays when updating |

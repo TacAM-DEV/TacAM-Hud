@@ -424,7 +424,7 @@ export class DemoMatch {
         state: this.bomb.state as never,
         position: vec(this.bomb.state === 'carried' ? this.players.find((p) => p.hasBomb)?.pos ?? [0, 0, 0] : this.bomb.pos),
         ...(this.bomb.player ? { player: this.bomb.player } : {}),
-        ...(['planted', 'defusing', 'planting'].includes(this.bomb.state) ? { countdown: this.bomb.countdown.toFixed(2) } : {}),
+        ...(['planted', 'defusing', 'planting'].includes(this.bomb.state) ? { countdown: (this.bomb.state === 'defusing' ? this.defuseEnds - now : this.bomb.countdown).toFixed(2) } : {}),
       },
       grenades: grenades as never,
       phase_countdowns: { phase: countdownPhase as never, phase_ends_in: endsIn.toFixed(1) },
