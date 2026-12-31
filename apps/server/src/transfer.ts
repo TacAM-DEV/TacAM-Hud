@@ -25,6 +25,7 @@ import {
   hudConfigSchema,
   keybindsSchema,
   matchSchema,
+  observerSchema,
   obsSchema,
   pathSchema,
   playerSchema,
@@ -115,8 +116,8 @@ export function exportSettings(ctx: TransferContext, sections: TransferSection[]
       const panels = Object.fromEntries(huds.filter((h) => settings.hudPanels[h.dir]).map((h) => [h.dir, settings.hudPanels[h.dir]]));
       data = { huds: huds.map((h) => ({ dir: h.dir, name: h.name })), panels };
     } else if (section === 'camera') {
-      const { cameraShots, cameraPaths, freeCameraOnMapLoad, mapLoadCommands, menuCommands } = settings;
-      data = { shots: cameraShots, paths: cameraPaths, freeCameraOnMapLoad, mapLoadCommands, menuCommands };
+      const { cameraShots, cameraPaths, freeCameraOnMapLoad, mapLoadCommands, menuCommands, observer } = settings;
+      data = { shots: cameraShots, paths: cameraPaths, freeCameraOnMapLoad, mapLoadCommands, menuCommands, observer };
     } else {
       const { enabled, url, sceneMap } = settings.obs;
       data = { obs: { enabled, url, sceneMap }, signals: settings.signals, keybinds: settings.keybinds };
@@ -402,7 +403,10 @@ function importCamera(run: ImportRun, data: Record<string, unknown>): string {
   run.pathIds = pathResult.list.map((p) => p.id);
 
   const options = z.object({ freeCameraOnMapLoad: z.boolean(), mapLoadCommands: commandText, menuCommands: commandText }).partial().safeParse(data);
-  if (!run.dry) store.setDoc('settings', { ...store.doc('settings'), ...(options.success ? options.data : {}), cameraShots: shotResult.list, cameraPaths: pathResult.list });
+  // Rules only: an import must not take over the camera of a running broadcast.
+  const { bonus, enabled: _, ...rules } = observerSchema.safeParse(data.observer).data ?? {};
+  const observer = { ...settings.observer, ...rules, bonus: { ...settings.observer.bonus, ...bonus } };
+  if (!run.dry) store.setDoc('settings', { ...store.doc('settings'), ...(options.success ? options.data : {}), observer, cameraShots: shotResult.list, cameraPaths: pathResult.list });
   return `${counts(shots.length, 'view', shotResult.added, shotResult.updated)}, ${counts(paths.length, 'path', pathResult.added, pathResult.updated)}, console commands${replaces(run, settings.cameraShots.length + settings.cameraPaths.length)}`;
 }
 

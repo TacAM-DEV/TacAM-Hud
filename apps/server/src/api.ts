@@ -17,13 +17,14 @@ import { captainVetoRoutes } from './captainVeto.js';
 import { diagnoseConsole, GameLaunchError, launchCs2, withNetconPort, type GameConsole } from './game.js';
 import { HlaeError, installHlae, installedHlae, latestHlae } from './hlae.js';
 import { CameraError, hlaeActive, pathViews, readView, type CameraControl } from './camera.js';
+import type { AutoObserver } from './observer/observer.js';
 import { matchzyConfig } from './matchzy.js';
 import { buildHudConfig, emitHudAction, emitHudConfig, emitHudPanelAction, emitKeybindAction, emitRefresh, type PanelSection } from './lhm.js';
 import { getHud, hudFile, HudImportError, importHudZip, listHuds, removeHud } from './huds.js';
 import type { ObsBridge } from './obs.js';
 import type { SignalEngine } from './signals.js';
 import { exportFileName, SettingsTransfer, TransferError } from './transfer.js';
-import { commandText, hudConfigSchema, keybindsSchema, matchSchema, nullableStr, obsSchema, pathSchema, playerSchema, sceneSchema, signalRuleSchema, str, teamSchema, themeSchema } from './schemas.js';
+import { commandText, hudConfigSchema, keybindsSchema, matchSchema, nullableStr, observerSchema, obsSchema, pathSchema, playerSchema, sceneSchema, signalRuleSchema, str, teamSchema, themeSchema } from './schemas.js';
 
 const settingsSchema = z.object({
   steamPath: nullableStr,
@@ -74,12 +75,13 @@ export interface ApiOptions {
   signals: SignalEngine;
   gameConsole: GameConsole;
   cameraControl: CameraControl;
+  observer: AutoObserver;
   uploadsDir: string;
   gsiPort: number;
   demo: DemoMatch;
 }
 
-export function createApi({ store, live, io, actions, obs, signals, gameConsole, cameraControl, uploadsDir, gsiPort, demo }: ApiOptions) {
+export function createApi({ store, live, io, actions, obs, signals, gameConsole, cameraControl, observer, uploadsDir, gsiPort, demo }: ApiOptions) {
   const api = express.Router();
   api.use(express.json({ limit: '1mb' }));
 
@@ -391,7 +393,7 @@ export function createApi({ store, live, io, actions, obs, signals, gameConsole,
   };
   api.get('/camera-control', (_req, res) => {
     const status = gameConsole.status();
-    res.json({ connected: status.connected, error: status.error, map: live.last ? normalizeMapName(live.last.map.name) : null, shots: shots(), paths: store.doc('settings').cameraPaths, ...cameraOptions(), camera: cameraControl.state });
+    res.json({ connected: status.connected, error: status.error, map: live.last ? normalizeMapName(live.last.map.name) : null, shots: shots(), paths: store.doc('settings').cameraPaths, ...cameraOptions(), camera: cameraControl.state, observer: { settings: observer.settings(), status: observer.status() } });
   });
   api.put(
     '/camera-control/options',
@@ -401,6 +403,20 @@ export function createApi({ store, live, io, actions, obs, signals, gameConsole,
       res.json({ freeCameraOnMapLoad: settings.freeCameraOnMapLoad, mapLoadCommands: settings.mapLoadCommands, menuCommands: settings.menuCommands });
     })
   );
+  api.put(
+    '/camera-control/observer',
+    h((req, res) => {
+      const { bonus, ...patch } = observerSchema.parse(req.body);
+      const current = observer.settings();
+      const next = { ...current, ...patch, bonus: { ...current.bonus, ...bonus } };
+      if (next.minSeconds > next.maxSeconds) return res.status(400).json({ error: 'The shortest time on a player must not exceed the longest' });
+      res.json({ settings: observer.configure(next), status: observer.status() });
+    })
+  );
+  api.post('/camera-control/observer/resume', (_req, res) => {
+    observer.resume();
+    res.json(observer.status());
+  });
   api.post(
     '/camera-control/check',
     camera(async (_req, res) => res.json({ hlae: await hlaeActive(gameConsole) }))

@@ -229,6 +229,8 @@ export function commandLines(text: string) {
 export class CameraControl {
   state: CameraState = { mode: 'game', autoDirector: false };
   private version = 0;
+  /** Called at the start of every camera move, before anything is sent (auto observer). */
+  onMove: () => void = () => {};
 
   constructor(
     private console: GameConsole,
@@ -243,11 +245,13 @@ export class CameraControl {
   }
 
   async goTo(view: View) {
+    this.onMove();
     await this.console.sendAll(['spec_autodirector 0', ...goToCommands(view)]);
     this.set({ mode: 'view', autoDirector: false });
   }
 
   async playPath(views: View[], duration: number, hold: boolean) {
+    this.onMove();
     await this.console.sendAll(['spec_autodirector 0', ...playPathCommands(this.dataDir, views, duration, hold)]);
     this.set({ mode: 'path', autoDirector: false });
     if (!hold) {
@@ -258,28 +262,33 @@ export class CameraControl {
   }
 
   async free() {
+    this.onMove();
     await this.console.sendAll(['spec_autodirector 0']);
     await freeCamera(this.console);
     this.set({ mode: 'free', autoDirector: false });
   }
 
   async release() {
+    this.onMove();
     await this.console.sendAll(releaseCommands);
     this.set({ mode: 'game' });
   }
 
   async spectate(name: string) {
+    this.onMove();
     await this.console.sendAll(['spec_autodirector 0', ...spectateCommands(name)]);
     this.set({ mode: 'game', autoDirector: false });
   }
 
   async step(direction: 'next' | 'prev') {
+    this.onMove();
     await this.console.sendAll(['spec_autodirector 0', ...stepCommands(direction)]);
     this.set({ mode: 'game', autoDirector: false });
   }
 
   /** CS2's own auto director, like in a normal demo / GOTV; ends HLAE camera and path first. */
   async autoDirector(on: boolean) {
+    this.onMove();
     await this.console.sendAll(on ? [...releaseCommands, 'spec_autodirector 1'] : ['spec_autodirector 0']);
     this.set({ mode: 'game', autoDirector: on });
   }

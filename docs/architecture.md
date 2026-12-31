@@ -26,6 +26,7 @@ Server modules (`apps/server/src`):
 | `matchzy.ts` | MatchZy match config export |
 | `huds.ts`, `lhm.ts` | imported HUDs (zip import) and the LHM-compatible interface they need |
 | `game.ts`, `hlae.ts`, `camera.ts` | start CS2 (normal / Workshop Tools / HLAE), CS2 console over `-netconport`, HLAE install, camera views and paths; `CameraControl` tracks the camera mode (HUD hides the focused player during HLAE camera / paths) |
+| `observer/` | auto observer: `director.ts` (which player, pure logic), `prediction.ts` (kill prediction), `observer.ts` (runs them on GSI updates, camera, X-ray, paths in breaks, pause on manual moves) |
 | `transfer.ts` | export / import of settings as a zip (sections, merge / replace, uploads and imported HUDs) |
 | `demo.ts` | simulated match |
 | `gsiInstall.ts`, `defaultMedia.ts`, `paths.ts` | GSI config, default sponsors/logo, data folder |

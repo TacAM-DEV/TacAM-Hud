@@ -3,6 +3,7 @@ import { SCENE_IDS, SCENE_LABELS, type HudAction, type HudConfig } from '@tacam/
 import type { HudServer } from './io.js';
 import { emitHudAction, emitRefresh } from './lhm.js';
 import { pathViews, type CameraControl } from './camera.js';
+import type { AutoObserver } from './observer/observer.js';
 import type { LiveHub } from './live.js';
 import type { Store } from './store.js';
 
@@ -24,7 +25,7 @@ type VisibilityKey = keyof HudConfig['visibility'];
 
 const OVERLAY_LABELS = { scoreboard: 'Scoreboard', economy: 'Economy graph', comparison: 'Player comparison' };
 
-export function createActions(store: Store, live: LiveHub, io: HudServer, cameraControl?: CameraControl): TriggerAction[] {
+export function createActions(store: Store, live: LiveHub, io: HudServer, cameraControl?: CameraControl, observer?: AutoObserver): TriggerAction[] {
   const config = () => store.doc('hudConfig');
   const patchConfig = (patch: Partial<HudConfig>) => store.setDoc('hudConfig', { ...config(), ...patch });
   const hudAction = (type: HudAction['type']) => () => emitHudAction(io, type);
@@ -73,6 +74,8 @@ export function createActions(store: Store, live: LiveHub, io: HudServer, camera
       run: toCamera((camera) => camera.autoDirector(!camera.state.autoDirector)),
       isActive: () => !!cameraControl?.state.autoDirector,
     },
+    { id: 'observer-toggle', group: 'Camera', label: 'Auto observer on/off', run: () => observer?.toggle(), isActive: () => !!observer?.settings().enabled },
+    { id: 'observer-resume', group: 'Camera', label: 'Auto observer: take over again now', run: () => observer?.resume() },
   ];
 
   const list: TriggerAction[] = [

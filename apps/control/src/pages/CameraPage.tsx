@@ -3,10 +3,12 @@ import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
 import { prettyMapName, type CameraMode, type CameraPath, type CameraShot, type LivePlayerSummary } from '@tacam/shared';
 import { api, useLive, type CameraStatus } from '../api';
 import { Card, ConfirmButton, Field, PageHeader, Toggle, useRun } from '../components/ui';
+import { ObserverPanel } from '../components/ObserverPanel';
 import { TransferButtons } from '../components/Transfer';
 
 const TABS = [
   { id: 'players', label: 'Players & director' },
+  { id: 'observer', label: 'Auto observer' },
   { id: 'views', label: 'Views & paths' },
   { id: 'setup', label: 'Setup' },
 ] as const;
@@ -214,7 +216,7 @@ export function CameraPage() {
     <>
       <PageHeader
         title="Camera"
-        description="Players, CS2 auto director, saved views and camera paths – controlled through the CS2 console and HLAE."
+        description="Players, auto observer, saved views and camera paths – controlled through the CS2 console and HLAE."
         actions={
           <>
             <TransferButtons sections={['camera']} />
@@ -229,7 +231,8 @@ export function CameraPage() {
         <span className={`status_pill ${hlae ? 'ok' : 'off'}`}>{hlae === null ? 'HLAE: unknown' : hlae ? 'Running via HLAE' : 'Not running via HLAE'}</span>
         <span className="status_pill">{status.map ? prettyMapName(status.map) : 'No map (no game data)'}</span>
         <span className={`status_pill ${inGameView ? '' : 'ok'}`}>Camera: {MODE_LABEL[status.camera.mode]}</span>
-        {status.camera.autoDirector && <span className="status_pill ok">Auto director on</span>}
+        {status.camera.autoDirector && <span className="status_pill ok">CS2 auto director on</span>}
+        {status.observer.settings.enabled && <span className={`status_pill ${status.observer.status.state === 'active' ? 'ok' : ''}`}>Auto observer: {status.observer.status.state}</span>}
         <button className="button small" onClick={check}>
           Check
         </button>
@@ -259,14 +262,14 @@ export function CameraPage() {
                 onClick={() => run(() => api.camera.autoDirector(!status.camera.autoDirector)).then(load)}
                 title="spec_autodirector – CS2 picks the player like in a normal demo / GOTV"
               >
-                {status.camera.autoDirector ? 'Auto director: on' : 'Auto director: off'}
+                {status.camera.autoDirector ? 'CS2 auto director: on' : 'CS2 auto director: off'}
               </button>
               <button className="button" onClick={() => run(api.camera.free).then(load)}>
                 Free camera from the current view
               </button>
             </div>
             <p className="muted small">
-              The auto director is CS2's own (<code>spec_autodirector</code>): it follows the action like a normal demo / GOTV. Picking a player, a view or a path
+              The CS2 auto director (<code>spec_autodirector</code>) follows the action like a normal demo / GOTV; TacAM's own is the tab “Auto observer”. Picking a player, a view or a path
               switches it off. Free camera, views and paths spectate nobody, so the HUD hides the focused player meanwhile.
             </p>
           </Card>
@@ -276,6 +279,8 @@ export function CameraPage() {
           </Card>
         </>
       )}
+
+      {tab === 'observer' && <ObserverPanel status={status} reload={load} />}
 
       {tab === 'views' && (
         <>

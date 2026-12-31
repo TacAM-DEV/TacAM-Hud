@@ -5,7 +5,7 @@ CS2 broadcast HUD + manager (TacAM design). npm workspaces monorepo, TypeScript 
 ## Structure
 
 - `packages/shared`: domain types, `StatsTracker`, `inferKills`, format helpers. Built to `dist/`; **after changes run `npm run build -w @tacam/shared`**, otherwise server/apps see stale types.
-- `apps/server`: Express 4 + Socket.io; `app.ts` (server factory), `live.ts` (GSI pipeline, team assignment, scene automation, game events), `api.ts` (REST) + `schemas.ts` (zod, shared with the import), `transfer.ts` (export / import zip), `store.ts` (JSON DB), `auth.ts` (LAN PIN), `demo.ts` (simulated match), `gsiInstall.ts`, `actions.ts`/`signals.ts`/`obs.ts` (integrations), `huds.ts`/`lhm.ts` (imported HUDs), `game.ts`/`hlae.ts`/`camera.ts` (start CS2, console, HLAE camera). Module table: `docs/architecture.md`.
+- `apps/server`: Express 4 + Socket.io; `app.ts` (server factory), `live.ts` (GSI pipeline, team assignment, scene automation, game events), `api.ts` (REST) + `schemas.ts` (zod, shared with the import), `transfer.ts` (export / import zip), `store.ts` (JSON DB), `auth.ts` (LAN PIN), `demo.ts` (simulated match), `gsiInstall.ts`, `actions.ts`/`signals.ts`/`obs.ts` (integrations), `huds.ts`/`lhm.ts` (imported HUDs), `game.ts`/`hlae.ts`/`camera.ts` (start CS2, console, HLAE camera), `observer/` (auto observer, port of cs2-better-autodirector – keep the rules of both in step). Module table: `docs/architecture.md`.
 - `apps/hud`: React overlay with three designs (`HudConfig.design`): `classic` in `components/` + `scenes/`, `columns` / `row` in `components/broadcast/` + `scenes/broadcast/` (styles in `styles/broadcast/`, colors `--c-*` from `Theme.broadcastColors`); state in `state/store.ts` (useSyncExternalStore), components in `components/`, scenes in `scenes/`, one CSS file per component in `styles/`.
 - `apps/control`: React control panel (react-router 7), pages in `pages/`, building blocks in `components/ui.tsx`; `veto.html` is a second entry (captain veto page, no login).
 - `apps/desktop`: Electron main (`src/main.ts`), bundled to CJS with esbuild.
@@ -41,6 +41,8 @@ CS2 broadcast HUD + manager (TacAM design). npm workspaces monorepo, TypeScript 
 - `crypto.randomUUID`/`navigator.clipboard` are missing for LAN access over http → use fallbacks.
 - `window.prompt` does not exist in Electron (the desktop app) → never use it in the control panel; edit inline (see `NameInput` in `CameraPage.tsx`).
 - `import.meta.url` does not exist in the Electron CJS bundle → only use it lazily (`paths.ts`).
+- Headless Chrome hides scroll bars, the overlay window does not: anything sticking out of the page used to shrink the window and move the HUD (`overflow: hidden` in `base.css` – keep it). Check jumps on the real overlay too.
+- Broadcast HUD designs: no text inside a `clip-path` and no `will-change: transform` (blurred when the HUD is scaled); direct children of `.broadcast` keep their own layer, otherwise every animation makes the whole HUD flicker.
 - CS2 GSI has no kill events; kill feed and stats are based on counter diffs (`inferKills`).
 
 ## Tests
