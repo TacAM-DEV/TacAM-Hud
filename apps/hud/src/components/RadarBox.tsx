@@ -40,7 +40,7 @@ export function RadarBox({ game }: { game: CSGO }) {
   return (
     <div className={`radar-box ${enlarged ? 'is-enlarged' : ''} ${visible ? '' : 'is-hidden'}`}>
       {match && <MapStrip match={match} game={game} />}
-      <Radar game={game} size={enlarged ? 600 : size} />
+      <Radar game={game} size={enlarged ? 600 : size} centered={enlarged} />
     </div>
   );
 }

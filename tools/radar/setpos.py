@@ -4,7 +4,7 @@ Usage: python3 tools/radar/setpos.py [commit]     (needs Pillow)
 
 Single maps are copied, the two floors of Nuke and Vertigo are stacked into one
 image so viewers see both at once. Prints the entries for SETPOS_CALIBRATION
-(packages/shared/src/radar.ts) and SETPOS_CONTENT_TOP (radar/maps.ts).
+(packages/shared/src/radar.ts) and SETPOS_CONTENT (radar/maps.ts).
 """
 import io, json, sys, urllib.request
 from pathlib import Path
@@ -35,7 +35,7 @@ def content(image):
 
 OUT.mkdir(parents=True, exist_ok=True)
 maps = json.loads(fetch('maps.json'))
-calibration, tops = [], []
+calibration, origins = [], []
 for slug, entry in maps.items():
     name = GAME_NAMES.get(slug, f'de_{slug}')
     c = entry['calibration']
@@ -69,6 +69,7 @@ for slug, entry in maps.items():
         (OUT / f'setpos-{name.split("_", 1)[1]}.png').write_bytes(raw)
         image = Image.open(io.BytesIO(raw)).convert('RGBA')
         calibration.append(f"  {name}: [{{ id: 'default', ...overview({c['posX']}, {c['posY']}, {c['scale']}) }}],")
-    tops.append(f'  {name}: {content(image)[1]},')
+    left, top = content(image)[:2]
+    origins.append(f'  {name}: [{left}, {top}],')
 print('\n'.join(calibration), '\n')
-print('\n'.join(tops))
+print('\n'.join(origins))

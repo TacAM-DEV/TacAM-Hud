@@ -29,37 +29,38 @@ export interface MultiLayerMap {
 }
 
 /**
- * First non-transparent pixel row of each radar image (of 1024). Used to place
- * the visible map directly below the map strip regardless of the image padding.
+ * First non-transparent pixel column and row of each radar image (of 1024). Used
+ * to place the visible map below the map strip and inside the screen regardless
+ * of the image padding.
  */
-const CONTENT_TOP: Record<string, number> = {
-  de_ancient: 72,
-  de_anubis: 26,
-  de_cache: 175,
-  de_dust2: 21,
-  de_inferno: 53,
-  de_mirage: 159,
-  de_nuke: 29,
-  de_overpass: 13,
-  de_train: 129,
-  de_vertigo: 34,
+const CONTENT: Record<string, [left: number, top: number]> = {
+  de_ancient: [123, 72],
+  de_anubis: [146, 26],
+  de_cache: [30, 175],
+  de_dust2: [55, 21],
+  de_inferno: [62, 53],
+  de_mirage: [109, 159],
+  de_nuke: [39, 29],
+  de_overpass: [161, 13],
+  de_train: [68, 129],
+  de_vertigo: [251, 34],
 };
 
 /** Same for the setpos.gg images, printed by tools/radar/setpos.py. */
-const SETPOS_CONTENT_TOP: Record<string, number> = {
-  de_mirage: 159,
-  de_dust2: 21,
-  de_anubis: 24,
-  de_inferno: 67,
-  de_ancient: 73,
-  de_nuke: 6,
-  de_cache: 164,
-  de_cbble: 0,
-  de_overpass: 16,
-  de_train: 67,
-  cs_office: 138,
-  cs_italy: 0,
-  de_vertigo: 6,
+const SETPOS_CONTENT: Record<string, [left: number, top: number]> = {
+  de_mirage: [109, 159],
+  de_dust2: [56, 21],
+  de_anubis: [148, 24],
+  de_inferno: [67, 67],
+  de_ancient: [125, 73],
+  de_nuke: [43, 6],
+  de_cache: [26, 164],
+  de_cbble: [30, 0],
+  de_overpass: [162, 16],
+  de_train: [25, 67],
+  cs_office: [9, 138],
+  cs_italy: [240, 0],
+  de_vertigo: [255, 6],
 };
 
 export type RadarMap = SingleLayerMap | MultiLayerMap;
@@ -102,13 +103,13 @@ const build = (calibration: Record<string, RadarLayer[]>, files: Record<string, 
     ])
   );
 
-const STYLES: Record<RadarStyle, { maps: Record<string, RadarMap>; contentTop: Record<string, number> }> = {
-  tacam: { maps: build(RADAR_CALIBRATION, FILES), contentTop: CONTENT_TOP },
-  setpos: { maps: build(SETPOS_CALIBRATION, SETPOS_FILES), contentTop: SETPOS_CONTENT_TOP },
+const STYLES: Record<RadarStyle, { maps: Record<string, RadarMap>; content: Record<string, [left: number, top: number]> }> = {
+  tacam: { maps: build(RADAR_CALIBRATION, FILES), content: CONTENT },
+  setpos: { maps: build(SETPOS_CALIBRATION, SETPOS_FILES), content: SETPOS_CONTENT },
 };
 
 /** Radar of a map in the chosen style, null for unknown maps. */
-export function radarFor(mapName: string, style: RadarStyle): { map: RadarMap; contentTop: number } | null {
-  const { maps, contentTop } = STYLES[radarStyleFor(mapName, style)];
-  return maps[mapName] ? { map: maps[mapName], contentTop: contentTop[mapName] ?? 0 } : null;
+export function radarFor(mapName: string, style: RadarStyle): { map: RadarMap; content: [left: number, top: number] } | null {
+  const { maps, content } = STYLES[radarStyleFor(mapName, style)];
+  return maps[mapName] ? { map: maps[mapName], content: content[mapName] ?? [0, 0] } : null;
 }

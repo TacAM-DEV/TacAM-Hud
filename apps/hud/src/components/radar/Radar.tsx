@@ -184,16 +184,18 @@ function BombMarker({ bomb, map }: { bomb: Bomb | null; map: RadarMap }) {
   );
 }
 
-export function Radar({ game, size }: { game: CSGO; size: number }) {
+export function Radar({ game, size, centered }: { game: CSGO; size: number; centered: boolean }) {
   const cameraMode = useHud((s) => s.camera.mode);
   const radarStyle = useHud((s) => s.config.radar.style);
   const radar = radarFor(normalizeMapName(game.map.name), radarStyle);
   const offset = (size - (size * size) / 1024) / 2;
   // The map is drawn 1.15× larger around its center (radar.css), so it starts
   // 0.075·size above the box; shift it so the image content starts GAP below the strip.
-  const contentTop = radar?.contentTop ?? 0;
+  const [contentLeft, contentTop] = radar?.content ?? [0, 0];
   const marginTop = RADAR_GAP + 0.075 * size - (contentTop * 1.15 * size) / 1024;
-  const style = { width: size, height: size, transform: `scale(${size / 1024})`, top: -offset, left: -offset, marginTop };
+  // Same on the left: wide maps (e.g. Cache) would start outside the screen.
+  const marginLeft = centered ? 0 : Math.max(0, 0.075 * size - (contentLeft * 1.15 * size) / 1024);
+  const style = { width: size, height: size, transform: `scale(${size / 1024})`, top: -offset, left: -offset, marginTop, marginLeft };
   if (!radar) {
     return (
       <div className="radar" style={style}>
