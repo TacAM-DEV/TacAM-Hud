@@ -104,6 +104,21 @@ describe('inferKills', () => {
   });
 });
 
+describe('inferKills with several kills in one update', () => {
+  it('gives one assist only once', () => {
+    const side = (k: number, d: number, as: number): PlayerInit[] => [
+      { steamid: 'a', side: 'CT', kills: k },
+      { steamid: 'b', side: 'CT', kills: k },
+      { steamid: 'c', side: 'CT', assists: as },
+      { steamid: 'x', side: 'T', deaths: d },
+      { steamid: 'y', side: 'T', deaths: d },
+    ];
+    const kills = inferKills(game(3, 'live', side(0, 0, 0)), game(3, 'live', side(1, 1, 1)), 0);
+    expect(kills).toHaveLength(2);
+    expect(kills.filter((k) => k.assister)).toHaveLength(1);
+  });
+});
+
 describe('StatsTracker', () => {
   it('tracks kills, damage, KAST, opening duels and round history', () => {
     const t = new StatsTracker();

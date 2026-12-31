@@ -123,7 +123,7 @@ export function mapEndedRound(prev: CSGO, cur: CSGO): boolean {
   );
 }
 
-/** Winner of a finished round; the last round of a map has no `win_team`, only the result and the score. */
+/** Winner of a finished round; falls back to the result and the score if `win_team` is missing. */
 export function roundWinner(prev: CSGO, cur: CSGO, round: number): Side | null {
   if (cur.round?.win_team) return cur.round.win_team;
   const outcome = cur.map.round_wins?.[String(round)];
@@ -155,7 +155,7 @@ export function inferKills(prev: CSGO, cur: CSGO, now: number): KillFeedEntry[] 
     if (!old) continue;
     for (let i = 0; i < p.stats.deaths - old.stats.deaths; i++) victims.push(p);
     for (let i = 0; i < p.stats.kills - old.stats.kills; i++) killers.push(p);
-    if (p.stats.assists > old.stats.assists) assisters.push(p);
+    for (let i = 0; i < p.stats.assists - old.stats.assists; i++) assisters.push(p);
   }
 
   const entries: KillFeedEntry[] = [];
@@ -164,9 +164,8 @@ export function inferKills(prev: CSGO, cur: CSGO, now: number): KillFeedEntry[] 
     let idx = killers.findIndex((k) => k.team.side !== victim.team.side);
     if (idx === -1) idx = killers.findIndex((k) => k.steamid !== victim.steamid);
     const killer = idx >= 0 ? killers.splice(idx, 1)[0] : null;
-    const assister =
-      assisters.find((a) => a.team.side !== victim.team.side && a.steamid !== killer?.steamid) ??
-      null;
+    const assistIdx = assisters.findIndex((a) => a.team.side !== victim.team.side && a.steamid !== killer?.steamid);
+    const assister = assistIdx >= 0 ? assisters.splice(assistIdx, 1)[0] : null;
     const oldKiller = killer ? before.get(killer.steamid) : undefined;
     entries.push({
       id: `${prev.map.round}-${now}-${victim.steamid}`,

@@ -16,6 +16,7 @@ All notable changes to TacAM HUD. Versions follow [semantic versioning](https://
 - Imported LHM / JTs-Hud HUDs that load the radar maps from TacAM get the corrected values too.
 - **Statistics:** the kill that ended a round was missing in the HUD's own statistics (K/D, rating, KAST, HS %) and in the TacAM kill feed, because CS2 already counts the next round at that moment.
 - **Last round of a map:** it was missing in KAST, ADR, rating, clutches and the round history, and the signals fired *round start* instead of *round end*, because CS2 never reports that round as over.
+- **Assists:** when two players died in the same game update, one assist was counted twice.
 - **Map series:** results such as 13:11 were shown as 11:13; the winner's rounds now always come first.
 
 ## [0.4.1] – 2026-12-22
