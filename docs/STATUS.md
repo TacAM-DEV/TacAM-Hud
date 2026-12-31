@@ -4,7 +4,12 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 
 ## Open tasks
 
-### Radar style setpos.gg (unreleased, branch `feat/radar-styles`)
+### Statistics (unreleased, 2026-12-31)
+
+- Fixed: the kill that ends a round was not counted (`inferKills`), because CS2 raises `map.round` in the same update. Found by comparing demos with published match statistics; K/D/A of 9z vs. TYLOO (Nuke) now matches for 9 of 10 players, ADR within 2 except for one player. Checked at 6× demo speed; **still to check in a live match**.
+- **Open:** the very last round of a map does not seem to be finished in `StatsTracker` (17 of 18 rounds in KAST and round history at match end).
+
+### Radar style setpos.gg (unreleased)
 
 - `radar.style` in `HudConfig`, `radarFor()` in `apps/hud/src/components/radar/maps.ts`, images from `tools/radar/setpos.py`. Checked with real player positions on all 13 maps (≥ 99.8 % on the drawn map; Cobblestone with bots in CS2).
 - **Tested in CS2** (2026-12-31, started via HLAE 2.194.0, demos at 1 % speed): Cache with the bomb at B and Nuke with players on the lower floor – players, bomb and fire sit where CS2's own radar shows them, in both styles.
@@ -33,10 +38,10 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 
 ### Website hud.tac.am and community
 
-- `website/` (static, see `website/README.md`) is **online at https://hud.tac.am** since 2026-10-11 (hosted by the owner, HTTPS, http redirects). Repo homepage and README link set. When screenshots change, update `website/images` too and tell the owner to re-upload.
+- `website/` (static, see `website/README.md`) is **online at https://hud.tac.am** since 2026-10-11 (hosted by the owner, HTTPS, http redirects). Repo homepage and README link set. Since 2026-12-31 with a video and screenshots over real CS2 footage (`tools/screenshots`: `shots-cs2.cjs`, `video-cs2.cjs`); player photos from HLTV.org are credited under the gallery and in the README. When screenshots change, update `website/images` too and tell the owner to re-upload.
 - 2026-10-11, after Reddit feedback ("lead with keeping your LHM / JTs-Hud HUD, spell out what needs `-insecure`"): sections *Made for*, *What runs where* (also in the README), *Get involved*, *Roadmap*, *FAQ*. **Owner:** upload `index.html` and `style.css`. No legal notice / privacy page for now (owner's decision 2026-10-11: non-commercial project page; revisit once there is a project e-mail – a short privacy note in the footer, or a c/o address service for a full Impressum). Code of Conduct reports go to @zGLados via a discussion / GitHub *Report content*. Keep the roadmap section in sync with releases.
 - Community setup (owner's wish: everyone can take part, no money involved): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), GitHub Discussions enabled (default categories: Ideas, Q&A, Show and tell …), issue chooser links to them. Starter issues #1–#5 were created and dropped again on 2026-10-11 (owner: contributors will take a while; the owner deletes them in the GitHub UI). Their ideas, for later: radar + banner for more maps (calibration from the CS2 overview txt: originX = -pos_x/scale, originY = pos_y/scale, pxPerU = ±1/scale), test community HUDs with the import, German website, tournament setup guide, test Stream Deck / shortcuts / Companion on Windows.
-- Ideas for later: hero video of the demo match, a feature tour with large images, a showcase of broadcasts from *Show and tell*; overlays / scenes on top of imported HUDs (makes "keep your HUD" complete – TacAM overlays only work with the TacAM HUD today).
+- Ideas for later: a real trailer, a feature tour with large images, a showcase of broadcasts from *Show and tell*; overlays / scenes on top of imported HUDs (makes "keep your HUD" complete – TacAM overlays only work with the TacAM HUD today).
 
 ### Code signing – declined (2026-12-21)
 

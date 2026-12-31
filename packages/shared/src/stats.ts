@@ -113,7 +113,10 @@ const ref = (p: Player) => ({ steamid: p.steamid, name: p.name, side: p.team.sid
  * send kill events, so we compare death/kill counters between updates.
  */
 export function inferKills(prev: CSGO, cur: CSGO, now: number): KillFeedEntry[] {
-  if (prev.map.round !== cur.map.round || prev.map.name !== cur.map.name) return [];
+  if (prev.map.name !== cur.map.name) return [];
+  // CS2 counts the round up in the same update that ends it, so the deciding kill arrives with the next number.
+  const roundEnded = prev.round?.phase === 'live' && cur.round?.phase === 'over' && cur.map.round === prev.map.round + 1;
+  if (prev.map.round !== cur.map.round && !roundEnded) return [];
   const before = new Map(prev.players.map((p) => [p.steamid, p]));
 
   const victims: Player[] = [];
@@ -138,9 +141,9 @@ export function inferKills(prev: CSGO, cur: CSGO, now: number): KillFeedEntry[] 
       null;
     const oldKiller = killer ? before.get(killer.steamid) : undefined;
     entries.push({
-      id: `${cur.map.round}-${now}-${victim.steamid}`,
+      id: `${prev.map.round}-${now}-${victim.steamid}`,
       time: now,
-      round: cur.map.round + 1,
+      round: prev.map.round + 1,
       killer: killer ? ref(killer) : null,
       victim: ref(victim),
       assister: assister ? ref(assister) : null,
