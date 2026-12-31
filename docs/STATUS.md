@@ -12,7 +12,7 @@ Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg rada
 
 ### Auto observer (branch `feat/new-huds`, not released)
 
-- `apps/server/src/observer/`, port of cs2-better-autodirector (Go). Same recorded match through both: 132 of 138 decisions identical, the rest are ties the Go version breaks at random. Run in CS2 with the Mirage demo in both modes: CS2 was on the chosen player in 381 of 383 samples; pause after a manual camera path and taking over again worked. **Open:** live match / GOTV, timeouts, defuse, tuning – in the 9 recorded minutes (40 kills) the killer was on camera in 12 (action) and 16 (prediction) cases, too little data to change the default.
+- `apps/server/src/observer/`, port of cs2-better-autodirector (Go). Same recorded match through both: 132 of 138 decisions identical, the rest are ties the Go version breaks at random. Run in CS2 with the Mirage demo in both modes: CS2 was on the chosen player in 381 of 383 samples; pause after a manual camera path and taking over again worked. **Open:** live match / GOTV, timeouts, defuse, tuning – in the 9 recorded minutes (40 kills) the killer was on camera in 12 (action) and 16 (prediction) cases, little data; prediction is the default (owner's decision), measure on more demos.
 
 ### Statistics (v0.5.0)
 

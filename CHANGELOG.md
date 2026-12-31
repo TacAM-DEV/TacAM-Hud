@@ -11,7 +11,7 @@ All notable changes to TacAM HUD. Versions follow [semantic versioning](https://
 - **Own kill feed** in the new designs, kills of the observed player are outlined. With the console connected TacAM hides the kill feed of CS2 for them and brings it back for the classic HUD.
 - **New radar** in the new designs: round dots for both teams with the viewing direction, bomb carrier in yellow, dropped and planted bomb on the map; the map fills its panel.
 - **Kills of the round** next to the name of every player in the new designs.
-- **Auto observer** (Camera → *Auto observer*, based on [cs2-better-autodirector](https://github.com/TacAM-DEV/cs2-better-autodirector)): TacAM picks the player and moves the CS2 camera – duels, kills, damage, plant and defuse, or a kill prediction (experimental). It switches X-ray, can play your saved camera paths in freezetime and timeouts, and pauses as soon as you move the camera yourself. Also as actions for Stream Deck, shortcuts and signals.
+- **Auto observer** (Camera → *Auto observer*, based on [cs2-better-autodirector](https://github.com/TacAM-DEV/cs2-better-autodirector)): TacAM picks the player and moves the CS2 camera – duels, kills, damage, plant and defuse, or a kill prediction (default). It switches X-ray, can play your saved camera paths in freezetime and timeouts, and pauses as soon as you move the camera yourself. Also as actions for Stream Deck, shortcuts and signals.
 - **Colors of the new designs** in the theme editor, including the background, boxes and highlight of the scenes. Text on a color turns dark or white by itself.
 
 ### Fixed

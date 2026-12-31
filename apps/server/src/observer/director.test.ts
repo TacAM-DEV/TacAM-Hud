@@ -7,7 +7,7 @@ const player = (steamid: string, team: 'CT' | 'T', position: Vec3, weapon = 'wea
   steamid, team, position, weapon, forward: null, health: 100, kills: 0, equipment: 4500, defuser: false, ...extra,
 });
 const director = (current: string, now: number, settings: Partial<ObserverSettings> = {}) => {
-  const d = new Director(() => ({ ...DEFAULT_OBSERVER, ...settings }));
+  const d = new Director(() => ({ ...DEFAULT_OBSERVER, mode: 'action', ...settings }));
   d.sync(current, now - 5000);
   return d;
 };

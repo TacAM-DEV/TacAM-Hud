@@ -514,7 +514,7 @@ export interface ObserverSettings {
 
 export const DEFAULT_OBSERVER: ObserverSettings = {
   enabled: false,
-  mode: 'action',
+  mode: 'prediction',
   minSeconds: 4,
   maxSeconds: 15,
   xray: true,
