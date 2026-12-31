@@ -2,7 +2,7 @@
 
 All notable changes to TacAM HUD. Versions follow [semantic versioning](https://semver.org/): new features raise the minor version (0.**2**.0), fixes the patch version (0.2.**1**); 1.0.0 comes once TacAM has carried a real broadcast. Betas (`-beta.N`) are test builds before a release – see [docs/development.md](docs/development.md#versions-and-releases).
 
-## [Unreleased]
+## [0.5.0] – 2026-12-31
 
 ### Added
 - **Radar style** (Director → HUD elements): besides the TacAM radar there are now the more detailed maps by [setpos.gg](https://setpos.gg) (CC BY 4.0) with stairs, heights, boxes and spawns. TacAM stays the default.
@@ -129,6 +129,7 @@ Camera control is complete: players, CS2 auto director, saved views and saved, s
 ## [0.1.0] – 2026-10-10
 - First release: broadcast HUD, live statistics, scenes, director, manager, Windows app.
 
+[0.5.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.5.0
 [0.4.1]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.4.1
 [0.4.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.4.0
 [0.3.0]: https://github.com/TacAM-DEV/TacAM-Hud/releases/tag/v0.3.0

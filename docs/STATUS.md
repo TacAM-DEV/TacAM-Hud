@@ -1,23 +1,23 @@
 # Project status
 
-Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay window fits any display size, updater points to TacAM-DEV). Before: v0.4.0 (export / import of settings as a zip on every page, Settings → Backup & transfer; community files and Discussions), v0.3.0 (CSV export, fixed saving of camera paths in the desktop app, GitHub buttons, code signing prepared). Versioning since v0.2.0: semantic versions, `CHANGELOG.md`, betas as GitHub pre-releases (beta channel not tried yet – the first beta tests it).
+Hand-over state for the next session. Latest release: **v0.5.0** (setpos.gg radar style, radars for Office, Italy and Cobblestone, radar calibration, statistics fixes). Before: v0.4.1 (HUD overlay window fits any display size, updater points to TacAM-DEV), v0.4.0 (export / import of settings as a zip on every page, Settings → Backup & transfer; community files and Discussions), v0.3.0 (CSV export, fixed saving of camera paths in the desktop app, GitHub buttons, code signing prepared). Versioning since v0.2.0: semantic versions, `CHANGELOG.md`, betas as GitHub pre-releases (beta channel not tried yet – the first beta tests it).
 
 ## Open tasks
 
-### Statistics (unreleased, 2026-12-31)
+### Statistics (v0.5.0)
 
 - Fixed: the kill that ends a round was not counted (`inferKills`), because CS2 raises `map.round` in the same update. Found by comparing demos with published match statistics; K/D/A of 9z vs. TYLOO (Nuke) now matches for 9 of 10 players, ADR within 2 except for one player. Checked at 6× demo speed; **still to check in a live match**.
 - Fixed: the last round of a map was missing in KAST, ADR, rating and round history, and signals got `roundStart` instead of `roundEnd`. CS2 goes from `live` straight to map phase `gameover` with round phase `freezetime`, never `over` (seen in demos of Mirage and Nuke) → `mapEndedRound()`. Covered by unit tests with that sequence; checked in CS2 with the Mirage demo Falcons vs. Spirit (last two rounds at normal speed): 21 of 21 rounds, `roundEnd:CT` at the map end, K/D/A equal to CS2's own counters for all 10 players. **Not yet checked in a live match.**
 - Fixed: one assist was counted twice when two players died in the same update (found in the same run).
 
-### Radar style setpos.gg (unreleased)
+### Radar style setpos.gg (v0.5.0)
 
 - `radar.style` in `HudConfig`, `radarFor()` in `apps/hud/src/components/radar/maps.ts`, images from `tools/radar/setpos.py`. Checked with real player positions on all 13 maps (≥ 99.8 % on the drawn map; Cobblestone with bots in CS2).
 - **Tested in CS2** (2026-12-31, started via HLAE 2.194.0, demos at 1 % speed): Cache with the bomb at B and Nuke with players on the lower floor – players, bomb and fire sit where CS2's own radar shows them, in both styles.
 - Cobblestone (`de_cbble`) is in the match / veto lists with a banner, not in the default pool. The small radar no longer starts left of the screen on wide maps.
 - Note: HLAE 2.192.7 crashes on start with the CS2 update of 2026-12-16 (*Problem in … addresses.cpp*); 2.194.0 works.
 
-### Radar calibration (unreleased, 2026-12-31)
+### Radar calibration (v0.5.0)
 
 - Cache, Train and Ancient recalibrated in `packages/shared/src/radar.ts`, Nuke floor split -450 → -495 (value from the CS2 overview file). Method: image matched against the setpos.gg maps (which use the CS2 overview origin and scale), then checked with player positions from real matches (own demos, [CS2CD dataset](https://huggingface.co/datasets/CS2CD/CS2CD.Counter-Strike_2_Cheat_Detection)). Share of positions more than 3 px beside the drawn map, before → after: Cache 1.3–1.6 % → 0.03 %, Train 0.8–1.1 % → 0 %, Ancient 0.3–0.4 % → 0 %. Mirage, Anubis, Overpass, Inferno, Nuke and Vertigo were fine (≤ 0.5 %) apart from the Nuke split; Dust2 only compared with the image (≤ 1 px).
 
