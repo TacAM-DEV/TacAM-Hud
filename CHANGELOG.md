@@ -14,6 +14,8 @@ All notable changes to TacAM HUD. Versions follow [semantic versioning](https://
 - **Radar positions on Cache, Train and Ancient:** players, grenades and the bomb were drawn up to 22 px (Cache, towards B), 15 px (Train) and 9 px (Ancient) of the 1024 px radar image away from their real place. The new calibration was checked against player positions from real matches.
 - **Nuke radar:** the floors now split at the height CS2 uses (-495 instead of -450), so players between the two are no longer drawn beside the lower floor.
 - Imported LHM / JTs-Hud HUDs that load the radar maps from TacAM get the corrected values too.
+- **Statistics:** the kill that ended a round was missing in the HUD's own statistics (K/D, rating, KAST, HS %) and in the TacAM kill feed, because CS2 already counts the next round at that moment.
+- **Map series:** results such as 13:11 were shown as 11:13; the winner's rounds now always come first.
 
 ## [0.4.1] – 2026-12-22
 

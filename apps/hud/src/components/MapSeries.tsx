@@ -36,7 +36,7 @@ export function MapSeries({ match, teams, visible, mapName }: { match: Match | n
               </div>
               <div className="map-series__picker">{logoOf(veto.teamId)}</div>
               <div className="map-series__winner">{logoOf(veto.winner)}</div>
-              <div className="map-series__score">{score.length ? score.sort().join(':') : '-:-'}</div>
+              <div className="map-series__score">{score.length ? score.sort((a, b) => b - a).join(':') : '-:-'}</div>
               <div className="map-series__live">
                 <div className="map-series__live-label">Currently playing</div>
               </div>

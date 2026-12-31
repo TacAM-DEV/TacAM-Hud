@@ -4,7 +4,7 @@
 
 ![Stats page of the control panel](images/control-stats.webp)
 
-CS2 GSI sends **no kill events**. `inferKills(prev, cur)` therefore compares consecutive updates: increased `deaths` = victim, increased `kills` = killer (enemies preferred), increased `assists` = assister, increased `round_killhs` = headshot, the killer's active weapon = weapon. Not available: flash assists, wallbangs, no-scopes, utility damage.
+CS2 GSI sends **no kill events**. `inferKills(prev, cur)` therefore compares consecutive updates: increased `deaths` = victim, increased `kills` = killer (enemies preferred), increased `assists` = assister, increased `round_killhs` = headshot, the killer's active weapon = weapon. CS2 raises the round number in the update that ends the round, so the deciding kill is counted for the finished round. Not available: flash assists, wallbangs, no-scopes, utility damage.
 
 `StatsTracker` per map:
 
@@ -47,6 +47,8 @@ At map end (csgogsi event `matchEnd`) the server writes score and winner into th
 ## Kill feed
 
 With real CS2 data the game's own kill feed is used: run `cl_draw_only_deathnotices 1` in the observer client to hide the CS HUD except for the kill feed. The own kill feed (`HudConfig.visibility.killfeed`, off by default) is only needed when the CS HUD is hidden completely; the demo match always shows it (`GsiUpdate.demo`).
+
+The position of the CS2 kill feed depends on the observer's own HUD settings. `safezonex 0.99` and `safezoney 0.88` put it below the sponsor logos, in line with the player panels (checked at 1920×1080). CS2 saves both values, so write down the old ones first if you also play with this account.
 
 ## Imported HUDs (LHM / JTs-Hud format)
 

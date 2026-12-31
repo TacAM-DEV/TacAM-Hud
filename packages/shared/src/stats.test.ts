@@ -96,6 +96,12 @@ describe('inferKills', () => {
     const cur = game(1, 'freezetime', [{ steamid: 'a', side: 'CT', kills: 3 }]);
     expect(inferKills(prev, cur, 0)).toEqual([]);
   });
+
+  it('keeps the kill that ends the round, although CS2 already counts the next round', () => {
+    const prev = game(4, 'live', [{ steamid: 'a', side: 'CT', kills: 2 }, { steamid: 'b', side: 'T', deaths: 3 }]);
+    const cur = game(5, 'over', [{ steamid: 'a', side: 'CT', kills: 3 }, { steamid: 'b', side: 'T', deaths: 4, health: 0 }], { win: 'CT' });
+    expect(inferKills(prev, cur, 0)).toMatchObject([{ round: 5, killer: { steamid: 'a' }, victim: { steamid: 'b' } }]);
+  });
 });
 
 describe('StatsTracker', () => {
@@ -127,6 +133,19 @@ describe('StatsTracker', () => {
     expect(snap.rounds).toHaveLength(1);
     expect(snap.rounds[0]).toMatchObject({ round: 1, winner: 'CT', outcome: 'ct_win_elimination' });
     expect(snap.rounds[0].economy.CT?.buy).toBe('pistol');
+  });
+
+  it('counts the deciding kill for the finished round', () => {
+    const t = new StatsTracker();
+    const alive: PlayerInit[] = [{ steamid: 'a', side: 'CT' }, { steamid: 'b', side: 'T' }];
+    const done: PlayerInit[] = [{ steamid: 'a', side: 'CT', kills: 1, dmg: 100 }, { steamid: 'b', side: 'T', deaths: 1, health: 0 }];
+    t.update(game(0, 'freezetime', alive), 0);
+    t.update(game(0, 'live', alive), 1);
+    t.update(game(1, 'over', done, { win: 'CT' }), 2);
+    t.update(game(1, 'freezetime', done), 3);
+    const [a, b] = ['a', 'b'].map((id) => t.snapshot().players.find((p) => p.steamid === id)!);
+    expect(a).toMatchObject({ kills: 1, roundsPlayed: 1, openingKills: 1, kast: 100 });
+    expect(b).toMatchObject({ deaths: 1, roundsPlayed: 1, kast: 0 });
   });
 
   it('marks a death as traded when the killer dies shortly after', () => {
