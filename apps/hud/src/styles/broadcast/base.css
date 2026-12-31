@@ -102,7 +102,8 @@
 .broadcast > *,
 .feed__kill,
 .player-row,
-.player-tile {
+.player-tile,
+.round-kills {
   will-change: opacity;
 }
 .broadcast.is-hidden {
