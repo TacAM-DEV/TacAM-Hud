@@ -160,6 +160,7 @@
   background: var(--c-panel);
 }
 .top-bar__alive {
+  position: relative;
   min-width: 164px;
   padding: 2px 14px;
   display: flex;
@@ -173,7 +174,16 @@
   color: var(--side);
   font-size: 28px;
 }
+/* its own piece next to the box, so the numbers stay centered under the clock */
 .top-bar__alive em {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 2px;
+  background: var(--c-panel);
   color: #fff;
   font-size: 20px;
   font-style: normal;

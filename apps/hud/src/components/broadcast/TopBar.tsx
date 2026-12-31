@@ -40,7 +40,7 @@ function TeamHalf({ team, align, won }: { team: Team; align: Align; won: boolean
   return (
     <div className={cx('top-bar__team', won && 'is-winner')} data-align={align} data-side={team.side}>
       <div className="top-bar__identity">
-        {won ? <LogoPlate team={team} size={46} /> : <TeamLogo team={team} className="top-bar__logo" />}
+        {won ? <LogoPlate team={team} size={44} /> : <TeamLogo team={team} className="top-bar__logo" />}
         <div className="top-bar__labels">
           <span className={cx('top-bar__name', team.name.length > 12 && 'is-long')}>{team.name}</span>
           {needed > 0 && (

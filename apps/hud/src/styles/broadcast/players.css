@@ -45,6 +45,22 @@
 
 /* --- row ---------------------------------------------------------------------- */
 
+/* a death changes colors, never the layout, and not from one frame to the next */
+.player-row,
+.player-row__slot,
+.player-tile,
+.player-tile__top {
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.player-row__photo img,
+.player-tile__photo {
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+
 .player-row {
   position: relative;
   height: 56px;
@@ -256,6 +272,12 @@
   color: #fff;
   font-size: 16px;
 }
+.player-tile__top .round-kills {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  z-index: 1;
+}
 .player-tile__status {
   position: absolute;
   left: 6px;
@@ -382,10 +404,18 @@
   opacity: calc(var(--blind) * 0.9);
 }
 .observed__photo img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
   height: 98px;
-  display: block;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.observed__photo img.is-active {
+  opacity: 1;
 }
 .observed__main {
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -415,6 +445,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.observed__name .round-kills {
+  height: 26px;
+  padding: 0 7px;
+  font-size: 21px;
+}
+.observed__name .round-kills svg {
+  height: 17px;
+}
 .observed__name svg.icon {
   height: 28px;
 }
@@ -437,8 +475,25 @@
   align-items: center;
   gap: 8px;
 }
+/* fixed widths: the numbers must not move when a digit or an icon is gone */
+.observed__health b {
+  min-width: 3ch;
+  text-align: right;
+}
+.observed__gear {
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
 .observed__health svg.icon {
-  height: 22px;
+  height: 20px;
+}
+.observed__weapon {
+  width: 112px;
+  display: flex;
+  justify-content: flex-end;
 }
 .observed__values b {
   font-size: 46px;
@@ -457,7 +512,11 @@
 .observed__ammo b {
   color: #fff;
 }
+.observed__ammo span {
+  min-width: 4ch;
+}
 .broadcast-root svg.observed__item {
+  max-width: 100px;
   height: 34px;
 }
 .observed .health-bar {
@@ -468,7 +527,7 @@
   bottom: calc(100% + 6px);
 }
 .broadcast[data-design='columns'] .observed {
-  width: 580px;
+  width: 640px;
   height: 100px;
 }
 .broadcast[data-design='row'] .observed {
@@ -485,6 +544,10 @@
 }
 .broadcast[data-design='row'] .observed__values b {
   font-size: 40px;
+}
+.broadcast[data-design='row'] .observed__gear {
+  width: auto;
+  flex-direction: row;
 }
 .broadcast[data-design='row'] .observed__ammo,
 .broadcast[data-design='row'] .observed__ammo b {
