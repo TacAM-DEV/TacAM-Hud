@@ -7,8 +7,10 @@ All notable changes to TacAM HUD. Versions follow [semantic versioning](https://
 ### Added
 - **Radar style** (Director → HUD elements): besides the TacAM radar there are now the more detailed maps by [setpos.gg](https://setpos.gg) (CC BY 4.0) with stairs, heights, boxes and spawns. TacAM stays the default.
 - **Radar for Office, Italy and Cobblestone** (setpos.gg maps, in both styles and for imported HUDs).
+- **Cobblestone** in the match and veto map lists, with its own banner. It is not part of the default pool.
 
 ### Fixed
+- **Wide maps cut off at the left edge:** on Cache, Nuke, Dust2 and Inferno the small radar started outside the screen or its box; it now lines up with the map strip.
 - **Radar positions on Cache, Train and Ancient:** players, grenades and the bomb were drawn up to 22 px (Cache, towards B), 15 px (Train) and 9 px (Ancient) of the 1024 px radar image away from their real place. The new calibration was checked against player positions from real matches.
 - **Nuke radar:** the floors now split at the height CS2 uses (-495 instead of -450), so players between the two are no longer drawn beside the lower floor.
 - Imported LHM / JTs-Hud HUDs that load the radar maps from TacAM get the corrected values too.

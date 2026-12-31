@@ -6,8 +6,10 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 
 ### Radar style setpos.gg (unreleased, branch `feat/radar-styles`)
 
-- `radar.style` in `HudConfig`, `radarFor()` in `apps/hud/src/components/radar/maps.ts`, images from `tools/radar/setpos.py`. Checked with real player positions on 12 maps (≥ 99.8 % on the drawn map; no position data for Cobblestone, its calibration equals the CS2 overview file) and in the browser on all 13. **Owner to test:** a demo with the style switched in the Director.
-- Not done: Cobblestone in the veto / match map list (no banner image yet).
+- `radar.style` in `HudConfig`, `radarFor()` in `apps/hud/src/components/radar/maps.ts`, images from `tools/radar/setpos.py`. Checked with real player positions on all 13 maps (≥ 99.8 % on the drawn map; Cobblestone with bots in CS2).
+- **Tested in CS2** (2026-12-31, started via HLAE 2.194.0, demos at 1 % speed): Cache with the bomb at B and Nuke with players on the lower floor – players, bomb and fire sit where CS2's own radar shows them, in both styles.
+- Cobblestone (`de_cbble`) is in the match / veto lists with a banner, not in the default pool. The small radar no longer starts left of the screen on wide maps.
+- Note: HLAE 2.192.7 crashes on start with the CS2 update of 2026-12-16 (*Problem in … addresses.cpp*); 2.194.0 works.
 
 ### Radar calibration (unreleased, 2026-12-31)
 

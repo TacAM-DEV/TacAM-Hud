@@ -75,6 +75,7 @@ export const ACTIVE_DUTY_MAPS = [
   'de_train',
   'de_vertigo',
   'de_cache',
+  'de_cbble',
 ] as const;
 
 /**

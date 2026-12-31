@@ -47,5 +47,6 @@ describe('active map pool', () => {
     expect(ACTIVE_MAP_POOL).toHaveLength(vetoMapsNeeded('bo3'));
     expect(ACTIVE_MAP_POOL).toContain('de_cache');
     expect(ACTIVE_MAP_POOL).not.toContain('de_overpass');
+    expect(ACTIVE_MAP_POOL).not.toContain('de_cbble');
   });
 });

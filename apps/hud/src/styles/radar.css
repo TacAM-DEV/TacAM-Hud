@@ -63,7 +63,7 @@
 .radar {
   width: 100%;
   height: 100%;
-  /* margin-top is set per map in Radar.tsx */
+  /* margin-top and margin-left are set per map in Radar.tsx */
   margin: 0;
   position: relative;
   transition: all 1s;

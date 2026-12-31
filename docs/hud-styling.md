@@ -32,7 +32,7 @@ The HUD keeps the values and layout of the TacAM skin, but with its own descript
 ## Intentional differences from the skin
 
 - The kill feed sits at `top: 155px` instead of `93px` (it overlapped the sponsors).
-- The radar starts directly below the map strip: `Radar.tsx` sets `margin-top` per map from the transparent padding of each radar image (`CONTENT_TOP` / `SETPOS_CONTENT_TOP` in `radar/maps.ts`) instead of the skin's fixed 35 px.
+- The radar starts directly below the map strip: `Radar.tsx` sets `margin-top` per map from the transparent padding of each radar image (`CONTENT` / `SETPOS_CONTENT` in `radar/maps.ts`) instead of the skin's fixed 35 px, and `margin-left` so wide maps such as Cache do not start outside the screen.
 - The images of the setpos.gg radar style (`assets/radar-setpos/`) are generated: `python3 tools/radar/setpos.py [commit]` downloads them, stacks the floors of Nuke and Vertigo and prints the calibration for `packages/shared/src/radar.ts` and the paddings for `radar/maps.ts`.
 - The economy box sits next to the money box (there is no room in the column above it).
 - Removed because they had no effect or were unused in the skin: scout prediction bar, camera container, `round-thingy`, `.no-bo`, zeus/secondary weapon rules.
