@@ -114,6 +114,8 @@ body,
   width: 100%;
   height: 100%;
   margin: 0;
+  /* Elements sliding in from the edge must not bring up a scroll bar: it shrinks the window and the HUD jumps. */
+  overflow: hidden;
 }
 #root {
   width: calc(100% / var(--hud-scale, 1));
