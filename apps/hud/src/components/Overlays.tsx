@@ -88,10 +88,9 @@ export function PlayerSpotlight({ game }: { game: CSGO }) {
   );
 }
 
-/** "Upcoming match" teaser with both team logos. */
-export function MatchTeaser() {
+/** The match chosen for the preview in the control panel, null while it is hidden. */
+export function usePreviewMatch(): Match | null {
   const preview = useHud((s) => s.config.matchPreview);
-  const teams = useHud((s) => s.teams);
   const [match, setMatch] = useState<Match | null>(null);
   useEffect(() => {
     if (!preview.matchId) return setMatch(null);
@@ -100,7 +99,14 @@ export function MatchTeaser() {
       .then((matches: Match[]) => setMatch(matches.find((m) => m.id === preview.matchId) ?? null))
       .catch(() => setMatch(null));
   }, [preview.matchId]);
-  if (!match || !preview.visible) return null;
+  return preview.visible ? match : null;
+}
+
+/** "Upcoming match" teaser with both team logos. */
+export function MatchTeaser() {
+  const match = usePreviewMatch();
+  const teams = useHud((s) => s.teams);
+  if (!match) return null;
   const left = teams.find((t) => t.id === match.left.id);
   const right = teams.find((t) => t.id === match.right.id);
   if (!left || !right) return null;

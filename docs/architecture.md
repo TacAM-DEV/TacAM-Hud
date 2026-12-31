@@ -5,7 +5,7 @@ npm workspaces monorepo, TypeScript everywhere.
 ```
 packages/shared   types, StatsTracker, kill inference, format helpers (used by everything)
 apps/server       Express + Socket.io, GSI receiver, JSON store, REST API, demo match
-apps/hud          React/Vite: the OBS overlay (/hud/)
+apps/hud          React/Vite: the OBS overlay (/hud/), three designs (components/ = classic, components/broadcast/ = columns and row)
 apps/control      React/Vite: control panel / production control (/control/)
 apps/desktop      Electron shell: runs the server in the main process, window, shortcuts
 ```

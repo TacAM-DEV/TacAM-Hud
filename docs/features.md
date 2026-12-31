@@ -44,9 +44,20 @@ At map end (csgogsi event `matchEnd`) the server writes score and winner into th
 
 `ctWinProbability()` (`packages/shared/src/prediction.ts`) estimates the chance that CT wins the current round with fixed weights, not a trained model: man advantage, damage taken by the alive players, equipment of the alive players, and after a plant a retake penalty growing with the bomb clock (a defuse kit helps; if not even a defuse fits into the remaining time it drops to 1 %). In freezetime it compares buy power (money + equipment). Typical values: 5v4 ≈ 68 %, 1v3 ≈ 14 %, 3v3 after a plant 27 % → 12 % as the clock runs down. The HUD shows it as a bar under the match bar for the displayed left/right teams, only outside freezetime (where the round history sits). Off by default: Director → HUD elements → *Win probability*, or the trigger action `prediction-toggle`.
 
+## HUD designs
+
+`HudConfig.design` (Theme → *HUD design*, applies right away): `classic` (default), `columns` (teams left and right) and `row` (teams in a row at the bottom, always with player photos; `columns` shows them with `HudConfig.playerPhotos`). `/hud/?design=<id>` pins a design for one browser source and can be combined with `?scene=`. The new designs use their own components (`apps/hud/src/components/broadcast/`, `scenes/broadcast/`) and the colors in `Theme.broadcastColors`; data, scenes, overlays, actions and signals are the same for all three.
+
+- **Top bar:** the clock cell turns into the bomb timer (yellow, with the site) and the defuse timer (white, with the player); below it one message: round win with the reason, timeout, match point, freezetime, or the players alive (`clutch` for 1 vs. more).
+- **Win probability** only appears while it is switched on (Director page or the `prediction-toggle` action).
+- **Damage** (`useHitEffects.ts`): lost health stays white for 0.7 s, hits add up to one number for 1.8 s; no effects when health goes up (new round) or another player is observed. **Flashbangs:** icon and white veil that fade with `state.flashed`.
+- **Map pictures** for the veto and BRB scenes: `apps/hud/src/assets/map-shots/<map>.jpg` (660×1360). Maps without a picture show only their minimap; Nuke and Vertigo show the upper floor.
+
 ## Kill feed
 
-With real CS2 data the game's own kill feed is used: run `cl_draw_only_deathnotices 1` in the observer client to hide the CS HUD except for the kill feed. The own kill feed (`HudConfig.visibility.killfeed`, off by default) is only needed when the CS HUD is hidden completely; the demo match always shows it (`GsiUpdate.demo`).
+The designs `columns` and `row` always show their own kill feed. After a map load, and when the design changes, TacAM sends `cl_drawhud_force_deathnotices -1` over the console (0 for `classic` and back in the main menu), so together with `cl_draw_only_deathnotices 1` nothing of the CS2 HUD is left. Without a console connection run both commands yourself.
+
+For the classic design: with real CS2 data the game's own kill feed is used: run `cl_draw_only_deathnotices 1` in the observer client to hide the CS HUD except for the kill feed. The own kill feed (`HudConfig.visibility.killfeed`, off by default) is only needed when the CS HUD is hidden completely; the demo match always shows it (`GsiUpdate.demo`).
 
 The position of the CS2 kill feed depends on the observer's own HUD settings. `safezonex 0.99` and `safezoney 0.88` put it below the sponsor logos, in line with the player panels (checked at 1920×1080). CS2 saves both values, so write down the old ones first if you also play with this account.
 
@@ -107,7 +118,7 @@ OBS keeps a browser source loaded across TacAM updates: the socket reconnects, b
 
 ![Theme editor with live preview](images/control-theme.webp)
 
-`Theme.colors` → CSS variables `--color-<key>` (`primary`, `panel`, `panel-strong`, `ct`, `t`, `money`, `bomb`, `defuse`, `border`, `text`, `text-muted`), plus `--radius`, `--hud-font`, sponsors (rotation, interval; each logo can be replaced, renamed and reordered), the brand logo in the top right corner (own toggle, optional grayscale) and the tournament logo. On the first start the default sponsors and the TacAM logo are copied into the uploads (`apps/server/src/defaultMedia.ts`), so they are regular entries that can be replaced or removed; removed defaults do not come back. The preview in the editor receives unsaved changes via `postMessage` (`tacam:theme-preview`, same origin only); OBS only sees saved themes.
+`Theme.colors` → CSS variables `--color-<key>` (`primary`, `panel`, `panel-strong`, `ct`, `t`, `money`, `bomb`, `defuse`, `border`, `text`, `text-muted`), plus `--radius`, `--hud-font`, sponsors (rotation, interval; each logo can be replaced, renamed and reordered), the brand logo in the top right corner (own toggle, optional grayscale) and the tournament logo. On the first start the default sponsors and the TacAM logo are copied into the uploads (`apps/server/src/defaultMedia.ts`), so they are regular entries that can be replaced or removed; removed defaults do not come back. The preview in the editor receives unsaved changes via `postMessage` (`tacam:theme-preview`, same origin only); OBS only sees saved themes. These belong to the classic design; `Theme.broadcastColors` (`t`, `ct`, `t-area`, `ct-area`, `background`, `surface`, `accent`) → `--c-<key>` plus the matching text color `--c-on-<key>` (`textOn()`, dark or white by contrast) for `columns` and `row`.
 
 **Keep team sides after halftime** (`keepTeamSides`): CS2 always shows CT on the left, so teams change HUD sides at halftime. With the option on, `LiveHub` remembers per map which team (database profile, else CS team name) was on the left and sends `flip: true` in the update once it appears on the right. Only the display flips; the observer slot numbers stay the in-game ones. Coaches marked in the player database are removed from the GSI data before teams and sides are resolved, also as spectated player.
 

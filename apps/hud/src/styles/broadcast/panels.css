@@ -1,0 +1,408 @@
+/* Radar, sponsors, kill feed and the freezetime panels. */
+
+.radar-panel {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: var(--c-panel-soft);
+  clip-path: var(--right-cut);
+  transition: opacity 0.4s;
+}
+.radar-panel.is-hidden {
+  opacity: 0;
+}
+.radar-panel__map {
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+}
+.radar-panel__maps {
+  display: flex;
+}
+.radar-panel__maps span {
+  flex: 1;
+  padding: 4px 0;
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 17px;
+  white-space: nowrap;
+}
+.radar-panel__maps span.is-played {
+  color: #fff;
+}
+.radar-panel__maps span.is-current {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.radar-panel.is-enlarged {
+  left: 50%;
+  top: 150px;
+  width: 860px;
+  height: 766px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(14 17 22 / 86%);
+  z-index: 2;
+}
+/* the enlarged radar takes their place */
+.radar-panel.is-enlarged:not(.is-hidden) ~ .center-cards {
+  display: none;
+}
+.radar-fit__empty {
+  padding: 24px;
+  color: var(--c-muted);
+}
+
+/* --- sponsors and brand logo (markup shared with the classic HUD) -------------- */
+
+.broadcast .sponsors {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  left: auto;
+  width: auto;
+  height: 58px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--c-panel);
+  border-radius: 0;
+}
+.broadcast .sponsors__rotation {
+  position: relative;
+  width: 180px;
+  height: 42px;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+}
+.broadcast .sponsors__rotation img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  object-fit: contain;
+  object-position: left;
+}
+.broadcast .sponsors__brand {
+  position: static;
+  width: auto;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+}
+.broadcast .sponsors__brand img {
+  height: 40px;
+  max-height: none;
+  width: auto;
+  display: block;
+}
+.broadcast .sponsors__brand.is-grayscale img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* --- kill feed ------------------------------------------------------------------ */
+
+.feed {
+  position: absolute;
+  right: 16px;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes feed-out {
+  80% {
+    height: 36px;
+    margin-bottom: 4px;
+    opacity: 0;
+  }
+  100% {
+    height: 0;
+    margin-bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.feed__kill {
+  height: 36px;
+  margin-bottom: 4px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  background: var(--c-panel);
+  animation:
+    feed-in 0.32s ease-out,
+    feed-out 0.55s 7s forwards;
+}
+.feed__kill.is-own {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.feed__name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--side);
+  font-size: 21px;
+  font-weight: 700;
+}
+.feed__assist {
+  color: var(--c-muted);
+  font-size: 18px;
+}
+.feed__assist span {
+  color: var(--side);
+}
+.feed__kill svg {
+  height: 19px;
+}
+.feed__kill svg.weapon-icon {
+  max-width: 76px;
+  transform: scaleX(-1);
+}
+.feed__kill svg.feed__headshot {
+  height: 21px;
+}
+
+/* --- rounds ----------------------------------------------------------------------- */
+
+.rounds {
+  position: absolute;
+  left: 50%;
+  top: 146px;
+  width: 828px;
+  height: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.rounds > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(14 17 22 / 80%);
+  color: var(--c-muted);
+}
+.rounds > .rounds__round[data-side] {
+  background: var(--side);
+}
+.rounds__round svg {
+  height: 17px;
+  fill: var(--on-side);
+}
+.rounds__round svg * {
+  fill: inherit;
+}
+.rounds .is-half-start {
+  margin-left: 10px;
+}
+.rounds.is-overtime > span {
+  flex: none;
+  width: 72px;
+}
+.rounds > .rounds__before {
+  margin-right: 8px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* --- maps of the series ---------------------------------------------------------- */
+
+.series {
+  position: absolute;
+  right: 16px;
+  top: 86px;
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.series__map {
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--c-panel);
+}
+.series__map b {
+  font-size: 22px;
+}
+.series__map b:first-child {
+  min-width: 90px;
+}
+.series__map span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-muted);
+  font-size: 18px;
+  font-weight: 500;
+}
+.series__map.is-current {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.series__map.is-current span {
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* --- utility, money, info box ------------------------------------------------------ */
+
+.utility {
+  height: 30px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--c-panel);
+  font-size: 19px;
+}
+.utility__label {
+  flex: 1;
+  color: var(--c-muted);
+  font-size: 17px;
+}
+.utility__item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.utility svg {
+  height: 20px;
+}
+[data-align='right'] .utility {
+  flex-direction: row-reverse;
+}
+[data-align='right'] .utility__label {
+  text-align: right;
+}
+.team-economy {
+  height: 75px;
+  padding: 7px 10px;
+  display: flex;
+  gap: 8px;
+  background: var(--c-panel);
+}
+.team-economy > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--c-muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.team-economy b {
+  color: #fff;
+  font-size: 24px;
+}
+.team-economy__losses {
+  display: flex;
+  gap: 3px;
+}
+.team-economy__losses i {
+  width: 12px;
+  height: 6px;
+  background: #3a414c;
+}
+.team-economy__losses i.is-active {
+  background: var(--side);
+}
+.broadcast[data-design='row'] .team-side__facts {
+  flex-direction: row;
+  gap: 0;
+  background: var(--c-panel);
+}
+.broadcast[data-design='row'] [data-align='right'] .team-side__facts {
+  flex-direction: row-reverse;
+}
+.broadcast[data-design='row'] .team-economy {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  background: none;
+}
+.broadcast[data-design='row'] .team-economy > div {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-right: 14px;
+  font-size: 17px;
+}
+.broadcast[data-design='row'] .utility {
+  height: 44px;
+  background: none;
+}
+.broadcast[data-design='row'] .utility__label {
+  display: none;
+}
+.info-card {
+  height: 84px;
+  display: flex;
+  background: var(--c-panel);
+}
+.broadcast[data-design='row'] .info-card {
+  width: 312px;
+}
+[data-align='right'] .info-card {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+  text-align: right;
+}
+.broadcast[data-design='columns'] .info-card {
+  align-self: stretch;
+}
+.info-card__image {
+  width: 84px;
+  flex: none;
+  padding: 10px;
+  background: var(--c-ink);
+}
+.info-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.info-card__text {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.info-card__text b {
+  font-size: 24px;
+}
+.info-card__text span {
+  color: var(--c-muted);
+  font-size: 19px;
+  font-weight: 500;
+}

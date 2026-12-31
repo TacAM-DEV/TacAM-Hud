@@ -614,6 +614,46 @@ input[type='range'] {
   gap: 20px;
   align-items: flex-start;
 }
+.design_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.design_option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.design_option:hover {
+  background: var(--panel-hover);
+}
+.design_option.active {
+  border-color: var(--primary);
+}
+.design_option svg {
+  width: 100%;
+  margin-bottom: 4px;
+  background: #4a525d;
+  border-radius: 3px;
+}
+.design_option rect {
+  fill: #0e1116;
+}
+.design_option span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.hint_warning {
+  color: var(--warn);
+}
 .color_grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

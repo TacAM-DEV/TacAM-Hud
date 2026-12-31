@@ -27,6 +27,20 @@ The HUD keeps the values and layout of the TacAM skin, but with its own descript
 | `sponsors.css` | `sponsors` | `Sponsors.tsx` |
 | `scenes.css` | `scene`, `score-header`, `stats-table(s)`, `veto-list`, `veto-card`, `mvp-card`, `upcoming`, `player-to-watch` | `scenes/*.tsx` |
 
+Designs `columns` and `row` (`styles/broadcast/`, components in `components/broadcast/` and `scenes/broadcast/`):
+
+| File | Blocks | Component |
+| --- | --- | --- |
+| `base.css` | font, fixed colors, `health-bar`, `damage-tag`, `death-flash`, `kill-death`, `logo-plate` | `parts.tsx`, `useHitEffects.ts` |
+| `top-bar.css` | `top-bar`, `win-chance` | `TopBar.tsx` |
+| `players.css` | `team-side`, `player-row`, `player-tile`, `observed` | `Players.tsx`, `Observed.tsx` |
+| `panels.css` | `radar-panel`, `feed`, `rounds`, `series`, `utility`, `team-economy`, `info-card` | `RadarPanel.tsx`, `Feed.tsx`, `Freezetime.tsx` |
+| `overlays.css` | `overlay-panel`, `stat-table`, `economy-chart`, `compare`, `trivia-card`, `preview-card`, `match-card` | `Overlays.tsx`, `StatsTable.tsx` |
+| `scenes.css` | `full-scene`, `score-band`, `series-line`, `veto-tile`, `upcoming-match`, `mvp` … | `scenes/broadcast/*.tsx` |
+| `../radar-broadcast.css` | markers of `.radar[data-design='broadcast']` | `radar/Radar.tsx` (`FittedRadar`) |
+
+Rules there: only `--c-*` variables (theme) and the fixed ones in `.broadcast-root`; team color via `--side` / `--on-side` (`--side-area` for large areas), which every `[data-side]` element sets; straight edges, one cut corner on the top bar and the radar; no shadows or glow. Block names must not repeat a classic one, both style sheets are always loaded.
+
 `index.css` imports everything in this order. Radar sprites are PNG files in `assets/radar-sprites/` (in the skin they were Base64 inside the CSS).
 
 ## Intentional differences from the skin

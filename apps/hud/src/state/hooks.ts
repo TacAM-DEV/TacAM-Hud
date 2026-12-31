@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Events, Player, Team } from 'csgogsi';
 import { SCENE_IDS, type HudAction, type SceneId } from '@tacam/shared';
 import { GSI, onAction, useHud } from './store';
@@ -8,6 +8,13 @@ export function useAction(type: HudAction['type'], handler: () => void) {
   const ref = useRef(handler);
   ref.current = handler;
   useEffect(() => onAction((action) => action.type === type && ref.current()), [type]);
+}
+
+/** Hidden by the "toggle HUD" keybind. */
+export function useHudToggle() {
+  const [hidden, setHidden] = useState(false);
+  useAction('toggleHud', () => setHidden((h) => !h));
+  return hidden;
 }
 
 /** Subscribes to a csgogsi event for the lifetime of the component. */

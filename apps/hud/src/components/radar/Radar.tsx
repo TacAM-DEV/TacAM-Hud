@@ -1,12 +1,16 @@
+import type { CSSProperties } from 'react';
 import type { Bomb, CSGO, Grenade, Player } from 'csgogsi';
 import { normalizeMapName } from '@tacam/shared';
 import { GSI, useHud } from '../../state/store';
+import { useImageBounds } from '../../lib/imageBounds';
 import { radarFor, type RadarMap, type RadarTransform } from './maps';
 
 /** Space between the map strip and the visible radar image. */
 const RADAR_GAP = 6;
 
 const PLAYER_SIZE = 70;
+/** Broadcast designs: markers are drawn at this size and scaled to a fixed share of the panel (radar-broadcast.css). */
+const MARKER_SIZE = 51;
 const SMOKE_SIZE = 50;
 const FRAG_LIFETIME = 1.6;
 const FLASH_LIFETIME = 1.45;
@@ -17,6 +21,8 @@ const playerHistory: Player[][] = [];
 const grenadeHistory: Grenade[][] = [];
 const rotationCache: Record<string, number> = {};
 const explodedFragPositions: Record<string, number[]> = {};
+/** Last position while alive: for dead players CS2 keeps sending a moving position (seen in demos). */
+const lastAlivePositions: Record<string, number[]> = {};
 const weaponCache: Record<string, { ammo: number; weapon: string; lastShot: number }> = {};
 
 GSI.prependListener('data', (data: CSGO) => {
@@ -24,6 +30,9 @@ GSI.prependListener('data', (data: CSGO) => {
   grenadeHistory.splice(HISTORY);
   playerHistory.unshift(data.players);
   playerHistory.splice(HISTORY);
+  for (const p of data.players) {
+    if (p.state.health > 0 || !lastAlivePositions[p.steamid]) lastAlivePositions[p.steamid] = p.position;
+  }
 
   // Remember where frags exploded, the GSI keeps moving them afterwards.
   const last = GSI.last;
@@ -63,6 +72,7 @@ function rotation(player: Player) {
 }
 
 function averagePlayer(player: Player, t: RadarTransform): [number, number, number] {
+  if (!player.state.health) return [...toRadar(lastAlivePositions[player.steamid] ?? player.position, t), rotation(player)];
   const samples = playerHistory
     .map((list) => list.find((p) => p.steamid === player.steamid))
     .filter((p): p is Player => !!p)
@@ -108,14 +118,16 @@ function radarPlayers(player: Player, observed: string | null, map: RadarMap): R
   now.lastShot = shot ? Date.now() : before.lastShot;
   weaponCache[player.steamid] = now;
 
+  const height = (player.state.health ? player.position : (lastAlivePositions[player.steamid] ?? player.position))[2];
+
   return layers(map).map((layer) => ({
     id: `${player.steamid}_${layer.id}`,
     label: player.observer_slot ?? '',
     side: player.team.side,
     position: averagePlayer(player, layer.config),
-    visible: layer.isVisible(player.position[2]),
+    visible: layer.isVisible(height),
     active: observed === player.steamid,
-    scale: layer.config.originHeight === undefined ? 1 : 1 + (player.position[2] - layer.config.originHeight) / 1000,
+    scale: layer.config.originHeight === undefined ? 1 : 1 + (height - layer.config.originHeight) / 1000,
     flashed: player.state.flashed > 35,
     shooting: Date.now() - now.lastShot <= 250,
     alive: player.state.health > 0,
@@ -184,10 +196,10 @@ function BombMarker({ bomb, map }: { bomb: Bomb | null; map: RadarMap }) {
   );
 }
 
+const useRadar = (game: CSGO) => radarFor(normalizeMapName(game.map.name), useHud((s) => s.config.radar.style));
+
 export function Radar({ game, size, centered }: { game: CSGO; size: number; centered: boolean }) {
-  const cameraMode = useHud((s) => s.camera.mode);
-  const radarStyle = useHud((s) => s.config.radar.style);
-  const radar = radarFor(normalizeMapName(game.map.name), radarStyle);
+  const radar = useRadar(game);
   const offset = (size - (size * size) / 1024) / 2;
   // The map is drawn 1.15× larger around its center (radar.css), so it starts
   // 0.075·size above the box; shift it so the image content starts GAP below the strip.
@@ -196,14 +208,40 @@ export function Radar({ game, size, centered }: { game: CSGO; size: number; cent
   // Same on the left: wide maps (e.g. Cache) would start outside the screen.
   const marginLeft = centered ? 0 : Math.max(0, 0.075 * size - (contentLeft * 1.15 * size) / 1024);
   const style = { width: size, height: size, transform: `scale(${size / 1024})`, top: -offset, left: -offset, marginTop, marginLeft };
-  if (!radar) {
-    return (
-      <div className="radar" style={style}>
-        Unsupported map
+  return (
+    <div className="radar" style={style}>
+      {radar ? <RadarImage game={game} map={radar.map} /> : 'Unsupported map'}
+    </div>
+  );
+}
+
+/** Radar of the broadcast designs: the drawn map without its padding, as large as fits into the box. */
+export function FittedRadar({ game, width, height, marker }: { game: CSGO; width: number; height: number; marker: number }) {
+  const radar = useRadar(game);
+  const bounds = useImageBounds(radar?.map.file ?? null);
+  if (!radar) return <div className="radar-fit__empty">No radar for this map</div>;
+  if (!bounds) return null;
+  const scale = Math.min(width / (bounds.width * 1024), height / (bounds.height * 1024));
+  return (
+    <div className="radar-fit" style={{ width: bounds.width * 1024 * scale, height: bounds.height * 1024 * scale }}>
+      <div
+        className="radar"
+        data-design="broadcast"
+        style={
+          {
+            transform: `scale(${scale}) translate(${-bounds.left * 1024}px, ${-bounds.top * 1024}px)`,
+            '--marker-scale': marker / (MARKER_SIZE * scale),
+          } as CSSProperties
+        }
+      >
+        <RadarImage game={game} map={radar.map} markerSize={MARKER_SIZE} />
       </div>
-    );
-  }
-  const { map } = radar;
+    </div>
+  );
+}
+
+function RadarImage({ game, map, markerSize }: { game: CSGO; map: RadarMap; markerSize?: number }) {
+  const cameraMode = useHud((s) => s.camera.mode);
   // No observed marker while a HLAE camera / path shows the map instead of a player.
   const observed = cameraMode === 'game' ? (game.player?.steamid ?? null) : null;
   const players = game.players.flatMap((p) => radarPlayers(p, observed, map));
@@ -212,7 +250,6 @@ export function Radar({ game, size, centered }: { game: CSGO; size: number; cent
   );
 
   return (
-    <div className="radar" style={style}>
       <div className="radar__map" style={{ backgroundImage: `url(${map.file})` }}>
         {players.map((p) => {
           const state = [p.shooting && 'is-shooting', p.flashed && 'is-flashed', p.hasBomb && 'has-bomb', p.active && 'is-focused', !p.alive && 'is-dead', !p.visible && 'is-hidden'];
@@ -223,7 +260,7 @@ export function Radar({ game, size, centered }: { game: CSGO; size: number; cent
               data-side={p.side}
               style={{ transform: transform(p.position[0], p.position[1], '1') }}
             >
-              <div className="radar__marker" style={{ width: PLAYER_SIZE * p.scale, height: PLAYER_SIZE * p.scale }}>
+              <div className="radar__marker" style={{ width: markerSize ?? PLAYER_SIZE * p.scale, height: markerSize ?? PLAYER_SIZE * p.scale }}>
                 <div className="radar__muzzle" style={{ transform: `rotate(${-90 + p.position[2]}deg)`, opacity: p.shooting ? 1 : 0 }}>
                   <div className="radar__muzzle-flash" />
                 </div>
@@ -250,6 +287,5 @@ export function Radar({ game, size, centered }: { game: CSGO; size: number; cent
         ))}
         <BombMarker bomb={game.bomb} map={map} />
       </div>
-    </div>
   );
 }

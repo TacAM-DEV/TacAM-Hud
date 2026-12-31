@@ -5,6 +5,7 @@
 @import './focus-player.css';
 @import './side-column.css';
 @import './radar.css';
+@import './radar-broadcast.css';
 @import './kill-feed.css';
 @import './round-history.css';
 @import './map-series.css';
@@ -13,3 +14,10 @@
 @import './hud-overlay.css';
 @import './win-probability.css';
 @import './scenes.css';
+/* designs "columns" and "row" */
+@import './broadcast/base.css';
+@import './broadcast/top-bar.css';
+@import './broadcast/players.css';
+@import './broadcast/panels.css';
+@import './broadcast/overlays.css';
+@import './broadcast/scenes.css';

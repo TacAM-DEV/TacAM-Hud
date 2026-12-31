@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HUD_OVERLAYS, RADAR_STYLES, SCENE_IDS, SIGNAL_EVENTS, THEME_COLOR_KEYS } from '@tacam/shared';
+import { BROADCAST_COLOR_KEYS, DEFAULT_THEME, HUD_DESIGNS, HUD_OVERLAYS, RADAR_STYLES, SCENE_IDS, SIGNAL_EVENTS, THEME_COLOR_KEYS } from '@tacam/shared';
 import { isAccelerator, type TriggerAction } from './actions.js';
 
 /** Zod schemas shared by the REST API (api.ts) and the settings import (transfer.ts). */
@@ -52,6 +52,9 @@ export const matchSchema = z.object({
 
 export const sideBox = z.object({ title: z.string(), subtitle: z.string(), image: nullableStr });
 export const hudConfigSchema = z.object({
+  // defaults: exports from before v0.6
+  design: z.enum(HUD_DESIGNS).default('classic'),
+  playerPhotos: z.boolean().default(false),
   trivia: z.object({ title: z.string(), content: z.string(), visible: z.boolean() }),
   sideBoxes: z.object({ left: sideBox, right: sideBox, hidden: z.boolean() }),
   playerPreview: z.object({ steamid: nullableStr, visible: z.boolean() }),
@@ -89,6 +92,10 @@ export const themeSchema = z.object({
   tournamentName: z.string().max(80),
   tournamentLogo: nullableStr,
   backgroundVideos: z.array(z.object({ id: z.string(), file: z.string(), label: z.string() })),
+  // default: exports from before v0.6
+  broadcastColors: z
+    .object(Object.fromEntries(BROADCAST_COLOR_KEYS.map((k) => [k, cssColor])) as Record<(typeof BROADCAST_COLOR_KEYS)[number], typeof cssColor>)
+    .default(DEFAULT_THEME.broadcastColors),
 });
 
 export const sceneSchema = z.object({
