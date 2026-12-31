@@ -218,7 +218,7 @@
   font-size: 17px;
   font-weight: 500;
 }
-.player-row.is-dead svg {
+.player-row.is-dead svg:not(.round-kills__icon) {
   height: 15px;
   opacity: 0.75;
 }
@@ -450,7 +450,7 @@
   padding: 0 7px;
   font-size: 21px;
 }
-.observed__name .round-kills svg {
+.observed__name .round-kills svg.round-kills__icon {
   height: 17px;
 }
 .observed__name svg.icon {
@@ -477,7 +477,7 @@
 }
 /* fixed widths: the numbers must not move when a digit or an icon is gone */
 .observed__health b {
-  min-width: 3ch;
+  width: 74px;
   text-align: right;
 }
 .observed__gear {
@@ -544,6 +544,9 @@
 }
 .broadcast[data-design='row'] .observed__values b {
   font-size: 40px;
+}
+.broadcast[data-design='row'] .observed__health b {
+  width: 66px;
 }
 .broadcast[data-design='row'] .observed__gear {
   width: auto;

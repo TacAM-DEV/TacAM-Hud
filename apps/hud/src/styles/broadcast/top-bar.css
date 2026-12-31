@@ -16,20 +16,33 @@
   display: flex;
 }
 .top-bar__team {
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
+}
+/* Only the background is cut: text inside a clip-path gets blurred when the HUD is scaled. */
+.top-bar__team::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--c-panel);
   clip-path: var(--left-cut);
-  transition: background 0.3s;
+}
+.top-bar__team > * {
+  position: relative;
 }
 .top-bar__team[data-align='right'] {
   flex-direction: row-reverse;
+}
+.top-bar__team[data-align='right']::before {
   clip-path: var(--right-cut);
 }
 .top-bar__team.is-winner {
-  background: var(--side);
   color: var(--on-side);
+}
+.top-bar__team.is-winner::before {
+  background: var(--side);
 }
 .top-bar__identity {
   flex: 1;

@@ -4,9 +4,17 @@
   position: absolute;
   left: 16px;
   top: 16px;
+  transition: opacity 0.4s;
+}
+.radar-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--c-panel-soft);
   clip-path: var(--right-cut);
-  transition: opacity 0.4s;
+}
+.radar-panel > * {
+  position: relative;
 }
 .radar-panel.is-hidden {
   opacity: 0;
@@ -63,7 +71,7 @@
   top: 16px;
   left: auto;
   width: auto;
-  height: 58px;
+  height: 66px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -93,19 +101,20 @@
 .broadcast .sponsors__brand {
   position: static;
   width: auto;
-  height: 40px;
+  height: 54px;
   margin: 0;
   padding: 0;
 }
 .broadcast .sponsors__brand img {
-  height: 40px;
+  height: 54px;
   max-height: none;
   width: auto;
   display: block;
+  object-view-box: var(--crop);
 }
 .broadcast .sponsors__brand.is-grayscale img {
   filter: grayscale(1);
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 /* --- kill feed ------------------------------------------------------------------ */

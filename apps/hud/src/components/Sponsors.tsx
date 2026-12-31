@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useHud } from '../state/store';
+import { useImageBounds, type Bounds } from '../lib/imageBounds';
 
 const uploadUrl = (file: string) => `/uploads/${encodeURIComponent(file)}`;
+
+const cropInset = ({ left, top, width, height }: Bounds) =>
+  `inset(${[top, 1 - left - width, 1 - top - height, left].map((part) => `${(part * 100).toFixed(2)}%`).join(' ')})`;
 
 /**
  * Top right corner: rotating sponsor logos and the brand logo. Both are managed
@@ -13,6 +17,8 @@ export function Sponsors() {
   const logos = theme.sponsors.map((s) => uploadUrl(s.file));
   const showRotation = visible && theme.showSponsors && logos.length > 0;
   const showBrand = theme.showBrandLogo && !!theme.brandLogo;
+  const brand = showBrand ? uploadUrl(theme.brandLogo!) : null;
+  const bounds = useImageBounds(brand);
   const [index, setIndex] = useState(0);
   useEffect(() => {
     if (logos.length <= 1) return;
@@ -30,8 +36,12 @@ export function Sponsors() {
         </div>
       )}
       {showBrand && (
-        <div className={`sponsors__brand ${theme.brandLogoGrayscale ? 'is-grayscale' : ''}`}>
-          <img src={uploadUrl(theme.brandLogo!)} alt="Brand" />
+        <div
+          className={`sponsors__brand ${theme.brandLogoGrayscale ? 'is-grayscale' : ''}`}
+          // Visible part of the picture: many logo files have a wide transparent margin (used by the broadcast designs).
+          style={bounds ? ({ '--crop': cropInset(bounds) } as CSSProperties) : undefined}
+        >
+          <img src={brand!} alt="Brand" />
         </div>
       )}
     </div>
