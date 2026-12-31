@@ -45,6 +45,14 @@ Inspired by [JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) and [LHM.gg](ht
 <details open>
 <summary><b>HUD and overlays</b></summary>
 
+**In action** – the full video is on [hud.tac.am](https://hud.tac.am):
+
+[![TacAM HUD in action: camera flight and live rounds](docs/images/hud-in-action.webp)](https://hud.tac.am)
+
+| Nuke | Anubis |
+| --- | --- |
+| ![HUD during a round on Nuke](docs/images/hud-live-nuke.webp) | ![HUD during a round on Anubis](docs/images/hud-live-anubis.webp) |
+
 **Freezetime** – round history, map series, utility, team money and the economy box:
 
 ![HUD during freezetime](docs/images/hud-freezetime.webp)
@@ -85,7 +93,7 @@ Inspired by [JTs-Hud](https://github.com/JohnTimmermann/JTs-Hud) and [LHM.gg](ht
 
 </details>
 
-Screenshots come from the built-in demo match; the transparent HUD is shown on a gray background.
+HUD, overlays and video are captured over real CS2 footage from public demos: Falcons vs. Spirit (ESL Pro League Season 24) and 9z vs. TYLOO (PGL Masters Bucharest 2026). The teams and players shown do not endorse TacAM HUD; player photos: [HLTV.org](https://www.hltv.org), team logos belong to their teams. Veto, upcoming matches and *Starting soon* use fictional teams. Scripts to repeat them: [`tools/screenshots`](tools/screenshots/README.md).
 
 ## Getting started
 

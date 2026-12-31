@@ -1,0 +1,101 @@
+{
+  "mirage": {
+    "source": "ESL Pro League Season 24, Team Falcons vs Team Spirit, map 1 (HLTV)",
+    "demo": "falcons-vs-spirit-m1-mirage", "map": "de_mirage",
+    "left": "Team Falcons", "right": "Team Spirit",
+    "maps": [
+      {"map": "de_inferno", "type": "ban", "by": "Team Spirit"},
+      {"map": "de_cache", "type": "ban", "by": "Team Falcons"},
+      {"map": "de_mirage", "by": "Team Spirit"},
+      {"map": "de_anubis", "by": "Team Falcons"},
+      {"map": "de_nuke", "type": "ban", "by": "Team Spirit"},
+      {"map": "de_ancient", "type": "ban", "by": "Team Falcons"},
+      {"map": "de_dust2", "type": "decider"}
+    ],
+    "compare": ["donk", "m0NESY"],
+    "freezetimes": [
+      {"round": 10, "player": "tN1R", "shots": ["overlay-scoreboard"]},
+      {"round": 12, "shots": ["scene-halftime"]},
+      {"round": 17, "player": "m0NESY", "shots": ["overlay-economy"]},
+      {"round": 19, "player": "donk", "shots": ["control-director", "control-stats"]}
+    ],
+    "kills": [
+      { "name": "tn1r-ace-2", "tick": 35547, "player": "tN1R", "roundsPlayed": 5 },
+      { "name": "tn1r-ace-3", "tick": 35715, "player": "tN1R", "roundsPlayed": 5 },
+      { "name": "m0nesy-ace-3", "tick": 62610, "player": "m0NESY", "roundsPlayed": 8 },
+      { "name": "m0nesy-ace-4", "tick": 62803, "player": "m0NESY", "roundsPlayed": 8 }
+    ],
+    "video": [
+      { "name": "mirage-m0nesy", "roundsPlayed": 8, "tick": 62470, "seconds": 9, "player": "m0NESY" },
+      { "name": "mirage-overlays", "roundsPlayed": 14, "freezetime": true, "seconds": 9, "player": "kyousuke", "overlays": ["scoreboard", "economy"] },
+      { "name": "mirage-end", "scene": "matchEnd", "seconds": 5 }
+    ]
+  },
+  "anubis": {
+    "source": "ESL Pro League Season 24, Team Falcons vs Team Spirit, map 2 (HLTV)",
+    "demo": "falcons-vs-spirit-m2-anubis", "map": "de_anubis",
+    "left": "Team Falcons", "right": "Team Spirit",
+    "maps": [
+      {"map": "de_inferno", "type": "ban", "by": "Team Spirit"},
+      {"map": "de_cache", "type": "ban", "by": "Team Falcons"},
+      {"map": "de_mirage", "by": "Team Spirit", "score": [8, 13]},
+      {"map": "de_anubis", "by": "Team Falcons"},
+      {"map": "de_nuke", "type": "ban", "by": "Team Spirit"},
+      {"map": "de_ancient", "type": "ban", "by": "Team Falcons"},
+      {"map": "de_dust2", "type": "decider"}
+    ],
+    "compare": ["donk", "m0NESY"],
+    "kills": [
+      { "name": "karrigan-1", "tick": 47283, "player": "karrigan", "roundsPlayed": 5 },
+      { "name": "karrigan-2", "tick": 47405, "player": "karrigan", "roundsPlayed": 5 },
+      { "name": "m0nesy-1", "tick": 51885, "player": "m0NESY", "roundsPlayed": 6 },
+      { "name": "m0nesy-2", "tick": 54847, "player": "m0NESY", "roundsPlayed": 6, "prediction": true },
+      { "name": "donk-ace-2", "tick": 67522, "player": "donk", "roundsPlayed": 8 },
+      { "name": "donk-ace-4", "tick": 67905, "player": "donk", "roundsPlayed": 8 }
+    ],
+    "video": [
+      { "name": "anubis-flight", "roundsPlayed": 6, "seconds": 8, "path": { "seconds": 8, "names": ["T spawn", "Bridge", "Site A overview"], "views": [[-400, -2200, 700, 20, 90], [-1100, -1500, 720, 23, 68], [-1600, -600, 700, 25, 45]] } },
+      { "name": "anubis-donk", "roundsPlayed": 8, "tick": 67440, "seconds": 9, "player": "donk" }
+    ]
+  },
+  "nuke": {
+    "source": "PGL Masters Bucharest 2026, 9z vs TYLOO, map 2 (github.com/Pr1Stu/cs2-demo-list)",
+    "demo": "9z-vs-tyloo-m2-nuke", "map": "de_nuke",
+    "left": "9z Team", "right": "TYLOO",
+    "maps": [
+      {"map": "de_dust2", "type": "ban", "by": "TYLOO"},
+      {"map": "de_anubis", "type": "ban", "by": "9z Team"},
+      {"map": "de_inferno", "by": "TYLOO", "score": [13, 11]},
+      {"map": "de_nuke", "by": "9z Team"},
+      {"map": "de_cache", "type": "ban", "by": "9z Team"},
+      {"map": "de_ancient", "type": "ban", "by": "TYLOO"},
+      {"map": "de_mirage", "type": "decider"}
+    ],
+    "compare": ["JamYoung", "luchov"],
+    "freezetimes": [
+      {"round": 8, "player": "Mercury", "shots": ["hud-freezetime"]},
+      {"round": 12, "shots": ["scene-halftime"]},
+      {"round": 14, "player": "luchov", "shots": ["overlay-comparison"]},
+      {"round": 16, "player": "JamYoung", "shots": ["scene-playerToWatch", "control-live", "control-theme"]}
+    ],
+    "kills": [
+      { "name": "zero", "tick": 11399, "player": "Zero", "roundsPlayed": 1 },
+      { "name": "moseyuh-2", "tick": 33824, "player": "Moseyuh", "roundsPlayed": 4 },
+      { "name": "moseyuh-3", "tick": 34058, "player": "Moseyuh", "roundsPlayed": 4, "prediction": true },
+      { "name": "luchov-1", "tick": 45602, "player": "luchov", "roundsPlayed": 6 },
+      { "name": "luchov-2", "tick": 45739, "player": "luchov", "roundsPlayed": 6 },
+      { "name": "mercury", "tick": 56086, "player": "Mercury", "roundsPlayed": 7 },
+      { "name": "jamyoung", "tick": 67708, "player": "JamYoung", "roundsPlayed": 8 }
+    ],
+    "video": [
+      { "name": "nuke-flight", "roundsPlayed": 3, "seconds": 9, "path": { "seconds": 9, "names": ["T side", "Above outside", "Outside", "CT side"], "views": [[-1500, -1600, 500, 20, 20], [-350, -2500, 1000, 29, 58], [1000, -2700, 900, 28, 95], [2300, -2200, 600, 22, 135]] } },
+      { "name": "nuke-jamyoung", "roundsPlayed": 8, "tick": 67540, "seconds": 7, "player": "JamYoung", "prediction": true }
+    ]
+  },
+  "teams": {
+    "Team Falcons": { "shortName": "FLC", "logo": "fal", "color": "#1e9e5a", "players": { "NiKo": ["76561198041683378", "BA"], "m0NESY": ["76561198074762801", "RU"], "TeSeS": ["76561197996678278", "DK"], "karrigan": ["76561197989430253", "DK"], "kyousuke": ["76561199032006224", "RU"] } },
+    "Team Spirit": { "shortName": "TS", "logo": "spir", "color": "#6b7f99", "players": { "tN1R": ["76561198872013168", "BY"], "magixx": ["76561199063238565", "RU"], "sh1ro": ["76561198081484775", "RU"], "donk": ["76561198386265483", "RU"], "zont1x": ["76561198995880877", "UA"] } },
+    "9z Team": { "shortName": "9Z", "logo": "nine", "color": "#7b3fc4", "players": { "meyern": ["76561198195642865", "AR"], "luchov": ["76561198067722198", "AR"], "max": ["76561198242950384", "UY"], "HUASOPEEK": ["76561198319723208", "CL"], "dgt": ["76561198216891576", "UY"] } },
+    "TYLOO": { "shortName": "TYL", "logo": "tyl", "color": "#c8322f", "players": { "zhokiNg": ["76561198059759920", "CN"], "Moseyuh": ["76561198355197522", "CN"], "JamYoung": ["76561198364937038", "CN"], "Mercury": ["76561198108796479", "CN"], "Zero": ["76561198956909643"] } }
+  }
+}
