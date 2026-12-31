@@ -153,13 +153,15 @@
   font-size: 26px;
   font-weight: 700;
   white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.damage-tag.is-visible {
+  opacity: 1;
 }
 @keyframes death-flash {
-  from {
-    opacity: 0.85;
-  }
-  to {
-    opacity: 0;
+  20% {
+    opacity: 0.35;
   }
 }
 .death-flash {
@@ -168,11 +170,28 @@
   z-index: 2;
   background: #fff;
   opacity: 0;
-  animation: death-flash 0.72s ease-out;
+  animation: death-flash 0.9s ease-in-out;
+}
+.round-kills {
+  flex: none;
+  height: 20px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  color: var(--c-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.broadcast-root .round-kills svg {
+  height: 13px;
+  fill: var(--c-ink);
 }
 @keyframes new-kill {
-  0%,
-  40% {
+  12%,
+  50% {
     background: #fff;
     color: var(--c-ink);
   }
@@ -182,5 +201,5 @@
   white-space: nowrap;
 }
 .kill-death.is-new {
-  animation: new-kill 1.44s;
+  animation: new-kill 1.8s;
 }

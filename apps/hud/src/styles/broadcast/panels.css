@@ -125,7 +125,7 @@
   }
 }
 @keyframes feed-out {
-  80% {
+  40% {
     height: 36px;
     margin-bottom: 4px;
     opacity: 0;
@@ -148,7 +148,7 @@
   background: var(--c-panel);
   animation:
     feed-in 0.32s ease-out,
-    feed-out 0.55s 7s forwards;
+    feed-out 0.9s 7s ease-in-out forwards;
 }
 .feed__kill.is-own {
   outline: 2px solid #fff;

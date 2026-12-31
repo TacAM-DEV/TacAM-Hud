@@ -2,7 +2,7 @@ import type { Player } from 'csgogsi';
 import { focusedPlayer, useHud } from '../../state/store';
 import { WeaponIcon } from '../../lib/assets';
 import { useAvatar } from '../TeamPanel';
-import { Armor, DamageTag, HealthBar, Objective, StatusIcon, cx, isLow, veil } from './parts';
+import { Armor, DamageTag, HealthBar, Objective, RoundKills, StatusIcon, cx, isLow, veil } from './parts';
 import { useHitEffects } from './useHitEffects';
 
 function Ammo({ player }: { player: Player }) {
@@ -17,39 +17,52 @@ function Ammo({ player }: { player: Player }) {
   );
 }
 
-function ObservedCard({ player }: { player: Player }) {
+/** Pictures of all players stay loaded, so switching the camera shows the right face at once. */
+function Photos({ steamid }: { steamid: string }) {
+  const players = useHud((s) => s.game?.players);
+  return (
+    <div className="observed__photo">
+      {players?.map((p) => <Photo key={p.steamid} player={p} active={p.steamid === steamid} />)}
+    </div>
+  );
+}
+
+const Photo = ({ player, active }: { player: Player; active: boolean }) => (
+  <img src={useAvatar(player)} alt="" decoding="sync" className={active ? 'is-active' : ''} />
+);
+
+function Details({ player }: { player: Player }) {
   const effects = useHitEffects(player);
-  const avatar = useAvatar(player);
   const stats = useHud((s) => s.stats.players.find((p) => p.steamid === player.steamid));
   const { kills, deaths, assists } = player.stats;
   return (
-    <div className={cx('observed', isLow(player) && 'is-low')} data-side={player.team.side} style={veil(player)}>
-      <div className="observed__photo">
-        <img src={avatar} alt="" />
-      </div>
-      <div className="observed__main">
-        <div className="observed__content">
-          <div className="observed__identity">
-            <div className="observed__name">
-              <span>{player.name}</span>
-              <StatusIcon player={player} />
-            </div>
-            <div className="observed__stats">
-              {kills} / {deaths} / {assists}
-              {stats && <span>ADR {stats.adr}</span>}
-            </div>
+    <div className="observed__main">
+      <div className="observed__content">
+        <div className="observed__identity">
+          <div className="observed__name">
+            <span>{player.name}</span>
+            <RoundKills player={player} />
+            <StatusIcon player={player} />
           </div>
-          <div className="observed__values">
-            <span className="observed__health">
-              <b>{player.state.health}</b>
+          <div className="observed__stats">
+            {kills} / {deaths} / {assists}
+            {stats && <span>ADR {stats.adr}</span>}
+          </div>
+        </div>
+        <div className="observed__values">
+          <span className="observed__health">
+            <span className="observed__gear">
               <Armor player={player} />
               <Objective player={player} />
             </span>
+            <b>{player.state.health}</b>
+          </span>
+          <span className="observed__weapon">
             <Ammo player={player} />
-          </div>
+          </span>
         </div>
-        <HealthBar player={player} effects={effects} />
       </div>
+      <HealthBar player={player} effects={effects} />
       <DamageTag effects={effects} />
     </div>
   );
@@ -58,5 +71,11 @@ function ObservedCard({ player }: { player: Player }) {
 /** The spectated player, bottom center. */
 export function Observed() {
   const player = useHud(focusedPlayer);
-  return player ? <ObservedCard player={player} /> : null;
+  if (!player) return null;
+  return (
+    <div className={cx('observed', isLow(player) && 'is-low')} data-side={player.team.side} style={veil(player)}>
+      <Photos steamid={player.steamid} />
+      <Details key={player.steamid} player={player} />
+    </div>
+  );
 }

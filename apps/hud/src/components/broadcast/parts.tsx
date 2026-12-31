@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import type { Player, Team } from 'csgogsi';
-import { ArmorHalf, ArmorHelmet, Blind, BombIcon, Burning, Defuse, Hourglass, Skull, WeaponIcon } from '../../lib/assets';
+import { ArmorHalf, ArmorHelmet, Blind, BombIcon, Burning, Defuse, Hourglass, KillsIcon, Skull, WeaponIcon } from '../../lib/assets';
 import { TeamLogo } from '../TeamLogo';
 import type { HitEffects } from './useHitEffects';
 
@@ -64,9 +64,14 @@ export function HealthBar({ player, effects }: { player: Player; effects: HitEff
   );
 }
 
-export const DamageTag = ({ effects }: { effects: HitEffects }) => (effects.damage > 0 ? <span className="damage-tag">−{effects.damage}</span> : null);
+export function DamageTag({ effects }: { effects: HitEffects }) {
+  // The number stays while the tag fades out.
+  const shown = useRef(0);
+  if (effects.damage > 0) shown.current = effects.damage;
+  return <span className={cx('damage-tag', effects.damage > 0 && 'is-visible')}>−{shown.current}</span>;
+}
 
-/** White flash when the player dies; the key restarts the animation. */
+/** Soft flash when the player dies; the key restarts the animation. */
 export const DeathFlash = ({ effects }: { effects: HitEffects }) => (effects.deaths > 0 ? <div key={effects.deaths} className="death-flash" /> : null);
 
 export const KillDeath = ({ player, effects }: { player: Player; effects: HitEffects }) => (
@@ -74,6 +79,15 @@ export const KillDeath = ({ player, effects }: { player: Player; effects: HitEff
     {player.stats.kills} / {player.stats.deaths}
   </span>
 );
+
+/** Kills of the current round, only once there is one. */
+export const RoundKills = ({ player }: { player: Player }) =>
+  player.state.round_kills > 0 ? (
+    <span className="round-kills">
+      <KillsIcon />
+      {player.state.round_kills}
+    </span>
+  ) : null;
 
 export const veil = (player: Player) => ({ '--blind': blindness(player) }) as CSSProperties;
 

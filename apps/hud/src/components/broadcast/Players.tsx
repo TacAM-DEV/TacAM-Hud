@@ -2,7 +2,7 @@ import type { Player, Team } from 'csgogsi';
 import { focusedPlayer, useHud } from '../../state/store';
 import { Skull, WeaponIcon } from '../../lib/assets';
 import { useAvatar } from '../TeamPanel';
-import { Armor, DamageTag, DeathFlash, Grenades, HealthBar, KillDeath, Objective, StatusIcon, cx, isLow, loadout, veil, type Align } from './parts';
+import { Armor, DamageTag, DeathFlash, Grenades, HealthBar, KillDeath, Objective, RoundKills, StatusIcon, cx, isLow, loadout, veil, type Align } from './parts';
 import { useHitEffects } from './useHitEffects';
 
 interface PlayerProps {
@@ -32,6 +32,7 @@ function PlayerRow({ player, focused, photo }: PlayerProps & { photo: boolean })
       <div className="player-row__main">
         <div className="player-row__line">
           <span className="player-row__name">{player.name}</span>
+          <RoundKills player={player} />
           <StatusIcon player={player} />
           <span className="player-row__space" />
           <KillDeath player={player} effects={effects} />
@@ -71,6 +72,7 @@ function PlayerTile({ player, focused }: PlayerProps) {
       <div className="player-tile__top">
         <img className="player-tile__photo" src={avatar} alt="" />
         <span className="player-tile__slot">{player.observer_slot}</span>
+        <RoundKills player={player} />
         <span className="player-tile__status">
           <StatusIcon player={player} />
         </span>
