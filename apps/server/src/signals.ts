@@ -1,4 +1,5 @@
 import type { CSGO } from 'csgogsi';
+import { mapEndedRound, roundWinner } from '@tacam/shared';
 import type { RoundRules, Side, SignalEvent, SignalLogEntry, SignalRule } from '@tacam/shared';
 import type { TriggerAction } from './actions.js';
 import type { ObsBridge } from './obs.js';
@@ -26,7 +27,7 @@ export function detectGameEvents(prev: CSGO | null, cur: CSGO, rules: RoundRules
   const roundPhase = cur.round?.phase;
   const prevRoundPhase = prev.round?.phase;
 
-  if (roundPhase === 'freezetime' && prevRoundPhase !== 'freezetime') {
+  if (roundPhase === 'freezetime' && cur.map.phase !== 'gameover' && prevRoundPhase !== 'freezetime') {
     add('roundStart');
     const needed = winsNeeded(cur.map.round, rules);
     for (const team of [cur.map.team_ct, cur.map.team_t]) {
@@ -35,6 +36,7 @@ export function detectGameEvents(prev: CSGO | null, cur: CSGO, rules: RoundRules
   }
   if (roundPhase === 'live' && prevRoundPhase === 'freezetime') add('roundLive');
   if (roundPhase === 'over' && prevRoundPhase !== 'over') add('roundEnd', cur.round?.win_team ?? null);
+  if (mapEndedRound(prev, cur)) add('roundEnd', roundWinner(prev, cur, prev.map.round + 1));
 
   const bomb = cur.round?.bomb;
   if (bomb && bomb !== prev.round?.bomb) {

@@ -109,13 +109,41 @@ const activeWeapon = (p: Player | undefined) =>
 const ref = (p: Player) => ({ steamid: p.steamid, name: p.name, side: p.team.side });
 
 /**
+ * CS2 never reports the last round of a map as "over": the update that ends it
+ * goes straight from "live" to map phase "gameover" with round phase "freezetime".
+ */
+export function mapEndedRound(prev: CSGO, cur: CSGO): boolean {
+  return (
+    prev.map.name === cur.map.name &&
+    prev.map.phase !== 'gameover' &&
+    cur.map.phase === 'gameover' &&
+    prev.round?.phase === 'live' &&
+    cur.round?.phase !== 'over' &&
+    cur.map.round === prev.map.round + 1
+  );
+}
+
+/** Winner of a finished round; the last round of a map has no `win_team`, only the result and the score. */
+export function roundWinner(prev: CSGO, cur: CSGO, round: number): Side | null {
+  if (cur.round?.win_team) return cur.round.win_team;
+  const outcome = cur.map.round_wins?.[String(round)];
+  if (outcome) return outcome.startsWith('ct_') ? 'CT' : 'T';
+  if (cur.map.team_ct?.score > prev.map.team_ct?.score) return 'CT';
+  if (cur.map.team_t?.score > prev.map.team_t?.score) return 'T';
+  return null;
+}
+
+/**
  * Infers kill events from two consecutive GSI snapshots. CS2's GSI does not
  * send kill events, so we compare death/kill counters between updates.
  */
 export function inferKills(prev: CSGO, cur: CSGO, now: number): KillFeedEntry[] {
   if (prev.map.name !== cur.map.name) return [];
   // CS2 counts the round up in the same update that ends it, so the deciding kill arrives with the next number.
-  const roundEnded = prev.round?.phase === 'live' && cur.round?.phase === 'over' && cur.map.round === prev.map.round + 1;
+  const roundEnded =
+    prev.round?.phase === 'live' &&
+    (cur.round?.phase === 'over' || mapEndedRound(prev, cur)) &&
+    cur.map.round === prev.map.round + 1;
   if (prev.map.round !== cur.map.round && !roundEnded) return [];
   const before = new Map(prev.players.map((p) => [p.steamid, p]));
 
@@ -191,9 +219,11 @@ export class StatsTracker {
     const phase = cur.round?.phase ?? null;
     const prevPhase = prev.round?.phase ?? null;
 
+    const mapEnded = mapEndedRound(prev, cur);
+
     // A new round starts with freezetime: close the previous one. A freezetime for
     // a different round number than the tracked one means a round was restored.
-    if (phase === 'freezetime' && this.round && (prevPhase !== 'freezetime' || this.round.number !== cur.map.round + 1)) {
+    if (phase === 'freezetime' && !mapEnded && this.round && (prevPhase !== 'freezetime' || this.round.number !== cur.map.round + 1)) {
       this.finalizeRound();
     }
     if (!this.round || (this.round.over && phase !== 'over')) {
@@ -224,9 +254,9 @@ export class StatsTracker {
 
     if (phase === 'live') this.trackClutch(round, cur);
 
-    if (phase === 'over' && prevPhase !== 'over' && !round.over) {
+    if ((mapEnded || (phase === 'over' && prevPhase !== 'over')) && !round.over) {
       round.over = true;
-      round.winner = cur.round?.win_team ?? null;
+      round.winner = roundWinner(prev, cur, round.number);
       round.outcome = cur.map.round_wins?.[String(round.number)] ?? null;
       for (const p of cur.players) {
         const rp = round.players.get(p.steamid);

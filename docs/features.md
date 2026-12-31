@@ -4,7 +4,7 @@
 
 ![Stats page of the control panel](images/control-stats.webp)
 
-CS2 GSI sends **no kill events**. `inferKills(prev, cur)` therefore compares consecutive updates: increased `deaths` = victim, increased `kills` = killer (enemies preferred), increased `assists` = assister, increased `round_killhs` = headshot, the killer's active weapon = weapon. CS2 raises the round number in the update that ends the round, so the deciding kill is counted for the finished round. Not available: flash assists, wallbangs, no-scopes, utility damage.
+CS2 GSI sends **no kill events**. `inferKills(prev, cur)` therefore compares consecutive updates: increased `deaths` = victim, increased `kills` = killer (enemies preferred), increased `assists` = assister, increased `round_killhs` = headshot, the killer's active weapon = weapon. CS2 raises the round number in the update that ends the round, so the deciding kill is counted for the finished round. The last round of a map is never reported as `over` (CS2 goes from `live` straight to map phase `gameover`); `mapEndedRound()` detects its end. Not available: flash assists, wallbangs, no-scopes, utility damage.
 
 `StatsTracker` per map:
 

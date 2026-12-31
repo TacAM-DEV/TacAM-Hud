@@ -38,6 +38,9 @@ describe('signals', () => {
     ]);
     expect(types(state({}), state({ phase: 'timeout_t' }))).toEqual(['timeout:T']);
     expect(types(state({}), state({ mapPhase: 'gameover' }))).toEqual(['matchEnd:-']);
+    // CS2 skips "over" after the last round of a map
+    const mapEnd = state({ round: { phase: 'freezetime' }, mapPhase: 'gameover', mapRound: 6, scores: [0, 1] });
+    expect(types(state({}), mapEnd)).toEqual(['roundEnd:T', 'matchEnd:-']);
     expect(types(state({}), state({}))).toEqual([]);
   });
 });

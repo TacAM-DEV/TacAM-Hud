@@ -7,7 +7,7 @@ Hand-over state for the next session. Latest release: **v0.4.1** (HUD overlay wi
 ### Statistics (unreleased, 2026-12-31)
 
 - Fixed: the kill that ends a round was not counted (`inferKills`), because CS2 raises `map.round` in the same update. Found by comparing demos with published match statistics; K/D/A of 9z vs. TYLOO (Nuke) now matches for 9 of 10 players, ADR within 2 except for one player. Checked at 6× demo speed; **still to check in a live match**.
-- **Open:** the very last round of a map does not seem to be finished in `StatsTracker` (17 of 18 rounds in KAST and round history at match end).
+- Fixed: the last round of a map was missing in KAST, ADR, rating and round history, and signals got `roundStart` instead of `roundEnd`. CS2 goes from `live` straight to map phase `gameover` with round phase `freezetime`, never `over` (seen in demos of Mirage and Nuke) → `mapEndedRound()`. Covered by unit tests with that sequence; **still to check in CS2** (demo or live match up to the end of the map).
 
 ### Radar style setpos.gg (unreleased)
 

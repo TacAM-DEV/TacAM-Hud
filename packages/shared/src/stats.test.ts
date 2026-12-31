@@ -275,6 +275,26 @@ describe('StatsTracker', () => {
     expect(t.snapshot().rounds).toEqual([]);
   });
 
+  it('counts the last round of a map, which CS2 never reports as over', () => {
+    const t = new StatsTracker();
+    playRound(t, 0, { aK: 0, bD: 0 }, 0);
+    const start: PlayerInit[] = [{ steamid: 'a', side: 'CT', kills: 1 }, { steamid: 'b', side: 'T', deaths: 1 }];
+    const end: PlayerInit[] = [{ steamid: 'a', side: 'CT', kills: 2, dmg: 100 }, { steamid: 'b', side: 'T', deaths: 2, health: 0 }];
+    t.update(game(1, 'freezetime', start), 100);
+    t.update(game(1, 'live', start), 101);
+    const gameover = game(2, 'freezetime', end, { mapPhase: 'gameover' });
+    gameover.map.round_wins = { '2': 'ct_win_elimination' } as unknown as CSGO['map']['round_wins'];
+    expect(t.update(gameover, 102)).toHaveLength(1);
+    // the final state keeps coming in and must not change anything
+    for (let i = 0; i < 3; i++) expect(t.update(gameover, 103 + i)).toEqual([]);
+
+    const snap = t.snapshot();
+    expect(snap.rounds.map((r) => r.round)).toEqual([1, 2]);
+    expect(snap.rounds[1]).toMatchObject({ winner: 'CT', outcome: 'ct_win_elimination' });
+    expect(snap.players.find((p) => p.steamid === 'a')).toMatchObject({ kills: 2, roundsPlayed: 2, kast: 100, adr: 50 });
+    expect(snap.players.find((p) => p.steamid === 'b')).toMatchObject({ deaths: 2, roundsPlayed: 2, kast: 0 });
+  });
+
   it('resets on map change', () => {
     const t = new StatsTracker();
     t.update(game(0, 'live', [{ steamid: 'a', side: 'CT' }]), 0);
