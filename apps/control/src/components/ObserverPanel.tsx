@@ -78,8 +78,8 @@ export function ObserverPanel({ status: { observer }, reload }: { status: Camera
         <div className="row wrap">
           <Field label="Picks players by">
             <select value={settings.mode} onChange={(e) => save({ mode: e.target.value as ObserverSettings['mode'] })}>
+              <option value="prediction">Kill prediction (default)</option>
               <option value="action">Action (duels, kills, damage)</option>
-              <option value="prediction">Kill prediction (experimental)</option>
             </select>
           </Field>
           {settings.mode === 'action' && (
